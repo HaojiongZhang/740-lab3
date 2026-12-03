@@ -1,0 +1,16 @@
+{
+  "accepted_runs": 74,
+  "thermal_limited_configurations": 18,
+  "remaining_planned_runs": 0,
+  "remaining_potential_energy_windows": 0,
+  "observed_mean_inter_run_overhead_s": 8.363095302032058,
+  "estimated_remaining_minutes": 0.0,
+  "rough_range_minutes": [
+    0.0,
+    0.0
+  ],
+  "estimated_finish_utc": "2026-12-03T00:10+00:00",
+  "observed_engine_shape_groups": 8,
+  "scope": "Initial short sweep plus supported provided-model energy windows. Longer finalist verification is additional.",
+  "caveat": "Heuristic from nearest observed settings and measured cooldown gaps; additional thermal exclusions can reduce the time."
+}

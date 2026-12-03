@@ -1,0 +1,144 @@
+{
+  "kind": "heuristic_estimate",
+  "quality": "modeled_ballpark",
+  "board_specific": true,
+  "board_match": "transferred_eas_verified",
+  "calibration_board_serial": "9d261d4e",
+  "power_w": 3.25,
+  "dynamic_above_quiescent_w": 3.169,
+  "total_energy_j": 114.474,
+  "boundary": "HDK_12V_supply_input",
+  "scope": "whole_system",
+  "model_version": "sm8850-teaching-v2",
+  "model_profile": "cpu_gpu_freq",
+  "provenance": {
+    "calibration_dataset_hash": "3ae6035cd0927c804023e072011ebda98a8aa83e16c35025bfa7b326e1cabc92",
+    "fit_input_hash": "9c4cc5532862c848ebbf78f84dfe92645e40e423eaef9df9c385c7a584b52517",
+    "design_hash": "46bd80d34b3e188ace88d0b43ea138d8120386449d0712631ee7abc91e06880f",
+    "source_session_hashes": {
+      "calibration_session_sha256": "3ae6035cd0927c804023e072011ebda98a8aa83e16c35025bfa7b326e1cabc92"
+    }
+  },
+  "supported_perf_modes": [],
+  "supported_dsp_power_modes": [],
+  "hexagon_subsystem": {
+    "coefficient_scope": "not_applicable",
+    "concurrent_npu_dsp_supported": false,
+    "concurrent_path_terms_summable": false,
+    "dsp_calibrated": false,
+    "dsp_uncalibrated_reason": "unsigned PD refuses the HAP lab power vote 0x80000414 (discovery 64)",
+    "feature_semantics": "not_applicable",
+    "frequency_scaled": false,
+    "hardware_domain": "Hexagon_cDSP",
+    "hardware_serialized": true,
+    "npu_calibrated": false,
+    "npu_uncalibrated_reason": "no capturable stationary window without active cooling (discovery 73)",
+    "path_term_semantics": "no_hexagon_term_fitted",
+    "paths": [],
+    "physical_shared_path_decomposition": false,
+    "uncalibrated_paths": [
+      "QNN_HTP_v79",
+      "FastRPC_user_PD"
+    ]
+  },
+  "concurrency_validated": false,
+  "physical_engine_attribution": false,
+  "known_unmodeled_terms": [
+    "NPU/DSP internal frequency and utilization",
+    "NPU/DSP workload-class variation within a path",
+    "PMIC-efficiency",
+    "cross-board transfer",
+    "memory/DDR/LLCC",
+    "precision",
+    "thermal-leakage"
+  ],
+  "validation_observed": {
+    "baselines": {
+      "constant_total": {
+        "holdout_mae_w": 2.4067923076923083,
+        "value_w": 3.808307692307692
+      },
+      "cpu_eas_only": {
+        "F_w": 1.5159185885612214,
+        "g": 8.133280487986681,
+        "holdout_mae_w": 0.2854082510970981
+      },
+      "gpu_active_constant": {
+        "c_w": 3.4113333333333333,
+        "holdout_mae_w": 3.5894666666666675
+      },
+      "idle_plus_active": {
+        "c_w": 3.7271076923076927,
+        "holdout_mae_w": 2.406792307692308
+      }
+    },
+    "design_hash": "46bd80d34b3e188ace88d0b43ea138d8120386449d0712631ee7abc91e06880f",
+    "engine_metrics": {
+      "cpu": {
+        "holdout_mae_w": 0.27000050624164373,
+        "holdout_window_ids": [
+          "gold6_mid"
+        ],
+        "max_total_relative_error": 0.0504843697396589,
+        "n_holdout": 1
+      },
+      "gpu": {
+        "holdout_mae_w": 0.2591622994321101,
+        "holdout_window_ids": [
+          "gpu_826"
+        ],
+        "max_total_relative_error": 0.03659450712116776,
+        "n_holdout": 1
+      }
+    },
+    "gate": {
+      "checks": {
+        "beats_constant": true,
+        "beats_idle_plus_active": true,
+        "cpu_beats_eas_only": true,
+        "cpu_gpu_mae_no_material_regression": true,
+        "cpu_gpu_max_rel_no_material_regression": true,
+        "gpu_beats_active_constant": true,
+        "has_cpu_holdout": true,
+        "has_gpu_holdout": true,
+        "holdout_ids_match": true
+      },
+      "passed": true
+    },
+    "idle_subtracted_mae_w": 0.2645814028368765,
+    "is_prediction_interval": false,
+    "legacy_cpu_gpu_regression": {
+      "holdout_mae_w": 0.2645814028368765,
+      "max_total_relative_error": 0.0504843697396589,
+      "maximum_holdout_mae_w": 0.402,
+      "maximum_holdout_relative_error": 0.083,
+      "v1_artifact_sha256": "12a0928f5609c31986cc264076ac9852d94867151218a869a0a7983c997a0db1",
+      "v1_dataset_sha256": "041b4710acc7bc10e412465adf9866387c426188d76a81c80de5082aee51c0dc",
+      "v1_reference_mae_w": 0.3016397082237301,
+      "v1_reference_max_total_relative_error": 0.06311514417987642
+    },
+    "max_total_relative_error": 0.0504843697396589,
+    "n_holdout": 2,
+    "note": "Descriptive calibration result; no coverage guarantee.",
+    "source_session_hash_algorithm": "sha256-project-canonical-json-v1",
+    "source_session_hashes": {
+      "calibration_session_sha256": "3ae6035cd0927c804023e072011ebda98a8aa83e16c35025bfa7b326e1cabc92"
+    }
+  },
+  "windows": [
+    {
+      "window_id": "llm_7adfc8a294b132",
+      "power_w": 3.25,
+      "dynamic_above_quiescent_w": 3.169,
+      "window_s": 35.02000000000044,
+      "warnings": [
+        "gpu_freq_out_of_calibrated_range (1200000000.0 Hz outside [222000000.0, 461000000.0, 826000000.0])"
+      ]
+    }
+  ],
+  "warnings": [
+    "board_transferred: run 'e58fd03c' is not the calibration board '9d261d4e', but its CPU energy model matches within tolerance, so the fitted coefficients are applied. The CPU term is verified against this board; the GPU and board-level terms are not independently checkable without a bench supply. Treat the absolute watts as carrying a few percent more uncertainty than on the calibration board; comparisons between two runs on THIS board are unaffected.",
+    "eas_values_redetermined: same frequency ladder, power values differ by up to 4.91% (worst cpu0 at 1996800 kHz, 0.082814 -> 0.078750 W); within the 5.0% tolerance, treated as the same board across boots",
+    "gpu_freq_out_of_calibrated_range (1200000000.0 Hz outside [222000000.0, 461000000.0, 826000000.0])"
+  ]
+}

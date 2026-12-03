@@ -1,0 +1,7 @@
+board e58fd03c | artifact sm8850-teaching-v2-cpu-gpu.json
+
+=== llm_2e2722abb298e9  (engine_class=gpu, 1 worker(s)) ===
+    1 worker PID(s) registered; sampling 35s
+    SAMPLER FAILED: BAD_READS samples=36 pacing_lag=0 2025-09-22 17:50:18
+
+telemetry and manifests in /workspace/results/lab4_llm_short/power/2e2722abb298e9

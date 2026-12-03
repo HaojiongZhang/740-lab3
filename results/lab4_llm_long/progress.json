@@ -1,0 +1,9 @@
+{
+  "planned_configurations": 130,
+  "planned_runs": 390,
+  "accepted_runs": 2,
+  "completed_configurations": 0,
+  "thermal_stops": 22,
+  "energy_status": "No validated energy source; three-metric selection pending",
+  "frontier_status": "Descriptive frontiers of configuration means; comparisons require repeated measurements"
+}

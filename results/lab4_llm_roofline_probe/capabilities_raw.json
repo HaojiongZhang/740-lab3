@@ -1,0 +1,44 @@
+[
+  {
+    "name": "pmu_sources",
+    "command": "ls /sys/bus/event_source/devices",
+    "stdout": "armv8_pmuv3\nbreakpoint\ncs_etm\nkprobe\nllcc-pmu\nsmmu_0_15002\nsmmu_0_3da2\nsoftware\ntracepoint\nuprobe\n",
+    "stderr": "",
+    "rc": 0
+  },
+  {
+    "name": "llcc_schema",
+    "command": "su 0 sh -c 'cat /sys/bus/event_source/devices/llcc-pmu/type; ls /sys/bus/event_source/devices/llcc-pmu/format /sys/bus/event_source/devices/llcc-pmu/events'",
+    "stdout": "11\n",
+    "stderr": "ls: /sys/bus/event_source/devices/llcc-pmu/format: No such file or directory\nls: /sys/bus/event_source/devices/llcc-pmu/events: No such file or directory\n",
+    "rc": 1
+  },
+  {
+    "name": "cpu_cache_line_bytes",
+    "command": "cat /sys/devices/system/cpu/cpu0/cache/index2/coherency_line_size",
+    "stdout": "",
+    "stderr": "cat: /sys/devices/system/cpu/cpu0/cache/index2/coherency_line_size: No such file or directory\n",
+    "rc": 1
+  },
+  {
+    "name": "cpu_counter_probe",
+    "command": "su 0 simpleperf stat --csv -e cpu-cycles,instructions,raw-l2d-cache-refill,raw-l2d-cache-wb,raw-vfp-spec,raw-stall-backend-mem -- /system/bin/dd if=/dev/zero of=/dev/null bs=1048576 count=128",
+    "stdout": "Performance counter statistics,\n33440926,cpu-cycles,3.621026,GHz,\n96633608,instructions,10.464,G/sec,\n5473,raw-l2d-cache-refill,592.623,K/sec,\n21679,raw-l2d-cache-wb,2.347,M/sec,\n50620,raw-vfp-spec,5.481,M/sec,\n150529,raw-stall-backend-mem,16.299,M/sec,\nTotal test time,0.009458,seconds,\n",
+    "stderr": "128+0 records in\n128+0 records out\n134217728 bytes (128 M) copied, 0.006 s, 21 G/s\n",
+    "rc": 0
+  },
+  {
+    "name": "llcc_named_probe",
+    "command": "su 0 simpleperf stat --csv -a -e llcc-pmu/event=0x1000/ --duration 0.1",
+    "stdout": "",
+    "stderr": "simpleperf E event_type.cpp:517] Unknown event_type 'llcc-pmu/event=0x1000/', try `simpleperf list` to list all possible event type names\n",
+    "rc": 1
+  },
+  {
+    "name": "restored_clocks",
+    "command": "cat /sys/devices/system/cpu/cpufreq/policy0/scaling_max_freq /sys/devices/system/cpu/cpufreq/policy6/scaling_max_freq",
+    "stdout": "3628800\n4608000\n",
+    "stderr": "",
+    "rc": 0
+  }
+]

@@ -1,0 +1,3 @@
+engine,threads,ngl,prompt,generated,flash_attention,batch,ubatch,cpu_cap_khz,poll,split,rep,validation,ok,errors,latency_s,prefill_tokens_s,decode_tokens_s,mean_itl_ms,p95_itl_ms,energy_j,host_wall_s,peak_c
+npu,4,16,32,8,on,2048,512,2112000,on,,1,True,True,,0.155859531,809.5117632178092,68.84835929411327,14.527916571428571,15.644114,,1.1449218960005965,39.9
+gpu+npu,4,16,32,8,on,2048,512,2112000,on,1/1,1,True,True,,0.199468698,482.84463571529955,60.12666523805711,16.008802142857142,17.919271,,4.14105453800039,31.8

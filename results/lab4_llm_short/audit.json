@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "errors": [],
+  "planned_configurations": 42,
+  "accepted_runs": 74,
+  "fully_repeated_configurations": 24,
+  "thermally_limited_configurations": 18,
+  "excluded_attempts": 19,
+  "sweep_finished": true,
+  "scope": "Recorded configuration fields, phase timing, summary means and estimated energy arithmetic; not language-model accuracy."
+}

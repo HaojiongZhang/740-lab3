@@ -1,0 +1,47 @@
+{
+  "workload": "Supplied Llama 3.2 1B Instruct Q4_0",
+  "datasets": {
+    "lab4_llm_fine": {
+      "role": "Completed fine-grained throughput and latency sweep",
+      "settings": 16,
+      "timing_runs": 48,
+      "repetitions_per_setting": 3,
+      "thermal_stops": 0,
+      "backend_failures": 0,
+      "tuning": "FP16 versus Q8_0 K/V caches crossed with two microbatch sizes for each of four workload-specific placements",
+      "energy_collected": false,
+      "entry_points": ["protocol.json", "summary.csv", "plots/fine_metrics.pdf", "best_by_pairing.csv", "audit.json"]
+    },
+    "lab4_llm_short": {
+      "role": "Completed placement and thread-count sweep",
+      "settings": 42,
+      "fully_repeated_settings": 24,
+      "thermally_limited_settings": 18,
+      "accepted_timing_runs": 74,
+      "energy": "Supplied-model estimates for seven supported configurations; one power capture reused across timing repetitions. No NPU energy estimates.",
+      "entry_points": ["protocol.json", "summary.csv", "pareto.json", "ranking.json", "audit.json"],
+      "roofline_proxy": "plots/roofline_proxy.pdf is an assumption-based weight-traffic illustration, not a measured hardware roofline",
+      "raw_data_note": "Append-only files also retain obsolete configuration attempts. Summaries filter against the approved matrix.json."
+    },
+    "lab4_llm_roofline_probe": {
+      "role": "Counter capability diagnostics, not clean performance measurements",
+      "entry_points": ["capability_report.json"],
+      "complete_measured_roofline_available": false
+    },
+    "lab4_llm_long": {
+      "role": "Exploratory long-context attempts; excluded from the short and fine sweep rankings",
+      "thermal_incident": "thermal_incident.json documents an earlier SIGTERM-based guard failure and overheating. Later sweeps used independent board-side SIGKILL guards plus host monitoring."
+    },
+    "lab4_llm": {
+      "role": "Historical initial experiment plan; superseded by the short and fine protocol.json files"
+    }
+  },
+  "measurement_scope": {
+    "latency": "Synthetic prompt-plus-generation execution; excludes model loading, tokenization and sampling",
+    "throughput": "Prefill and decode rates reported separately",
+    "flash_attention": "Explicitly enabled and checked in retained timing records",
+    "quality": "Benchmark execution and configuration checks do not establish language-quality equivalence between KV precisions",
+    "thermal_stop_threshold_c": 65,
+    "clocks": "CPU ceilings set to 2.112 GHz for comparison and restored after execution"
+  }
+}

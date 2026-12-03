@@ -1,0 +1,165 @@
+{
+  "metric_weights": "Equal, using the geometric mean of normalized metrics",
+  "workload_weights": "Equal geometric mean across both prompt/generation pairs",
+  "throughput_latency_ranking": [
+    {
+      "config": {
+        "batch": 2048,
+        "cpu_cap_khz": 2112000,
+        "engine": "npu",
+        "flash_attention": "on",
+        "ngl": 4,
+        "poll": "on",
+        "split": null,
+        "threads": 4,
+        "ubatch": 512
+      },
+      "score": 0.6163840032177832
+    },
+    {
+      "config": {
+        "batch": 2048,
+        "cpu_cap_khz": 2112000,
+        "engine": "gpu",
+        "flash_attention": "on",
+        "ngl": 4,
+        "poll": "on",
+        "split": null,
+        "threads": 4,
+        "ubatch": 512
+      },
+      "score": 0.5907362613984232
+    },
+    {
+      "config": {
+        "batch": 2048,
+        "cpu_cap_khz": 2112000,
+        "engine": "gpu+npu",
+        "flash_attention": "on",
+        "ngl": 4,
+        "poll": "on",
+        "split": "1/1",
+        "threads": 4,
+        "ubatch": 512
+      },
+      "score": 0.5883867549369616
+    },
+    {
+      "config": {
+        "batch": 2048,
+        "cpu_cap_khz": 2112000,
+        "engine": "cpu",
+        "flash_attention": "on",
+        "ngl": 0,
+        "poll": "on",
+        "split": null,
+        "threads": 4,
+        "ubatch": 512
+      },
+      "score": 0.47840652603817935
+    },
+    {
+      "config": {
+        "batch": 2048,
+        "cpu_cap_khz": 2112000,
+        "engine": "npu",
+        "flash_attention": "on",
+        "ngl": 4,
+        "poll": "on",
+        "split": null,
+        "threads": 1,
+        "ubatch": 512
+      },
+      "score": 0.3699663860081927
+    },
+    {
+      "config": {
+        "batch": 2048,
+        "cpu_cap_khz": 2112000,
+        "engine": "gpu+npu",
+        "flash_attention": "on",
+        "ngl": 4,
+        "poll": "on",
+        "split": "1/1",
+        "threads": 1,
+        "ubatch": 512
+      },
+      "score": 0.35821827518475846
+    },
+    {
+      "config": {
+        "batch": 2048,
+        "cpu_cap_khz": 2112000,
+        "engine": "gpu",
+        "flash_attention": "on",
+        "ngl": 4,
+        "poll": "on",
+        "split": null,
+        "threads": 1,
+        "ubatch": 512
+      },
+      "score": 0.3483278591348979
+    },
+    {
+      "config": {
+        "batch": 2048,
+        "cpu_cap_khz": 2112000,
+        "engine": "cpu",
+        "flash_attention": "on",
+        "ngl": 0,
+        "poll": "on",
+        "split": null,
+        "threads": 1,
+        "ubatch": 512
+      },
+      "score": 0.25339077086350115
+    }
+  ],
+  "three_metric_ranking_supported_subset": [
+    {
+      "config": {
+        "batch": 2048,
+        "cpu_cap_khz": 2112000,
+        "engine": "cpu",
+        "flash_attention": "on",
+        "ngl": 0,
+        "poll": "on",
+        "split": null,
+        "threads": 4,
+        "ubatch": 512
+      },
+      "score": 0.6085518896457132
+    },
+    {
+      "config": {
+        "batch": 2048,
+        "cpu_cap_khz": 2112000,
+        "engine": "gpu",
+        "flash_attention": "on",
+        "ngl": 4,
+        "poll": "on",
+        "split": null,
+        "threads": 1,
+        "ubatch": 512
+      },
+      "score": 0.4720720177108758
+    },
+    {
+      "config": {
+        "batch": 2048,
+        "cpu_cap_khz": 2112000,
+        "engine": "cpu",
+        "flash_attention": "on",
+        "ngl": 0,
+        "poll": "on",
+        "split": null,
+        "threads": 1,
+        "ubatch": 512
+      },
+      "score": 0.3641929412121551
+    }
+  ],
+  "global_three_metric_ranking_available": false,
+  "global_three_metric_winner": null,
+  "limitation": "Provided NPU energy model is unavailable; shared per-configuration power captures do not measure power variation across requests."
+}

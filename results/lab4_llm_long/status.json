@@ -1,0 +1,23 @@
+{
+  "last_config": {
+    "engine": "gpu",
+    "threads": 7,
+    "ngl": 4,
+    "prompt": 8192,
+    "generated": 1024,
+    "flash_attention": "on",
+    "batch": 2048,
+    "ubatch": 512,
+    "cpu_cap_khz": 2112000,
+    "poll": "on",
+    "split": null
+  },
+  "last_rep": 1,
+  "ok": false,
+  "errors": [
+    "thermal_stop",
+    "invalid_trace"
+  ],
+  "metrics": {},
+  "timestamp": 1796252214.36348
+}

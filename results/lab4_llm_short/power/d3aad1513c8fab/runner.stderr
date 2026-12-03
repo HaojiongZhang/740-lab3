@@ -1,0 +1,24 @@
+board e58fd03c | artifact sm8850-teaching-v2-cpu-gpu.json
+
+=== llm_d3aad1513c8fab  (engine_class=cpu, 1 worker(s)) ===
+    1 worker PID(s) registered; sampling 35s
+    pr_stop: 0 remaining
+    -- model inputs (36 samples over 35.0s) --
+      activity=1.000  X_gold=0.018 W  X_prime=0.130 W
+      gpu_busy=0.000  gpu_freq=1200 MHz  G=(0.000,0.000,0.000)  npu=0.00
+      hexagon 33-38 C
+    -- estimate --
+    {
+      "kind": "heuristic_estimate",
+      "quality": "modeled_ballpark",
+      "board_specific": true,
+      "board_match": "transferred_eas_verified",
+      "calibration_board_serial": "9d261d4e",
+      "power_w": 2.963,
+      "dynamic_above_quiescent_w": 2.882,
+      "total_energy_j": 104.332,
+      "boundary": "HDK_12V_supply_input",
+      "scope": "whole_system",
+      "model_version": "sm8850-teaching-v2",
+
+telemetry and manifests in /workspace/results/lab4_llm_short/power/d3aad1513c8fab

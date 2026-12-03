@@ -1,0 +1,9 @@
+{
+  "metric_weights": "Equal, using the geometric mean of normalized metrics",
+  "workload_weights": "Equal geometric mean across both prompt/generation pairs",
+  "throughput_latency_ranking": [],
+  "three_metric_ranking_supported_subset": [],
+  "global_three_metric_ranking_available": false,
+  "global_three_metric_winner": null,
+  "limitation": "Energy was not requested for this sweep."
+}

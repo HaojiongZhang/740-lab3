@@ -1,0 +1,13 @@
+{
+  "probe_ok": true,
+  "thermal_stop": false,
+  "profile_op_lines": 1002,
+  "pmu_lines": 991,
+  "sample": [
+    "ggml-hex: HTP0 profile-op MUL|HTP0#norm-9#0 x blk.9.attn_norm.weight -> attn_norm-9|2048:32 x 2048:1 -> 2048:32|f32 x f32 -> f32|4:8192 x 4:8192 -> 4:8192|vtcm 8134656|usec 27 cycles 57113 start 158726900 mhz 2115.3 pmu [21311,3116,11908,96,26178,1056,42,19]",
+    "ggml-hex: HTP0 profile-op MUL_MAT_NX|blk.9.attn_q.weight x blk.9.attn_v.weight x blk.9.attn_k.weight x attn_norm-9 -> Qcur-9 x Vcur-9 x Kcur-9|2048:2048 x 2048:512 x 2048:512 x 2048:32 -> 2048:32 x 512:32 x 512:32|q4_0 x q4_0 x q4_0 x f32 -> f32 x f32 x f32|18:1152 x 18:1152 x 18:1152 x 4:8192 -> 4:8192 x 4:2048 x 4:2048|hmx-tiled vtcm 5703680|usec 117 cycles 239981 start 158784107 mhz 2051.1 pmu [358235,139075,340203,15842,106033,19456,36,9]",
+    "ggml-hex: HTP0 profile-op ROPE|Qcur-9 x HTP0#inp_pos#0 x rope_freqs.weight -> Qcur-9|64:32:32:1 x 32:1 x 32:1 -> 64:32:32:1|f32 x i32 x f32 -> f32|4:256:8192:262144 x 4:128 x 4:128 -> 4:256:8192:262144|----|usec 32 cycles 65544 start 159024173 mhz 2048.2 pmu [53672,7492,39340,1285,16369,1025,52,15]",
+    "ggml-hex: HTP0 profile-op ROPE|Kcur-9 x HTP0#inp_pos#0 x rope_freqs.weight -> Kcur-9|64:8:32:1 x 32:1 x 32:1 -> 64:8:32:1|f32 x i32 x f32 -> f32|4:256:2048:65536 x 4:128 x 4:128 -> 4:256:2048:65536|----|usec 8 cycles 17625 start 159089817 mhz 2203.1 pmu [21843,3076,15126,282,6252,257,2,0]"
+  ],
+  "caveat": "Per-op cycles/PMU words do not imply measured FLOPs or board DRAM bytes; event semantics and phase attribution require validation."
+}

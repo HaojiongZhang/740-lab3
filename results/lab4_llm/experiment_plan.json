@@ -1,0 +1,18 @@
+{
+  "workload": "Llama 3.2 1B Instruct, supplied Q4_0 GGUF and llama.cpp build",
+  "objective": "Minimize modeled warm single-user response latency while reporting prefill, decode, startup and thermal limits separately",
+  "hypotheses": [
+    "Accelerators benefit prefill more than decode because prefill reuses weights across prompt tokens while decode repeatedly streams weights for one token.",
+    "More CPU threads eventually stop helping decode as bandwidth, synchronization and heterogeneous-core scheduling limit scaling.",
+    "Partial layer offload can lose to full offload because the serial layers span two engines and require synchronization and transfers.",
+    "NPU polling may improve short operations while consuming host CPU time.",
+    "Longer prompts and a populated KV cache change the balance between setup, batched compute and per-token work."
+  ],
+  "primary_sweep": "CPU threads 1,2,4,6,8; GPU and HTP ngl 4,8,12,16,99; HTP polling on/off at full offload",
+  "baseline": "128 prompt tokens, 32 generated tokens, ubatch 512, batch 2048, FP16 KV cache, flash attention auto",
+  "repetitions": "Three independently launched processes per setting, one timed repetition per phase per process, warmup enabled, deterministic seed 740 for shuffled configuration order in each round",
+  "temperature": "Start only at or below 38 C on all relevant sensors; sample during execution approximately every 0.4 s plus ADB telemetry overhead; stop at a sampled 58 C; pause 5 s between calls",
+  "cpu_frequency": "Both CPU clusters capped at 2.112 GHz for all retained comparisons after an uncapped pilot overheated. Original ceilings are restored on exit.",
+  "energy": "Inspect telemetry first. Do not interpret the profiler's modeled whole-board power as measured engine power or apply its >=30 s calibration to short LLM calls.",
+  "correctness": "Verify supplied model hash and backend completion, record build/configuration fields, and run deterministic real-text generation on each engine. Token throughput is measured with synthetic benchmark tokens and does not establish language-model accuracy."
+}

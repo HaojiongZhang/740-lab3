@@ -1,0 +1,68 @@
+{
+  "measured_roofline": false,
+  "parameters": 1235814432,
+  "weight_bytes": 765194368,
+  "points": [
+    {
+      "config": "CPU+NPU t4/L16 (512/64)",
+      "phase": "prefill",
+      "modeled_ops_per_byte": 1653.794161705069,
+      "modeled_gop_s": 3458.9226232412902,
+      "measured_tokens_s": 1399.4506511966717
+    },
+    {
+      "config": "CPU+NPU t4/L16 (512/64)",
+      "phase": "decode",
+      "modeled_ops_per_byte": 3.230066722080213,
+      "modeled_gop_s": 182.01105087109826,
+      "measured_tokens_s": 73.64012191399067
+    },
+    {
+      "config": "CPU+NPU t8/L4 (512/64)",
+      "phase": "prefill",
+      "modeled_ops_per_byte": 1653.794161705069,
+      "modeled_gop_s": 1024.0449243434732,
+      "measured_tokens_s": 414.31985977303805
+    },
+    {
+      "config": "CPU+NPU t8/L4 (512/64)",
+      "phase": "decode",
+      "modeled_ops_per_byte": 3.230066722080213,
+      "modeled_gop_s": 160.64490683047458,
+      "measured_tokens_s": 64.99556190264437
+    },
+    {
+      "config": "CPU+GPU+NPU t4/L16 (64/512)",
+      "phase": "prefill",
+      "modeled_ops_per_byte": 206.72427021313362,
+      "modeled_gop_s": 1765.5576111090825,
+      "measured_tokens_s": 714.3295811215621
+    },
+    {
+      "config": "CPU+GPU+NPU t4/L16 (64/512)",
+      "phase": "decode",
+      "modeled_ops_per_byte": 3.230066722080213,
+      "modeled_gop_s": 158.60278436506962,
+      "measured_tokens_s": 64.16933653558013
+    },
+    {
+      "config": "CPU+GPU+NPU t1/L16 (64/512)",
+      "phase": "prefill",
+      "modeled_ops_per_byte": 206.72427021313362,
+      "modeled_gop_s": 1308.8533546421772,
+      "measured_tokens_s": 529.5509263975715
+    },
+    {
+      "config": "CPU+GPU+NPU t1/L16 (64/512)",
+      "phase": "decode",
+      "modeled_ops_per_byte": 3.230066722080213,
+      "modeled_gop_s": 135.29321740906434,
+      "measured_tokens_s": 54.738484154983695
+    }
+  ],
+  "missing": [
+    "Actual memory traffic",
+    "Matching per-engine bandwidth ceilings",
+    "Matching compute ceilings"
+  ]
+}

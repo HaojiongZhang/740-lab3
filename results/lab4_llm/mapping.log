@@ -1,0 +1,23 @@
+{"config": {"engine": "npu", "threads": 6, "ngl": 12, "prompt": 128, "tokens": 32, "poll": "on", "depth": 0, "cpu_cap_khz": 2112000}, "rep": 1, "ok": true, "thermal_stop": false, "rate": ["647.765425", "77.332774"], "wall_s": 1.63, "peak_c": 46.9}
+{"config": {"engine": "gpu", "threads": 6, "ngl": 12, "prompt": 128, "tokens": 32, "poll": "na", "depth": 0, "cpu_cap_khz": 2112000}, "rep": 1, "ok": true, "thermal_stop": false, "rate": ["481.801960", "67.828247"], "wall_s": 5.78, "peak_c": 48.0}
+{"config": {"engine": "gpu", "threads": 6, "ngl": 4, "prompt": 128, "tokens": 32, "poll": "na", "depth": 0, "cpu_cap_khz": 2112000}, "rep": 1, "ok": true, "thermal_stop": false, "rate": ["294.745599", "67.340267"], "wall_s": 5.5, "peak_c": 47.7}
+{"config": {"engine": "gpu", "threads": 6, "ngl": 8, "prompt": 128, "tokens": 32, "poll": "na", "depth": 0, "cpu_cap_khz": 2112000}, "rep": 1, "ok": true, "thermal_stop": false, "rate": ["367.430108", "67.975798"], "wall_s": 5.66, "peak_c": 49.2}
+{"config": {"engine": "npu", "threads": 6, "ngl": 4, "prompt": 128, "tokens": 32, "poll": "on", "depth": 0, "cpu_cap_khz": 2112000}, "rep": 1, "ok": true, "thermal_stop": false, "rate": ["316.940901", "71.934402"], "wall_s": 2.04, "peak_c": 49.6}
+{"config": {"engine": "gpu", "threads": 6, "ngl": 16, "prompt": 128, "tokens": 32, "poll": "na", "depth": 0, "cpu_cap_khz": 2112000}, "rep": 1, "ok": true, "thermal_stop": false, "rate": ["758.698592", "68.363104"], "wall_s": 5.92, "peak_c": 51.9}
+{"config": {"engine": "npu", "threads": 6, "ngl": 8, "prompt": 128, "tokens": 32, "poll": "on", "depth": 0, "cpu_cap_khz": 2112000}, "rep": 1, "ok": true, "thermal_stop": false, "rate": ["434.078864", "74.585845"], "wall_s": 1.85, "peak_c": 47.7}
+{"config": {"engine": "npu", "threads": 6, "ngl": 99, "prompt": 128, "tokens": 32, "poll": "off", "depth": 0, "cpu_cap_khz": 2112000}, "rep": 1, "ok": true, "thermal_stop": false, "rate": ["3572.825203", "65.525236"], "wall_s": 1.41, "peak_c": 49.2}
+{"config": {"engine": "cpu", "threads": 4, "ngl": 0, "prompt": 128, "tokens": 32, "poll": "na", "depth": 0, "cpu_cap_khz": 2112000}, "rep": 1, "ok": true, "thermal_stop": false, "rate": ["194.254966", "43.646054"], "wall_s": 2.82, "peak_c": 45.7}
+{"config": {"engine": "cpu", "threads": 6, "ngl": 0, "prompt": 128, "tokens": 32, "poll": "na", "depth": 0, "cpu_cap_khz": 2112000}, "rep": 1, "ok": true, "thermal_stop": false, "rate": ["275.428559", "60.339557"], "wall_s": 2.25, "peak_c": 47.7}
+{"config": {"engine": "cpu", "threads": 8, "ngl": 0, "prompt": 128, "tokens": 32, "poll": "na", "depth": 0, "cpu_cap_khz": 2112000}, "rep": 1, "ok": true, "thermal_stop": false, "rate": ["394.268097", "66.443372"], "wall_s": 1.91, "peak_c": 48.0}
+{"config": {"engine": "npu", "threads": 6, "ngl": 16, "prompt": 128, "tokens": 32, "poll": "on", "depth": 0, "cpu_cap_khz": 2112000}, "rep": 1, "ok": true, "thermal_stop": false, "rate": ["1713.186300", "81.565181"], "wall_s": 1.4, "peak_c": 53.8}
+{"config": {"engine": "cpu", "threads": 2, "ngl": 0, "prompt": 128, "tokens": 32, "poll": "na", "depth": 0, "cpu_cap_khz": 2112000}, "rep": 1, "ok": true, "thermal_stop": false, "rate": ["97.245887", "22.500885"], "wall_s": 4.82, "peak_c": 41.8}
+{"config": {"engine": "gpu", "threads": 6, "ngl": 99, "prompt": 128, "tokens": 32, "poll": "na", "depth": 0, "cpu_cap_khz": 2112000}, "rep": 2, "ok": true, "thermal_stop": false, "rate": ["1005.305918", "70.253603"], "wall_s": 5.85, "peak_c": 54.6}
+{"config": {"engine": "npu", "threads": 6, "ngl": 12, "prompt": 128, "tokens": 32, "poll": "on", "depth": 0, "cpu_cap_khz": 2112000}, "rep": 2, "ok": true, "thermal_stop": false, "rate": ["629.277214", "77.992020"], "wall_s": 1.64, "peak_c": 48.8}
+Traceback (most recent call last):
+  File "/workspace/scripts/study_lab4_llm.py", line 178, in <module>
+    main()
+  File "/workspace/scripts/study_lab4_llm.py", line 173, in main
+    if not run(p,c,rep,a.part):
+  File "/workspace/scripts/study_lab4_llm.py", line 136, in run
+    time.sleep(5)
+KeyboardInterrupt

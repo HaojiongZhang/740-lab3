@@ -1,0 +1,16 @@
+{
+  "generated_at": "Dec 02, 07:12 PM ET",
+  "progress": {
+    "planned_configurations": 42,
+    "planned_runs": 126,
+    "accepted_runs": 74,
+    "completed_configurations": 24,
+    "thermal_stops": 18,
+    "energy_estimates": 21,
+    "power_capture_configurations": 7,
+    "energy_status": "Provided model estimates where supported; NPU energy unavailable",
+    "frontier_status": "Descriptive frontiers of configuration means; comparisons require repeated measurements"
+  },
+  "source": "summary.csv",
+  "caveat": "Preliminary; incomplete repetition sets included; failed thermal trials excluded; energy modeled."
+}

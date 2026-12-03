@@ -1,0 +1,25 @@
+{
+  "session": {
+    "calibration_board_serial": "e58fd03c",
+    "android_build_fingerprint": "qti/canoe/canoe:16/BQ2A.250831.001-BP2A.250605.031.A3/eng.lnxbui:userdebug/test-keys",
+    "kernel_release": "6.12.30-android16-5-maybe-dirty-4k",
+    "supply": "none - modeled run, no meter",
+    "notes": "power_run.py preset llm_13e6a6e638fc5a"
+  },
+  "model_spec": {
+    "knots_hz": [
+      222000000.0,
+      660000000.0,
+      1100000000.0
+    ],
+    "model_version": "run-telemetry",
+    "minimum_validated_interval_s": 30.0
+  },
+  "windows": {
+    "llm_13e6a6e638fc5a": {
+      "split": "run",
+      "engine_class": "gpu",
+      "gpu_active": true
+    }
+  }
+}
