@@ -1,0 +1,66 @@
+{
+  "model": "Real-ESRGAN-General-x4v3",
+  "input": {
+    "name": "image",
+    "shape": [
+      1,
+      3,
+      128,
+      128
+    ],
+    "dtype": "float32",
+    "layout": "NCHW"
+  },
+  "output": {
+    "name": "upscaled_image",
+    "shape": [
+      1,
+      3,
+      512,
+      512
+    ],
+    "dtype": "float32",
+    "layout": "NCHW"
+  },
+  "sdk": "QAIRT 2.40.0.251030",
+  "source_archive": "https://qaihub-public-assets.s3.us-west-2.amazonaws.com/qai-hub-models/models/real_esrgan_general_x4v3/releases/v0.68.0/real_esrgan_general_x4v3-onnx-float.zip",
+  "source_archive_sha256": "b9201fd659b77335fcd746bde63d30a989c86a6f479744127a7678df806682c5",
+  "onnx_runtime_reference_version": "1.23.2",
+  "license": "BSD-3-Clause; see LICENSE",
+  "proprietary_runtime_included": false,
+  "verification": "results/lab4_part2_candidate/compatibility_summary.json",
+  "assets": {
+    "model.dlc": {
+      "bytes": 4939716,
+      "sha256": "30f21d9a2bb7463a0a85da7843f713d98124b2c3f9aa9e098a06e61db766daa6"
+    },
+    "in.raw": {
+      "bytes": 196608,
+      "sha256": "52457ca5d7597a69265fe61535f6b469dcc2b894451a8e8279ac021a650ca3bd"
+    },
+    "reference.raw": {
+      "bytes": 3145728,
+      "sha256": "10501baa8f176b2ef5499adf14ca8ea554094eb0eafcd9b9d1a8fe3d6bf7f224"
+    },
+    "l_in.txt": {
+      "bytes": 7,
+      "sha256": "4c03e179257610d8ff8b501008afabb08b0ec4e029e2513003bb00fa01b54885"
+    },
+    "onnx/real_esrgan_general_x4v3.onnx": {
+      "bytes": 165681,
+      "sha256": "604aa55f73e84ffc2e423289c5e3973478476a67c8bf0b6ac85d8ed1958dd35e"
+    },
+    "onnx/real_esrgan_general_x4v3.data": {
+      "bytes": 4836096,
+      "sha256": "512d0ec9940c2e9d85d27f2952f12a0b77b7841dc22df4ce9f3ea458bc98f37f"
+    },
+    "onnx/metadata.json": {
+      "bytes": 1590,
+      "sha256": "b8ccb5298d6603ee67c6e4c2e2300fde946c0798fd57bdf08090bc92a55c15da"
+    },
+    "LICENSE": {
+      "bytes": 1519,
+      "sha256": "4a699ec4863d96a91fc265948a0c90033f7e8735d515524dcf3444736406e0c2"
+    }
+  }
+}
