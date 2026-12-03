@@ -1,0 +1,29 @@
+{
+  "all_three_passed": true,
+  "engines": [
+    {
+      "engine": "cpu",
+      "passed": true,
+      "relative_l2": 5.023844363646563e-07,
+      "max_abs_error": 3.986060619354248e-06
+    },
+    {
+      "engine": "gpu",
+      "passed": true,
+      "relative_l2": 4.816889143566977e-07,
+      "max_abs_error": 2.1457672119140625e-06
+    },
+    {
+      "engine": "npu",
+      "passed": true,
+      "relative_l2": 0.00044465002453109796,
+      "max_abs_error": 0.005005955696105957
+    }
+  ],
+  "clock_limits_restored": true,
+  "original_clock_limits": {
+    "/sys/devices/system/cpu/cpufreq/policy0/scaling_max_freq": "3628800",
+    "/sys/devices/system/cpu/cpufreq/policy6/scaling_max_freq": "4608000"
+  },
+  "correctness_scope": "One deterministic synthetic image, 1% relative L2 tolerance. This checks backend numerical agreement, not image restoration quality or performance."
+}
