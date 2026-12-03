@@ -1,0 +1,17 @@
+{
+  "completed_timing_runs": 48,
+  "settings": 16,
+  "repetitions_per_setting": 3,
+  "all_validation_passed": true,
+  "thermal_stops": 0,
+  "backend_failures": 0,
+  "observed_peak_c": 64.9,
+  "elapsed_minutes": 19.0336,
+  "original_cpu_clock_limits_restored_khz": [
+    3628800,
+    4608000
+  ],
+  "benchmark_still_running": false,
+  "energy_collected": false,
+  "quality_validation": "Synthetic execution and timing verified; language-quality equivalence of KV precisions not tested"
+}

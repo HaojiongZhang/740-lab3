@@ -1,0 +1,16 @@
+{
+  "accepted_runs": 48,
+  "thermal_limited_configurations": 0,
+  "remaining_planned_runs": 0,
+  "remaining_potential_energy_windows": 0,
+  "observed_mean_inter_run_overhead_s": 11.159749066020936,
+  "estimated_remaining_minutes": 0.0,
+  "rough_range_minutes": [
+    0.0,
+    0.0
+  ],
+  "estimated_finish_utc": "2026-12-03T01:12+00:00",
+  "observed_engine_shape_groups": 2,
+  "scope": "Remaining scheduled timing repetitions and any already-requested energy windows.",
+  "caveat": "Heuristic from nearest observed settings and measured cooldown gaps; additional thermal exclusions can reduce the time."
+}

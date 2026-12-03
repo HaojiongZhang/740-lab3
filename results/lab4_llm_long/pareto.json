@@ -1,0 +1,14 @@
+{
+  "p8192_n1024": {
+    "completed_configurations": 0,
+    "throughput_latency_frontier": [],
+    "three_metric_frontier": null,
+    "three_metric_ranking_status": "unavailable: no validated energy measurements"
+  },
+  "p1024_n8192": {
+    "completed_configurations": 0,
+    "throughput_latency_frontier": [],
+    "three_metric_frontier": null,
+    "three_metric_ranking_status": "unavailable: no validated energy measurements"
+  }
+}

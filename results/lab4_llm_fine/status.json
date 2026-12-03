@@ -1,0 +1,33 @@
+{
+  "last_config": {
+    "engine": "gpu+npu",
+    "threads": 1,
+    "ngl": 16,
+    "prompt": 64,
+    "generated": 512,
+    "flash_attention": "on",
+    "batch": 2048,
+    "ubatch": 16,
+    "cpu_cap_khz": 2112000,
+    "poll": "on",
+    "split": "1/1",
+    "cache_k": "f16",
+    "cache_v": "f16"
+  },
+  "last_rep": 3,
+  "ok": true,
+  "errors": [],
+  "metrics": {
+    "latency_s": 9.664940152,
+    "trace_latency_s": 9.66470333,
+    "prefill_s": 0.248049375,
+    "decode_s": 9.415848955,
+    "first_decode_completion_s": 0.270433281,
+    "prefill_tokens_s": 258.01314758402435,
+    "decode_tokens_s": 54.37640327993133,
+    "energy_j": null,
+    "mean_itl_ms": 18.384090115459884,
+    "p95_itl_ms": 19.694948
+  },
+  "timestamp": 1796259986.7396019
+}

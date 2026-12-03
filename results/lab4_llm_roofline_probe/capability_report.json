@@ -1,0 +1,60 @@
+{
+  "complete_dram_roofline_verified": false,
+  "fine_sweep_started": false,
+  "verified": {
+    "phase_timing": "Existing monotonic observer, exact completion counts and native-time agreement",
+    "cpu_pmu": "Nonzero cycles, instructions, L2 refills, L2 writebacks, SIMD-class operations and memory-stall events",
+    "npu_profile": {
+      "npu_only_pmu_records": 2074,
+      "mixed_pmu_records": 991,
+      "fields": [
+        "op type",
+        "tensor dimensions",
+        "data types",
+        "microseconds",
+        "cycles",
+        "8 raw PMU words"
+      ]
+    },
+    "gpu_busy": "Readable; nonzero 338008 / 1002588 during mixed probe, coarse system-wide accounting",
+    "cpu_gpu_clocks": "Readable",
+    "cdsp_clock_and_q6": "Changed during active probe",
+    "llcc_raw_read_counter": {
+      "opened": true,
+      "read_bytes": [
+        24,
+        24
+      ],
+      "idle_count": 5552,
+      "after_stream_count": 1874232,
+      "enabled_ns": 13339375,
+      "running_ns": 13339375,
+      "checksum": 201326592,
+      "scope": "CPU0 system-wide LLCC read event; units and accelerator coverage unverified"
+    }
+  },
+  "unverified_or_missing": {
+    "dram_bytes": "No validated read+write byte counter covering CPU, GPU, NPU and DMA",
+    "llcc_units_and_scope": "Raw CPU0 event counts verified; byte conversion and accelerator attribution not verified",
+    "npu_pmu_semantics": "Default counters record; full v81 event definitions and DMA coverage not validated",
+    "hmx_hvx_percent": "Readable but stayed zero during active probes; do not use for utilization",
+    "executed_flops": "No verified all-engine hardware operation count; graph-based useful operations remain a derived metric",
+    "roofline_ceilings": "Matching per-engine compute and bandwidth calibration not performed",
+    "phase_counter_attribution": "New diagnostic logs include warmup; phase-aligned aggregation still required"
+  },
+  "controls": {
+    "diagnostic_token_pair": [
+      32,
+      8
+    ],
+    "flash_attention": "on",
+    "stop_threshold_c": 65,
+    "peak_probe_c": 39.9,
+    "clock_limits_restored_khz": [
+      3628800,
+      4608000
+    ],
+    "benchmark_remaining_running": false
+  },
+  "collection_hooks": "scripts/llm_roofline_telemetry.py; diagnostic profiles must remain separate from performance timing"
+}

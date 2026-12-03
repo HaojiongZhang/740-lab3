@@ -1,0 +1,11 @@
+{
+  "planned_configurations": 16,
+  "planned_runs": 48,
+  "accepted_runs": 48,
+  "completed_configurations": 16,
+  "thermal_stops": 0,
+  "energy_estimates": 0,
+  "power_capture_configurations": 0,
+  "energy_status": "Not requested: throughput and latency only",
+  "frontier_status": "Descriptive frontiers of configuration means; comparisons require repeated measurements"
+}

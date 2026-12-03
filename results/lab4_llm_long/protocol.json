@@ -1,0 +1,32 @@
+{
+  "workload": "Supplied Llama 3.2 1B Instruct Q4_0 GGUF, llama.cpp 8642541b2 build 11960",
+  "token_pairs_prompt_generated": [[8192, 1024], [1024, 8192]],
+  "threads": [1, 3, 5, 7, 8],
+  "placements": {
+    "cpu": [0],
+    "gpu": [4, 8, 12, 16, 99],
+    "npu": [4, 8, 12, 16, 99],
+    "gpu+npu_equal_layer_split": [8, 99]
+  },
+  "cpu_affinity": "One-thread runs pinned to core 7; other thread counts permitted on cores 0-7 with strict affinity",
+  "flash_attention": "Explicit -fa on; accepted CSV rows must confirm flash_attn=1",
+  "batch": 2048,
+  "microbatch": 512,
+  "kv_cache": "FP16 K and V",
+  "npu_polling": "GGML_HEXAGON_OPPOLL=1",
+  "cpu_frequency_ceiling_khz": 2112000,
+  "gpu_frequency": "Original automatic settings",
+  "htp_power_mode": "Supplied backend default",
+  "temperature_start_max_c": 38,
+  "temperature_stop_c": 65,
+  "temperature_sampling": "Approximately every 0.4 seconds plus telemetry overhead; sampled readings can overshoot the stop threshold",
+  "thermal_failure": "Terminate active benchmark, retain failed raw record, cool before next setting. Do not use incomplete measurements in performance means. Do not repeat the same thermally stopped setting without a changed cooling policy.",
+  "repetitions": "Three independent processes per feasible setting, one timed combined pp+tg trial after benchmark warmup, shuffled order per round with seed 740",
+  "latency": "Native monotonic combined prompt-plus-generation benchmark duration. Includes benchmark token preparation and engine coordination, excludes model loading, tokenization and sampling.",
+  "throughput": "Requested generated tokens divided by time between entering the decode phase and completing its final synchronization",
+  "first_decode_completion": "Time from measured prefill start to first single-token decode completion. Synthetic benchmark diagnostic, not real-text time to first sampled token.",
+  "inter_token_latency": "Successive completed single-token decode synchronization timestamps on board",
+  "instrumentation": "LD_PRELOAD observer of llama_memory_clear, llama_set_n_threads, llama_synchronize and llama_free. Filter direct llama-bench-impl callers. Trace must have exactly the requested decode completions and agree with native benchmark latency within 2%.",
+  "energy": "Unavailable until a validated supply energy measurement is provided. Battery current/voltage nodes have not been validated as whole-board input power. Do not rank three metrics using fabricated energy.",
+  "comparison": "Separate Pareto frontier per token pair. Throughput/latency frontier can be computed from repeated accepted runs. Three-metric frontier and equal-weight geometric score require valid energy measurements."
+}

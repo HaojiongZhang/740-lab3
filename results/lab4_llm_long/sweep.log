@@ -1,0 +1,137 @@
+{"config": {"engine": "gpu", "threads": 1, "ngl": 99, "prompt": 1024, "generated": 8192, "flash_attention": "on", "batch": 2048, "ubatch": 512, "cpu_cap_khz": 2112000, "poll": "on", "split": null}, "rep": 1, "ok": false, "errors": ["thermal_stop", "invalid_trace"], "metrics": {}, "peak_c": 58.9}
+Traceback (most recent call last):
+  File "/workspace/scripts/sweep_lab4_llm.py", line 239, in <module>
+    main()
+  File "/workspace/scripts/sweep_lab4_llm.py", line 234, in main
+    measure(p,c,rep)
+  File "/workspace/scripts/sweep_lab4_llm.py", line 189, in measure
+    raise RuntimeError("Thermal guard stopped the workload. Results saved.")
+RuntimeError: Thermal guard stopped the workload. Results saved.
+{"config": {"engine": "gpu", "threads": 1, "ngl": 99, "prompt": 1024, "generated": 8192, "flash_attention": "on", "batch": 2048, "ubatch": 512, "cpu_cap_khz": 2112000, "poll": "on", "split": null}, "rep": 1, "ok": false, "errors": ["thermal_stop", "invalid_trace"], "metrics": {}, "peak_c": 67.4}
+Traceback (most recent call last):
+  File "/workspace/scripts/sweep_lab4_llm.py", line 239, in <module>
+    main()
+  File "/workspace/scripts/sweep_lab4_llm.py", line 234, in main
+    measure(p,c,rep)
+  File "/workspace/scripts/sweep_lab4_llm.py", line 189, in measure
+    raise RuntimeError("Thermal guard stopped the workload. Results saved.")
+RuntimeError: Thermal guard stopped the workload. Results saved.
+{"config": {"engine": "gpu", "threads": 8, "ngl": 99, "prompt": 1024, "generated": 8192, "flash_attention": "on", "batch": 2048, "ubatch": 512, "cpu_cap_khz": 2112000, "poll": "on", "split": null}, "rep": 1, "ok": false, "errors": ["thermal_stop", "invalid_trace"], "metrics": {}, "peak_c": 66.3}
+{"config": {"engine": "gpu", "threads": 1, "ngl": 99, "prompt": 8192, "generated": 1024, "flash_attention": "on", "batch": 2048, "ubatch": 512, "cpu_cap_khz": 2112000, "poll": "on", "split": null}, "rep": 1, "ok": false, "errors": ["thermal_stop", "invalid_trace"], "metrics": {}, "peak_c": 66.7}
+{"config": {"engine": "gpu", "threads": 5, "ngl": 12, "prompt": 8192, "generated": 1024, "flash_attention": "on", "batch": 2048, "ubatch": 512, "cpu_cap_khz": 2112000, "poll": "on", "split": null}, "rep": 1, "ok": false, "errors": ["thermal_stop", "invalid_trace"], "metrics": {}, "peak_c": 65.5}
+{"config": {"engine": "gpu", "threads": 5, "ngl": 8, "prompt": 8192, "generated": 1024, "flash_attention": "on", "batch": 2048, "ubatch": 512, "cpu_cap_khz": 2112000, "poll": "on", "split": null}, "rep": 1, "ok": false, "errors": ["thermal_stop", "invalid_trace"], "metrics": {}, "peak_c": 69.4}
+{"config": {"engine": "npu", "threads": 5, "ngl": 16, "prompt": 8192, "generated": 1024, "flash_attention": "on", "batch": 2048, "ubatch": 512, "cpu_cap_khz": 2112000, "poll": "on", "split": null}, "rep": 1, "ok": false, "errors": ["thermal_stop", "invalid_trace"], "metrics": {}, "peak_c": 74.2}
+{"config": {"engine": "npu", "threads": 8, "ngl": 99, "prompt": 1024, "generated": 8192, "flash_attention": "on", "batch": 2048, "ubatch": 512, "cpu_cap_khz": 2112000, "poll": "on", "split": null}, "rep": 1, "ok": false, "errors": ["thermal_stop", "invalid_trace"], "metrics": {}, "peak_c": 65.3}
+{"config": {"engine": "npu", "threads": 8, "ngl": 8, "prompt": 8192, "generated": 1024, "flash_attention": "on", "batch": 2048, "ubatch": 512, "cpu_cap_khz": 2112000, "poll": "on", "split": null}, "rep": 1, "ok": false, "errors": ["thermal_stop", "invalid_trace"], "metrics": {}, "peak_c": 66.3}
+Cooling 41.8 C
+Traceback (most recent call last):
+  File "/workspace/scripts/sweep_lab4_llm.py", line 114, in measure
+    stdout, stderr, rc = job.result(timeout=0.4)
+  File "/usr/lib/python3.10/concurrent/futures/_base.py", line 460, in result
+    raise TimeoutError()
+concurrent.futures._base.TimeoutError
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/workspace/scripts/sweep_lab4_llm.py", line 117, in measure
+    temps = temperature(p)
+  File "/workspace/scripts/sweep_lab4_llm.py", line 66, in temperature
+    raise RuntimeError("Missing temperature telemetry")
+RuntimeError: Missing temperature telemetry
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/workspace/scripts/sweep_lab4_llm.py", line 248, in <module>
+    main()
+  File "/workspace/scripts/sweep_lab4_llm.py", line 238, in main
+    result = measure(p,c,rep)
+  File "/workspace/scripts/sweep_lab4_llm.py", line 110, in measure
+    with ThreadPoolExecutor(max_workers=1) as pool:
+  File "/usr/lib/python3.10/concurrent/futures/_base.py", line 649, in __exit__
+    self.shutdown(wait=True)
+  File "/usr/lib/python3.10/concurrent/futures/thread.py", line 235, in shutdown
+    t.join()
+  File "/usr/lib/python3.10/threading.py", line 1096, in join
+    self._wait_for_tstate_lock()
+  File "/usr/lib/python3.10/threading.py", line 1116, in _wait_for_tstate_lock
+    if lock.acquire(block, timeout):
+  File "/workspace/scripts/sweep_lab4_llm.py", line 214, in interrupt
+    raise KeyboardInterrupt
+KeyboardInterrupt
+Traceback (most recent call last):
+  File "/workspace/scripts/sweep_lab4_llm.py", line 127, in measure
+    stdout, stderr, rc = job.result(timeout=0.4)
+  File "/usr/lib/python3.10/concurrent/futures/_base.py", line 460, in result
+    raise TimeoutError()
+concurrent.futures._base.TimeoutError
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/workspace/scripts/sweep_lab4_llm.py", line 273, in <module>
+    main()
+  File "/workspace/scripts/sweep_lab4_llm.py", line 263, in main
+    result = measure(p,c,rep)
+  File "/workspace/scripts/sweep_lab4_llm.py", line 130, in measure
+    temps = temperature(p)
+  File "/workspace/scripts/sweep_lab4_llm.py", line 66, in temperature
+    raise RuntimeError("Missing temperature telemetry")
+RuntimeError: Missing temperature telemetry
+{"config": {"engine": "gpu", "threads": 7, "ngl": 99, "prompt": 1024, "generated": 8192, "flash_attention": "on", "batch": 2048, "ubatch": 512, "cpu_cap_khz": 2112000, "poll": "on", "split": null}, "rep": 1, "ok": false, "errors": ["thermal_stop", "invalid_trace"], "metrics": {}, "peak_c": 66.3}
+{"config": {"engine": "gpu", "threads": 8, "ngl": 12, "prompt": 1024, "generated": 8192, "flash_attention": "on", "batch": 2048, "ubatch": 512, "cpu_cap_khz": 2112000, "poll": "on", "split": null}, "rep": 1, "ok": false, "errors": ["thermal_stop", "invalid_trace"], "metrics": {}, "peak_c": 65.1}
+{"config": {"engine": "npu", "threads": 8, "ngl": 4, "prompt": 1024, "generated": 8192, "flash_attention": "on", "batch": 2048, "ubatch": 512, "cpu_cap_khz": 2112000, "poll": "on", "split": null}, "rep": 1, "ok": false, "errors": ["thermal_stop", "invalid_trace"], "metrics": {}, "peak_c": 65.1}
+Cooling 39.5 C
+{"config": {"engine": "gpu", "threads": 1, "ngl": 16, "prompt": 8192, "generated": 1024, "flash_attention": "on", "batch": 2048, "ubatch": 512, "cpu_cap_khz": 2112000, "poll": "on", "split": null}, "rep": 1, "ok": false, "errors": ["thermal_stop", "invalid_trace"], "metrics": {}, "peak_c": 65.1}
+{"config": {"engine": "npu", "threads": 1, "ngl": 99, "prompt": 8192, "generated": 1024, "flash_attention": "on", "batch": 2048, "ubatch": 512, "cpu_cap_khz": 2112000, "poll": "on", "split": null}, "rep": 1, "ok": false, "errors": ["thermal_stop", "invalid_trace"], "metrics": {}, "peak_c": 67.2}
+{"config": {"engine": "npu", "threads": 3, "ngl": 16, "prompt": 8192, "generated": 1024, "flash_attention": "on", "batch": 2048, "ubatch": 512, "cpu_cap_khz": 2112000, "poll": "on", "split": null}, "rep": 1, "ok": false, "errors": ["thermal_stop", "invalid_trace"], "metrics": {}, "peak_c": 66.1}
+{"config": {"engine": "gpu+npu", "threads": 7, "ngl": 8, "prompt": 1024, "generated": 8192, "flash_attention": "on", "batch": 2048, "ubatch": 512, "cpu_cap_khz": 2112000, "poll": "on", "split": "1/1"}, "rep": 1, "ok": false, "errors": ["thermal_stop", "invalid_trace"], "metrics": {}, "peak_c": 65.5}
+{"config": {"engine": "gpu", "threads": 7, "ngl": 12, "prompt": 8192, "generated": 1024, "flash_attention": "on", "batch": 2048, "ubatch": 512, "cpu_cap_khz": 2112000, "poll": "on", "split": null}, "rep": 1, "ok": false, "errors": ["thermal_stop", "invalid_trace"], "metrics": {}, "peak_c": 71.3}
+{"config": {"engine": "npu", "threads": 8, "ngl": 12, "prompt": 1024, "generated": 8192, "flash_attention": "on", "batch": 2048, "ubatch": 512, "cpu_cap_khz": 2112000, "poll": "on", "split": null}, "rep": 1, "ok": false, "errors": ["thermal_stop", "invalid_trace"], "metrics": {}, "peak_c": 65.7}
+Cooling 39.3 C
+{"config": {"engine": "cpu", "threads": 3, "ngl": 0, "prompt": 1024, "generated": 8192, "flash_attention": "on", "batch": 2048, "ubatch": 512, "cpu_cap_khz": 2112000, "poll": "on", "split": null}, "rep": 1, "ok": false, "errors": ["backend_failed", "telemetry_failure", "invalid_trace"], "metrics": {}, "peak_c": 51.2}
+Traceback (most recent call last):
+  File "/workspace/scripts/sweep_lab4_llm.py", line 286, in <module>
+    main()
+  File "/workspace/scripts/sweep_lab4_llm.py", line 280, in main
+    raise RuntimeError("Nonthermal measurement failure; inspect saved diagnostics")
+RuntimeError: Nonthermal measurement failure; inspect saved diagnostics
+Traceback (most recent call last):
+  File "/workspace/scripts/sweep_lab4_llm.py", line 289, in <module>
+    main()
+  File "/workspace/scripts/sweep_lab4_llm.py", line 279, in main
+    result = measure(p,c,rep)
+  File "/workspace/scripts/sweep_lab4_llm.py", line 131, in measure
+    stdout, stderr, rc = job.result(timeout=0.4)
+  File "/usr/lib/python3.10/concurrent/futures/_base.py", line 453, in result
+    self._condition.wait(timeout)
+  File "/usr/lib/python3.10/threading.py", line 324, in wait
+    gotit = waiter.acquire(True, timeout)
+  File "/workspace/scripts/sweep_lab4_llm.py", line 254, in interrupt
+    raise KeyboardInterrupt
+KeyboardInterrupt
+{"config": {"engine": "cpu", "threads": 3, "ngl": 0, "prompt": 1024, "generated": 8192, "flash_attention": "on", "batch": 2048, "ubatch": 512, "cpu_cap_khz": 2112000, "poll": "on", "split": null}, "rep": 1, "ok": true, "errors": [], "metrics": {"latency_s": 830.282932027, "trace_latency_s": 830.281545777, "prefill_s": 8.528313642, "decode_s": 821.753227499, "first_decode_completion_s": 8.567137913, "prefill_tokens_s": 120.07063095768821, "decode_tokens_s": 9.968929510544537, "energy_j": null, "mean_itl_ms": 100.31918054743011, "p95_itl_ms": 195.684531}, "peak_c": 51.2}
+{"config": {"engine": "npu", "threads": 1, "ngl": 16, "prompt": 1024, "generated": 8192, "flash_attention": "on", "batch": 2048, "ubatch": 512, "cpu_cap_khz": 2112000, "poll": "on", "split": null}, "rep": 1, "ok": false, "errors": ["thermal_stop", "invalid_trace"], "metrics": {}, "peak_c": 68.4}
+{"config": {"engine": "npu", "threads": 7, "ngl": 8, "prompt": 1024, "generated": 8192, "flash_attention": "on", "batch": 2048, "ubatch": 512, "cpu_cap_khz": 2112000, "poll": "on", "split": null}, "rep": 1, "ok": false, "errors": ["thermal_stop", "invalid_trace"], "metrics": {}, "peak_c": 65.5}
+Cooling 40.7 C
+{"config": {"engine": "npu", "threads": 3, "ngl": 4, "prompt": 1024, "generated": 8192, "flash_attention": "on", "batch": 2048, "ubatch": 512, "cpu_cap_khz": 2112000, "poll": "on", "split": null}, "rep": 1, "ok": true, "errors": [], "metrics": {"latency_s": 588.117719828, "trace_latency_s": 588.116350609, "prefill_s": 7.303751195, "decode_s": 580.812596705, "first_decode_completion_s": 7.332572914, "prefill_tokens_s": 140.2019281134617, "decode_tokens_s": 14.1043772922177, "energy_j": null, "mean_itl_ms": 70.9051126474179, "p95_itl_ms": 131.74151}, "peak_c": 62.0}
+{"config": {"engine": "npu", "threads": 1, "ngl": 12, "prompt": 1024, "generated": 8192, "flash_attention": "on", "batch": 2048, "ubatch": 512, "cpu_cap_khz": 2112000, "poll": "on", "split": null}, "rep": 1, "ok": false, "errors": ["thermal_stop", "invalid_trace"], "metrics": {}, "peak_c": 65.3}
+Cooling 43.2 C
+Cooling 38.7 C
+{"config": {"engine": "gpu", "threads": 7, "ngl": 4, "prompt": 8192, "generated": 1024, "flash_attention": "on", "batch": 2048, "ubatch": 512, "cpu_cap_khz": 2112000, "poll": "on", "split": null}, "rep": 1, "ok": false, "errors": ["thermal_stop", "invalid_trace"], "metrics": {}, "peak_c": 65.1}
+Cooling 42.6 C
+Traceback (most recent call last):
+  File "/workspace/scripts/sweep_lab4_llm.py", line 298, in <module>
+    main()
+  File "/workspace/scripts/sweep_lab4_llm.py", line 288, in main
+    result = measure(p,c,rep)
+  File "/workspace/scripts/sweep_lab4_llm.py", line 140, in measure
+    stdout, stderr, rc = job.result(timeout=0.4)
+  File "/usr/lib/python3.10/concurrent/futures/_base.py", line 453, in result
+    self._condition.wait(timeout)
+  File "/usr/lib/python3.10/threading.py", line 324, in wait
+    gotit = waiter.acquire(True, timeout)
+  File "/workspace/scripts/sweep_lab4_llm.py", line 263, in interrupt
+    raise KeyboardInterrupt
+KeyboardInterrupt

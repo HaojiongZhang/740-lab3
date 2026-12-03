@@ -1,0 +1,10 @@
+{
+  "affected_setting": {"engine":"gpu","threads":7,"ngl":99,"prompt":1024,"generated":8192},
+  "requested_stop_c":65,
+  "independently_observed_maxima_c":{"ddr":105.8,"gpuss-7":105.5},
+  "accepted_measurement":false,
+  "failure":"The host thermal guard sent SIGTERM. The benchmark remained active, and a future timeout led into a blocking thread-pool shutdown. The main guard stopped sampling while waiting for the benchmark.",
+  "recovery":"Independently detected overheating, sent root SIGKILL, stopped the sweep runner, restored original CPU frequency ceilings, and verified no benchmark PID remained.",
+  "fix":"Board-side watchdog samples sensors every 0.2 s and sends SIGKILL to the owned worker on a sampled >=65 C or missing telemetry. Host-side guard also uses SIGKILL and handles exceptions before joining worker threads.",
+  "verification":"Harmless-process tests passed for normal completion, simulated 66 C, and missing telemetry. Board cooled below 38 C before backend revalidation."
+}

@@ -1,0 +1,34 @@
+{
+  "objective": "Throughput and latency tuning of the four shortlisted workload-specific placements",
+  "configurations": 16,
+  "planned_timing_runs": 48,
+  "repetitions": 3,
+  "shortlist": [
+    {"engine": "npu", "threads": 4, "ngl": 16, "prompt": 512, "generated": 64},
+    {"engine": "npu", "threads": 8, "ngl": 4, "prompt": 512, "generated": 64},
+    {"engine": "gpu+npu", "threads": 4, "ngl": 16, "prompt": 64, "generated": 512},
+    {"engine": "gpu+npu", "threads": 1, "ngl": 16, "prompt": 64, "generated": 512}
+  ],
+  "batch": 2048,
+  "microbatch_by_prompt": {"512": [512, 128], "64": [64, 16]},
+  "kv_types_k_and_v": ["f16", "q8_0"],
+  "flash_attention": "on",
+  "model": "Supplied Llama-3.2-1B-Instruct-Q4_0, build 8642541b2",
+  "cpu_clock_ceiling_khz": 2112000,
+  "mixed_gpu_npu_split": "1/1, layer",
+  "npu_polling": "on",
+  "temperature_start_max_c": 38,
+  "temperature_stop_c": 65,
+  "thermal_policy": "Independent board SIGKILL guard plus host monitoring; no further repetitions after a thermal stop for that setting",
+  "order": "Shuffled each round, seed 740",
+  "warmup": "Standard supplied benchmark warmup before each timed request",
+  "latency": "Native prompt-plus-generation duration, excluding model loading, tokenization and sampling",
+  "throughput": "Prefill and decode token rates from on-board completed phase timings",
+  "energy_requested": false,
+  "extra_profiling_enabled": false,
+  "caveats": [
+    "KV cache precision can change backend operator support and placement; same ngl does not prove identical per-op routing",
+    "Successful synthetic benchmarking does not establish equivalent language quality for quantized KV",
+    "No fallback to flash attention off or a different cache type is allowed"
+  ]
+}
