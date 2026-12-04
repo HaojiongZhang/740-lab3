@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "main_pages": 4,
+  "reference_pages": 1,
+  "unresolved_pdf_references": false,
+  "all_pages_visually_inspected": true,
+  "format": "acmart sigconf; default margins, fonts and spacing",
+  "vector_figures": true,
+  "text_overflow_diagnostics": false
+}

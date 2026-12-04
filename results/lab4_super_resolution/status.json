@@ -1,0 +1,260 @@
+{
+  "config": {
+    "mode": "split",
+    "variant": "t128_h0",
+    "mapping": "cpu>cpu"
+  },
+  "rep": 3,
+  "validation": false,
+  "ok": true,
+  "thermal_stop": false,
+  "guard_log": "",
+  "temperatures": [
+    {
+      "cpullc-0-0": 30.8,
+      "cpullc-0-1": 31.2,
+      "cpu-0-2-1": 31.0,
+      "cpu-0-3-0": 31.0,
+      "cpu-0-3-1": 31.4,
+      "cpu-0-4-0": 31.0,
+      "cpu-0-4-1": 30.6,
+      "cpu-0-5-0": 31.0,
+      "cpu-0-5-1": 31.8,
+      "cpullc-1-0": 30.5,
+      "cpullc-1-1": 31.6,
+      "cpu-1-0-0": 30.6,
+      "cpu-1-0-1": 30.6,
+      "cpu-1-1-0": 30.6,
+      "cpu-1-1-1": 30.2,
+      "nsphvx-0": 30.3,
+      "nsphvx-1": 30.7,
+      "nsphvx-2": 30.7,
+      "nsphvx-3": 30.7,
+      "nsphmx-0": 30.3,
+      "nsphmx-1": 30.7,
+      "nsphmx-2": 30.7,
+      "nsphmx-3": 30.3,
+      "gpuss-0": 30.2,
+      "gpuss-1": 31.0,
+      "gpuss-2": 30.6,
+      "gpuss-3": 30.6,
+      "gpuss-4": 30.6,
+      "gpuss-5": 30.6,
+      "gpuss-6": 31.0,
+      "gpuss-7": 30.2,
+      "gpuss-8": 31.0,
+      "gpuss-9": 30.6,
+      "gpuss-10": 30.2,
+      "ddr": 31.0,
+      "cpu-0-0-0": 30.6,
+      "cpu-0-0-1": 31.0,
+      "cpu-0-1-0": 30.2,
+      "cpu-0-1-1": 31.0,
+      "cpu-0-2-0": 31.0
+    },
+    {
+      "cpullc-0-0": 39.7,
+      "cpullc-0-1": 41.3,
+      "cpu-0-2-1": 39.1,
+      "cpu-0-3-0": 37.2,
+      "cpu-0-3-1": 38.7,
+      "cpu-0-4-0": 41.8,
+      "cpu-0-4-1": 42.6,
+      "cpu-0-5-0": 40.3,
+      "cpu-0-5-1": 40.7,
+      "cpullc-1-0": 39.3,
+      "cpullc-1-1": 40.9,
+      "cpu-1-0-0": 40.7,
+      "cpu-1-0-1": 41.1,
+      "cpu-1-1-0": 45.7,
+      "cpu-1-1-1": 45.3,
+      "nsphvx-0": 31.1,
+      "nsphvx-1": 30.7,
+      "nsphvx-2": 31.1,
+      "nsphvx-3": 31.1,
+      "nsphmx-0": 30.7,
+      "nsphmx-1": 30.7,
+      "nsphmx-2": 30.7,
+      "nsphmx-3": 31.5,
+      "gpuss-0": 31.0,
+      "gpuss-1": 31.8,
+      "gpuss-2": 31.8,
+      "gpuss-3": 31.0,
+      "gpuss-4": 31.0,
+      "gpuss-5": 31.4,
+      "gpuss-6": 32.1,
+      "gpuss-7": 32.5,
+      "gpuss-8": 32.1,
+      "gpuss-9": 32.1,
+      "gpuss-10": 31.4,
+      "ddr": 32.9,
+      "cpu-0-0-0": 42.6,
+      "cpu-0-0-1": 43.4,
+      "cpu-0-1-0": 39.5,
+      "cpu-0-1-1": 40.3,
+      "cpu-0-2-0": 38.0
+    },
+    {
+      "cpullc-0-0": 42.8,
+      "cpullc-0-1": 43.6,
+      "cpu-0-2-1": 41.5,
+      "cpu-0-3-0": 39.1,
+      "cpu-0-3-1": 40.7,
+      "cpu-0-4-0": 44.6,
+      "cpu-0-4-1": 45.7,
+      "cpu-0-5-0": 42.6,
+      "cpu-0-5-1": 42.6,
+      "cpullc-1-0": 42.0,
+      "cpullc-1-1": 44.0,
+      "cpu-1-0-0": 43.4,
+      "cpu-1-0-1": 44.2,
+      "cpu-1-1-0": 48.4,
+      "cpu-1-1-1": 47.7,
+      "nsphvx-0": 32.3,
+      "nsphvx-1": 32.3,
+      "nsphvx-2": 31.9,
+      "nsphvx-3": 32.3,
+      "nsphmx-0": 32.3,
+      "nsphmx-1": 32.3,
+      "nsphmx-2": 33.0,
+      "nsphmx-3": 33.8,
+      "gpuss-0": 32.1,
+      "gpuss-1": 32.5,
+      "gpuss-2": 33.3,
+      "gpuss-3": 32.1,
+      "gpuss-4": 31.8,
+      "gpuss-5": 32.1,
+      "gpuss-6": 33.7,
+      "gpuss-7": 33.7,
+      "gpuss-8": 33.3,
+      "gpuss-9": 33.7,
+      "gpuss-10": 32.5,
+      "ddr": 34.9,
+      "cpu-0-0-0": 44.9,
+      "cpu-0-0-1": 46.1,
+      "cpu-0-1-0": 41.8,
+      "cpu-0-1-1": 42.2,
+      "cpu-0-2-0": 40.7
+    }
+  ],
+  "peak_c": 48.4,
+  "host_wall_s": 1.1659664639955736,
+  "assignments": [
+    {
+      "engine": "cpu",
+      "mask": "80",
+      "stage": "trunk"
+    },
+    {
+      "engine": "cpu",
+      "mask": "80",
+      "stage": "tail"
+    }
+  ],
+  "commands": [
+    "env LD_LIBRARY_PATH=/data/local/tmp/part2_sr_sweep ADSP_LIBRARY_PATH=/data/local/tmp/part2_sr_sweep taskset 80 /data/local/tmp/part2_sr_sweep/qnn-net-run --dlc_path /data/local/tmp/part2_sr_sweep/trunk.dlc --backend libQnnCpu.so --input_list /data/local/tmp/part2_sr_sweep/split_t128_h0_cpu_to_cpu_r3/trunk_inputs.txt --output_dir /data/local/tmp/part2_sr_sweep/split_t128_h0_cpu_to_cpu_r3/trunk --num_inferences 4 --keep_num_outputs 4 --profiling_level basic --perf_profile balanced --synchronous > /data/local/tmp/part2_sr_sweep/split_t128_h0_cpu_to_cpu_r3/trunk.stdout 2> /data/local/tmp/part2_sr_sweep/split_t128_h0_cpu_to_cpu_r3/trunk.stderr && env LD_LIBRARY_PATH=/data/local/tmp/part2_sr_sweep ADSP_LIBRARY_PATH=/data/local/tmp/part2_sr_sweep taskset 80 /data/local/tmp/part2_sr_sweep/qnn-net-run --dlc_path /data/local/tmp/part2_sr_sweep/tail.dlc --backend libQnnCpu.so --input_list /data/local/tmp/part2_sr_sweep/split_t128_h0_cpu_to_cpu_r3/tail_inputs.txt --output_dir /data/local/tmp/part2_sr_sweep/split_t128_h0_cpu_to_cpu_r3/tail --num_inferences 4 --keep_num_outputs 1 --profiling_level basic --perf_profile balanced --synchronous > /data/local/tmp/part2_sr_sweep/split_t128_h0_cpu_to_cpu_r3/tail.stdout 2> /data/local/tmp/part2_sr_sweep/split_t128_h0_cpu_to_cpu_r3/tail.stderr"
+  ],
+  "timestamp": 1796352688.982976,
+  "timer": {
+    "start_ns": 2846854580214,
+    "end_ns": 2847861077922,
+    "batch_wall_ns": 1006497708,
+    "worker_wall_ns": [
+      1006497656
+    ],
+    "exit_codes": [
+      0
+    ]
+  },
+  "profiles": [
+    {
+      "executions": [
+        {
+          "start_ns": 2846896561000,
+          "end_ns": 2847100270000,
+          "duration_ns": 203709000
+        },
+        {
+          "start_ns": 2847134866000,
+          "end_ns": 2847301876000,
+          "duration_ns": 167010000
+        },
+        {
+          "start_ns": 2847336292000,
+          "end_ns": 2847501314000,
+          "duration_ns": 165022000
+        },
+        {
+          "start_ns": 2847535776000,
+          "end_ns": 2847698950000,
+          "duration_ns": 163174000
+        }
+      ],
+      "setup_s": {
+        "INIT": 0.012348,
+        "COMPOSE GRAPHS": 0.012234,
+        "FINALIZE": 0.000112,
+        "DE-INIT": 0.003579
+      },
+      "clock_alignment_verified": true,
+      "executions_per_image": 1
+    },
+    {
+      "executions": [
+        {
+          "start_ns": 2847793715000,
+          "end_ns": 2847800909000,
+          "duration_ns": 7194000
+        },
+        {
+          "start_ns": 2847838057000,
+          "end_ns": 2847843534000,
+          "duration_ns": 5477000
+        },
+        {
+          "start_ns": 2847844228000,
+          "end_ns": 2847849661000,
+          "duration_ns": 5433000
+        },
+        {
+          "start_ns": 2847850296000,
+          "end_ns": 2847855161000,
+          "duration_ns": 4865000
+        }
+      ],
+      "setup_s": {
+        "INIT": 0.00392,
+        "COMPOSE GRAPHS": 0.00385,
+        "FINALIZE": 6.6e-05,
+        "DE-INIT": 0.000836
+      },
+      "clock_alignment_verified": true,
+      "executions_per_image": 1
+    }
+  ],
+  "metrics": {
+    "batch_wall_s": 1.006497708,
+    "cold_images_s": 3.974176958582801,
+    "warm_latency_s": 0.5138073333333333,
+    "warm_latency_samples_s": [
+      0.708668,
+      0.513369,
+      0.319385
+    ],
+    "warm_images_s": 4.164960189922184,
+    "warm_graph_work_s": 0.170327
+  },
+  "backend_check": {
+    "rmse": 2.891179007841172e-07,
+    "psnr_db": 130.77850036159978,
+    "relative_l2": 5.023844363646563e-07
+  },
+  "fidelity_to_whole": {
+    "rmse": 2.891179007841172e-07,
+    "psnr_db": 130.77850036159978,
+    "relative_l2": 5.023844363646563e-07
+  },
+  "quality_budget_met": true,
+  "errors": [],
+  "assembled_sha256": "dd497ce14eb1556eb16439d63f25145ae8f9372a5ccd722acd33f001687661af"
+}

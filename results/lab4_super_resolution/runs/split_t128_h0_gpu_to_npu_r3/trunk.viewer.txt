@@ -1,0 +1,58 @@
+Input Log File Location: /workspace/results/lab4_super_resolution/runs/split_t128_h0_gpu_to_npu_r3/trunk.log
+Log File Created: Mon Sep 22 15:46:21 2025
+Time Scale: 1e-06
+Epoch Timestamp: 1758555981176223 Steady Clock Timestamp: 2543947770
+Generated using: 
+qnn-profile-viewer: v2.40.0.251030114326_189385
+qnn-net-run: v2.40.0.251030114326_189385
+Backend: v2.40.0.251030114326_189385
+
+Qnn Init/Prepare/Finalize/De-Init/Execute/Lib-Load Statistics:
+------------------------------------------------------------
+Init Stats:
+-----------
+    NetRun: 387303 us
+
+Compose Graphs Stats:
+--------------
+    NetRun: 10785 us
+
+Finalize Stats:
+---------------
+Graph 0 (trunk):
+    NetRun: 376502 us
+    Backend (QnnGraph_finalize): 376497 us
+
+De-Init Stats:
+--------------
+    NetRun: 4878 us
+    Backend (QnnContext_free): 4875 us
+
+Execute Stats (Overall):
+------------------------
+    NetRun IPS (includes IO and misc. time): 9.6262 inf/sec 
+
+Execute Stats (Average):
+------------------------
+Total Inference Time: 
+---------------------
+Graph 0 (trunk):
+    NetRun: 54072 us
+    Backend (QnnGraph_execute): 54060 us
+
+Execute Stats (Min):
+------------------------
+Total Inference Time: 
+---------------------
+Graph 0 (trunk):
+    NetRun: 52040 us
+    Backend (QnnGraph_execute): 52032 us
+
+Execute Stats (Max):
+------------------------
+Total Inference Time: 
+---------------------
+Graph 0 (trunk):
+    NetRun: 57058 us
+    Backend (QnnGraph_execute): 57044 us
+

@@ -1,0 +1,14 @@
+2026-12-04 02:19:04,972 - 278 - INFO - INFO_INITIALIZATION_SUCCESS: 
+2026-12-04 02:19:05,021 - 283 - WARNING - Unable to register converter supported Operation [Inverse:Version 1] with your Onnx installation. Converter will bail if Model contains this Op.
+2026-12-04 02:19:05,133 - 283 - WARNING - --desired_input_shape and -d are deprecated. Use --source_model_input_shape or -s for achieving this functionality
+2026-12-04 02:19:05,133 - 278 - INFO - Input shape info 
+[0;93m2026-12-04 02:19:05.359657476 [W:onnxruntime:Default, device_discovery.cc:164 DiscoverDevicesForPlatform] GPU device discovery failed: device_discovery.cc:89 ReadFileContents Failed to open file: "/sys/class/drm/card0/device/vendor"[m
+2026-12-04 02:19:05,951 - 283 - WARNING - Onnx model simplification failed due to: No module named 'onnxsim'
+2026-12-04 02:19:05,951 - 283 - WARNING - Simplified model validation failed
+2026-12-04 02:19:06,157 - 283 - WARNING - Onnx model simplification failed due to: No module named 'onnxsim'
+2026-12-04 02:19:06,157 - 283 - WARNING - Simplified model validation failed
+2026-12-04 02:19:06,186 - 283 - WARNING - Unused Input nodes found: []
+2026-12-04 02:19:06,209 - 283 - WARNING - Unused Input nodes found: []
+2026-12-04 02:19:06,209 - 278 - INFO - INFO_INITIALIZATION_SUCCESS: 
+2026-12-04 02:19:06,212 - 278 - INFO - INFO_CONVERSION_SUCCESS: Conversion completed successfully
+2026-12-04 02:19:06,212 - 278 - INFO - INFO_WRITE_SUCCESS: 

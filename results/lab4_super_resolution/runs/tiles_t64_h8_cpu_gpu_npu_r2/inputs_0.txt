@@ -1,0 +1,2 @@
+/data/local/tmp/part2_sr_sweep/t64_h8/tile_0.raw
+/data/local/tmp/part2_sr_sweep/t64_h8/tile_3.raw

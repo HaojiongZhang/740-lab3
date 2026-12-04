@@ -1,0 +1,167 @@
+[
+  {
+    "mode": "tiles",
+    "variant": "t128_h0",
+    "mapping": "cpu1"
+  },
+  {
+    "mode": "tiles",
+    "variant": "t128_h0",
+    "mapping": "gpu"
+  },
+  {
+    "mode": "tiles",
+    "variant": "t128_h0",
+    "mapping": "npu"
+  },
+  {
+    "mode": "tiles",
+    "variant": "t64_h0",
+    "mapping": "cpu1"
+  },
+  {
+    "mode": "tiles",
+    "variant": "t64_h0",
+    "mapping": "gpu"
+  },
+  {
+    "mode": "tiles",
+    "variant": "t64_h0",
+    "mapping": "npu"
+  },
+  {
+    "mode": "tiles",
+    "variant": "t64_h0",
+    "mapping": "cpu4"
+  },
+  {
+    "mode": "tiles",
+    "variant": "t64_h8",
+    "mapping": "cpu1"
+  },
+  {
+    "mode": "tiles",
+    "variant": "t64_h8",
+    "mapping": "gpu"
+  },
+  {
+    "mode": "tiles",
+    "variant": "t64_h8",
+    "mapping": "npu"
+  },
+  {
+    "mode": "tiles",
+    "variant": "t64_h8",
+    "mapping": "cpu4"
+  },
+  {
+    "mode": "tiles",
+    "variant": "t32_h0",
+    "mapping": "cpu1"
+  },
+  {
+    "mode": "tiles",
+    "variant": "t32_h0",
+    "mapping": "gpu"
+  },
+  {
+    "mode": "tiles",
+    "variant": "t32_h0",
+    "mapping": "npu"
+  },
+  {
+    "mode": "tiles",
+    "variant": "t32_h0",
+    "mapping": "cpu4"
+  },
+  {
+    "mode": "tiles",
+    "variant": "t32_h8",
+    "mapping": "cpu1"
+  },
+  {
+    "mode": "tiles",
+    "variant": "t32_h8",
+    "mapping": "gpu"
+  },
+  {
+    "mode": "tiles",
+    "variant": "t32_h8",
+    "mapping": "npu"
+  },
+  {
+    "mode": "tiles",
+    "variant": "t32_h8",
+    "mapping": "cpu4"
+  },
+  {
+    "mode": "tiles",
+    "variant": "t32_h8",
+    "mapping": "cpu8"
+  },
+  {
+    "mode": "tiles",
+    "variant": "t64_h8",
+    "mapping": "cpu+gpu"
+  },
+  {
+    "mode": "tiles",
+    "variant": "t64_h8",
+    "mapping": "cpu+npu"
+  },
+  {
+    "mode": "tiles",
+    "variant": "t64_h8",
+    "mapping": "gpu+npu"
+  },
+  {
+    "mode": "tiles",
+    "variant": "t64_h8",
+    "mapping": "cpu+gpu+npu"
+  },
+  {
+    "mode": "split",
+    "variant": "t128_h0",
+    "mapping": "cpu>cpu"
+  },
+  {
+    "mode": "split",
+    "variant": "t128_h0",
+    "mapping": "cpu>gpu"
+  },
+  {
+    "mode": "split",
+    "variant": "t128_h0",
+    "mapping": "cpu>npu"
+  },
+  {
+    "mode": "split",
+    "variant": "t128_h0",
+    "mapping": "gpu>cpu"
+  },
+  {
+    "mode": "split",
+    "variant": "t128_h0",
+    "mapping": "gpu>gpu"
+  },
+  {
+    "mode": "split",
+    "variant": "t128_h0",
+    "mapping": "gpu>npu"
+  },
+  {
+    "mode": "split",
+    "variant": "t128_h0",
+    "mapping": "npu>cpu"
+  },
+  {
+    "mode": "split",
+    "variant": "t128_h0",
+    "mapping": "npu>gpu"
+  },
+  {
+    "mode": "split",
+    "variant": "t128_h0",
+    "mapping": "npu>npu"
+  }
+]

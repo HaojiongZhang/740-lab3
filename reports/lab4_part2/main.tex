@@ -1,0 +1,124 @@
+\documentclass[sigconf]{acmart}
+\setcopyright{none}
+\settopmatter{printacmref=false}
+\acmConference[18-740]{Lab 4 Part 2}{December 2026}{Pittsburgh, PA}
+\title{Tiling and Heterogeneous Placement for Mobile Super Resolution}
+\author{Lab 4 Part 2}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\input{numbers}
+\begin{document}
+\begin{abstract}
+Real-ESRGAN-General-x4v3 is evaluated on the CPU, GPU and NPU of a mobile development board. The study varies tiling, context overlap, process replication and stage placement at fixed output size. Numerical agreement and reference fidelity qualify performance comparisons. Graph service and cold-batch throughput lead to different deployment choices because accelerator preparation and explicit stage handoffs remain significant.
+\end{abstract}
+\maketitle
+\section{Workload and study question}
+\textbf{Selection.} Super resolution differs from the supplied classification, diffusion, language-model and camera pipelines. Real-ESRGAN targets practical restoration~\cite{realesrgan}. Recent benchmarks study perceptual super resolution under efficiency constraints~\cite{aim2025}. The selected mobile export~\cite{qualcomm} has 1.21 million parameters and a 4.94 MB FP32 DLC. Public weights, ONNX graph and the BSD license support reproduction~\cite{license}. Only this candidate was prototyped.
+
+\textbf{Structure.} A $128\times128$ RGB image produces a $512\times512$ RGB output. The graph contains 34 convolutions and 33 PReLUs, followed by pixel shuffle and residual addition of a nearest-neighbor upsampled input. The trunk performs approximately 19.81 billion logical MACs; the output tail rearranges and combines tensors without convolution. This difference motivates stage-placement experiments.
+
+Figure~\ref{fig:flow} shows both strategies. For tile core width $t$ and halo $h$, each call consumes width $t+2h$. Leading convolution work scales approximately as $(t+2h)^2/t^2$, while output dimensions remain fixed. Boundary patches shift inside the original image; cropped cores reconstruct the result. The split alternative materializes a $1\times48\times128\times128$ FP32 intermediate, 3 MiB/image, immediately before pixel shuffle.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[node distance=3mm,every node/.style={font=\scriptsize,align=center},b/.style={draw,rounded corners,minimum height=7mm},>={Stealth}]
+\node[b] (in) {RGB input\\$128\times128$};
+\node[b,right=of in] (tiles) {Extract tiles\\outside timing};
+\node[b,right=of tiles] (work) {CPU/GPU/NPU\\tile workers};
+\node[b,below=of work] (merge) {Crop + assemble\\outside timing};
+\draw[->](in)--(tiles);\draw[->](tiles)--(work);\draw[->](work)--(merge);
+\node[b,below=13mm of in] (trunk) {Conv trunk\\CPU/GPU/NPU};
+\node[b,right=of trunk] (file) {3 MiB/image\\on-board files};
+\node[b,right=of file] (tail) {Shuffle + residual\\CPU/GPU/NPU};
+\draw[->](in)--(trunk);\draw[->](trunk)--(file);\draw[->](file)--(tail);
+\end{tikzpicture}
+\caption{Concurrent tiles or serial trunk/tail batches. The tail also receives the original input. Each graph is converted through QAIRT and runs on all three engines.}
+\Description{Two paths: tile extraction and concurrent engine workers, or convolution trunk and file-mediated output tail.}
+\label{fig:flow}
+\end{figure}
+
+\textbf{Hypotheses and objective.} Small tiles might improve locality but add calls and lose context; halos should recover fidelity by recomputing overlapping regions. Equal tile counts on unequal engines might leave the slow worker on the critical path. Moving the inexpensive tail might cost more than it saves. Best is defined as minimum mean image-service span subject to at least 40 dB PSNR against full-image ONNX output. Cold-batch throughput is a separate objective. Energy is excluded from ranking because verified board-power telemetry was unavailable.
+
+\section{Experimental setup and methodology}
+\textbf{Platform.} The SM8850 Canoe HDK has eight CPU cores, GPU and Hexagon v81 NPU, running Android 16. QAIRT 2.40.0.251030 converts FP32-storage ONNX graphs to DLCs shared by all backends. ONNX 1.16.1, ONNX Runtime 1.23.2 and NumPy 1.26.4 generate laptop references. The NPU may lower precision internally. QNN uses synchronous calls, basic profiles and balanced mode. CPU ceilings are 2.112 GHz; accelerator clocks remain automatic. CPU1 is one process on core 7, CPU4 uses independent processes on cores 4--7, and CPU8 uses cores 0--7. These are process replicas, not QNN thread settings. GPU host work uses cores 0--1; NPU host work uses cores 2--3.
+
+\textbf{Input and correctness.} The fixed file stores RGB gradients and a checkerboard with eight-pixel squares. Values lie in $[0,1]$ in FP32 NCHW layout. Each case processes four identical images. Every assembled result must have the expected shape and finite values. Relative $L_2$ error must be at most 0.01 and PSNR at least 40 dB against the matching ONNX reference. PSNR uses a peak of one:
+\[ \mathrm{PSNR}=-20\log_{10}(\mathrm{RMSE}). \] Tiled references are separately compared with full-image ONNX output to isolate boundary error from backend error. These checks measure reference agreement. Natural-image perceptual quality is outside this study.
+
+\textbf{Sweep.} The 24 tiling settings include core/halo pairs $(128,0)$, $(64,0)$, $(64,8)$, $(32,0)$ and $(32,8)$ on CPU1, GPU and NPU; CPU4 for the four tiled pairs; CPU8 for $(32,8)$; and CPU+\allowbreak GPU, CPU+\allowbreak NPU, GPU+\allowbreak NPU and CPU+\allowbreak GPU+\allowbreak NPU for $(64,8)$. Mixed workers receive round-robin tiles. All nine trunk/tail engine pairs complete the 33 settings. Three independent process repetitions per setting are shuffled each round with seed 740. Means and sample standard deviations describe process-level variation; no outliers are discarded.
+
+\textbf{Thermals and fairness.} Cases wait until all monitored sensors are at most $38^\circ$C. An independent board watchdog checks approximately every 0.2 s and kills the entire experiment process group at $65^\circ$C, with host backup. A harmless sleeping-process test verified termination. Cases run sequentially; concurrent workers form one combined experiment. CPU ceilings are restored afterward. Caches are not flushed; cool dispatch does not imply cold caches.
+
+\textbf{Timing.} An on-board monotonic clock measures four-image batch wall time, including process creation, preparation, file I/O and shutdown; cold throughput is $4/T_{\rm batch}$. QNN execute timestamps are checked against that clock. For each image after the first per worker/stage, its \emph{image-service span} is earliest required graph-call start to latest dependent completion. Three spans are averaged within each process, then across repetitions. This fork/join measure excludes host extraction, deployment, reference generation and assembly; it is not complete application response time. Native graph work sums execute durations and is not parallel latency. In split execution, all four trunk images precede tail-process launch: spans retain queueing, file handoff and late tail setup. QNN INIT includes COMPOSE and FINALIZE; these child events are not counted again.
+
+\section{Results and analysis}
+\subsection{Correctness and boundary tradeoff}
+All \RunCount{} runs passed backend checks, with maximum relative $L_2$ error \MaxError. Peak recorded temperature was $\PeakTemp^\circ$C, with no thermal stops. Table~\ref{tab:quality} isolates tiling error from backend rounding. Zero-halo tiles fail the fidelity budget despite numerical correctness. An eight-pixel halo restores agreement but increases leading convolution work by 56.25\% for 64-pixel cores and 125\% for 32-pixel cores. Smaller tiles also increase call count and repeat context.
+
+\begin{table}[t]
+\centering
+\caption{Algorithm-only tiled ONNX fidelity to full-image ONNX output; work normalized to whole-image convolution work.}
+\label{tab:quality}
+\begin{tabular}{rrrr}\toprule
+Core/halo & Calls/image & Work & PSNR (dB)\\\midrule
+128/0 & 1 & $1.00\times$ & exact\\
+64/0 & 4 & $1.00\times$ & 38.40\\
+64/8 & 4 & $1.5625\times$ & 70.33\\
+32/0 & 16 & $1.00\times$ & 33.59\\
+32/8 & 16 & $2.25\times$ & 54.55\\\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Tiling, concurrency and startup}
+Figure~\ref{fig:tiling} shows the tiling sweep. Whole-image service takes \CPUSpan{} ms on CPU1, \GPUSpan{} ms on GPU and \NPUSpan{} ms on NPU. Smaller calls must repay dispatch and duplicated context costs across the complete tile set. Timings alone do not establish bandwidth saturation.
+
+\begin{figure*}[t]
+\centering\includegraphics[width=\textwidth]{figures/tiling.pdf}
+\caption{Single-engine image-service spans at fixed $128\times128$ input size. Means and sample standard deviations over three independent process repetitions. Asterisks mark algorithms below the 40 dB full-image fidelity budget.}
+\Description{Grouped bar chart comparing CPU, GPU and NPU image-service spans for five tiling algorithms.}
+\label{fig:tiling}
+\end{figure*}
+
+Figure~\ref{fig:placement} tests actual concurrent workers. Equal tile counts do not balance unequal engines: the slowest dependent path determines completion, while extra contexts and shared resources affect cold throughput. Combining engines therefore need not give additive speedup. Faster workers may queue later images before slower workers finish earlier ones, so spans and throughput are not reciprocals. CPU replication duplicates contexts and I/O; it differs from a shared multithreaded implementation.
+
+\begin{figure*}[t]
+\centering\includegraphics[width=\textwidth]{figures/placement.pdf}
+\caption{Placement interaction for 64-pixel cores and eight-pixel halos. Left: image-service span. Right: cold-batch throughput including setup. Error bars show sample standard deviations over three independent repetitions. CPU4 denotes four pinned process replicas.}
+\Description{Paired charts compare service spans and cold throughput for eight engine mappings.}
+\label{fig:placement}
+\end{figure*}
+
+Figure~\ref{fig:startup} accounts for cold-batch time. Graph calls occupy \CPUGraphFraction\% on CPU1, so useful work dominates. NPU preparation and lifecycle costs outweigh its fast graph calls in the four-image batch. Cold throughput is \CPURate{} images/s on CPU1, \GPURate{} on GPU and \NPURate{} on NPU. Persistent prepared graphs could amortize setup, but were not measured.
+
+
+
+\subsection{Output-tail placement}
+Table~\ref{tab:stages} measures each stage on every engine. The tail accounts for about 4\% of CPU/GPU graph work but roughly one third on NPU. Thus its importance depends on engine choice. Faster GPU tail calls suggest a possible native-work saving after an NPU trunk, yet the actual split adds a process and 3 MiB/image file handoff. Figure~\ref{fig:split} includes same-engine controls: queueing and preparation overwhelm that saving. This batch schedule does not test a persistent shared-memory pipeline.
+
+\begin{table}[t]
+\centering\caption{Native QNN stage work per image, mean $\pm$ sample SD over three process repetitions after each stage's first call. Trunk share is relative to summed graph work, not wall time.}
+\label{tab:stages}\input{stages}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.47\textwidth]{figures/startup.pdf}\hfill
+\includegraphics[width=.47\textwidth]{figures/split.pdf}
+\caption{Left: whole-image four-image batch accounting; error bars show total-time sample SD over three processes. Graph calls include the first image. Setup/teardown is inclusive INIT plus DE-INIT; other time includes launch, I/O and lifecycle gaps. Right: image-service spans in ms (mean $\pm$ sample SD, three repetitions), including queueing, file handoff and late tail setup.}
+\Description{Stacked cold-batch accounting by engine beside a three-by-three trunk and tail placement heatmap.}
+\label{fig:startup}\label{fig:split}
+\end{figure*}
+
+\subsection{Choice and limits}
+The lowest qualifying mean service span is \BestSpan{} ms with \BestName{}. For four-image cold throughput, \ColdName{} leads at \ColdRate{} images/s. Whole-image NPU is about $9.35\times$ faster than CPU1 in graph service, while CPU1 delivers about $1.86\times$ its cold throughput. At 64/8, GPU+NPU takes 60.39 ms versus 34.50 ms on NPU alone, yet improves cold throughput from 3.43 to 4.28 images/s. Combining engines helps one metric while hurting the other. CPU8 at 32/8 takes 902.64 ms versus CPU1's 378.52 ms; replication is a negative result under this process-based protocol. The measured means select configurations for these timing boundaries, not universally.
+
+The input and protocol limit generalization. Only one synthetic image and three repetitions were measured; accelerator clocks vary automatically. Profiling and file I/O also add overhead. With only three repeats, small gaps should not be interpreted as statistically significant. Stage times support arithmetic/overhead explanations, but do not establish cache misses, DRAM saturation or peak utilization. No validated board-power stream was accessible, and software estimates omit parts of NPU/mixed execution. Total energy, joules/image and an energy frontier are therefore unmeasured. Unverified PMU byte units and missing accelerator DMA coverage also prevent a measured heterogeneous roofline. Assumed watts or logical tensor bytes do not replace those measurements. Useful follow-up experiments include natural images, persistent contexts, shared intermediate buffers and tile assignment weighted by measured engine speed.
+
+\clearpage
+\begin{thebibliography}{5}
+\bibitem{realesrgan} Xintao Wang, Liangbin Xie, Chao Dong, and Ying Shan. 2021. Real-ESRGAN: Training Real-World Blind Super-Resolution with Pure Synthetic Data. \emph{ICCV Workshops}. \url{https://arxiv.org/abs/2107.10833}.
+\bibitem{aim2025} Bruno Longarela, Marcos V. Conde, Álvaro García, and Radu Timofte. 2025. Efficient Perceptual Image Super Resolution: AIM 2025 Study and Benchmark. \emph{ICCV Workshops}. \url{https://arxiv.org/abs/2510.12765}.
+\bibitem{qualcomm} Qualcomm. Real-ESRGAN-General-x4v3 model card. \url{https://huggingface.co/qualcomm/Real-ESRGAN-General-x4v3}.
+\bibitem{license} Real-ESRGAN contributors. BSD-3-Clause license. \url{https://github.com/xinntao/Real-ESRGAN/blob/master/LICENSE}.
+\end{thebibliography}
+\end{document}

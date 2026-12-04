@@ -1,0 +1,73 @@
+{
+  "completed": 99,
+  "settings": 33,
+  "peak_c": 51.2,
+  "max_relative_l2": 0.0004450594489558599,
+  "best_service": {
+    "mapping": "npu",
+    "mode": "tiles",
+    "variant": "t128_h0",
+    "repetitions": "3",
+    "batch_wall_s_mean": "1.4663493396666667",
+    "batch_wall_s_sd": "0.026682126826628932",
+    "batch_wall_s_cov_pct": "1.8196296138200168",
+    "cold_images_s_mean": "2.728464114973043",
+    "cold_images_s_sd": "0.049561295540242516",
+    "cold_images_s_cov_pct": "1.8164539994594056",
+    "warm_latency_s_mean": "0.017720555555555555",
+    "warm_latency_s_sd": "0.0006911565454876116",
+    "warm_latency_s_cov_pct": "3.900309690183092",
+    "warm_images_s_mean": "55.96439443025818",
+    "warm_images_s_sd": "2.2311040225549688",
+    "warm_images_s_cov_pct": "3.9866490922819335",
+    "warm_graph_work_s_mean": "0.017720555555555555",
+    "warm_graph_work_s_sd": "0.0006911565454876148",
+    "warm_graph_work_s_cov_pct": "3.9003096901831102",
+    "min_psnr_vs_whole_db": "71.83885748331437",
+    "max_backend_relative_l2": "0.00044465002453109796",
+    "quality_budget_met": "True",
+    "peak_c": "35.2"
+  },
+  "best_cold_throughput": {
+    "mapping": "cpu1",
+    "mode": "tiles",
+    "variant": "t128_h0",
+    "repetitions": "3",
+    "batch_wall_s_mean": "0.7891353993333333",
+    "batch_wall_s_sd": "0.0033920894054210032",
+    "batch_wall_s_cov_pct": "0.42984884574772114",
+    "cold_images_s_mean": "5.068901201174528",
+    "cold_images_s_sd": "0.021833277226471045",
+    "cold_images_s_cov_pct": "0.4307299819024289",
+    "warm_latency_s_mean": "0.1656807777777778",
+    "warm_latency_s_sd": "2.6034876892636847e-05",
+    "warm_latency_s_cov_pct": "0.015713878967635327",
+    "warm_images_s_mean": "6.033833811461242",
+    "warm_images_s_sd": "0.0009249904488443081",
+    "warm_images_s_cov_pct": "0.015330061744280936",
+    "warm_graph_work_s_mean": "0.1656807777777778",
+    "warm_graph_work_s_sd": "2.6034876892636847e-05",
+    "warm_graph_work_s_cov_pct": "0.015713878967635327",
+    "min_psnr_vs_whole_db": "130.77850036159978",
+    "max_backend_relative_l2": "5.023844363646563e-07",
+    "quality_budget_met": "True",
+    "peak_c": "44.2"
+  },
+  "baseline_breakdown_s": {
+    "cpu": [
+      0.7044236666666667,
+      0.015939666666666668,
+      0.06877206599999998
+    ],
+    "gpu": [
+      0.22181933333333334,
+      0.5051063333333333,
+      0.17353598233333334
+    ],
+    "npu": [
+      0.07526066666666667,
+      1.0343509999999998,
+      0.35673767300000025
+    ]
+  }
+}

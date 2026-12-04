@@ -1,0 +1,11 @@
+{
+  "original": {
+    "/sys/devices/system/cpu/cpufreq/policy0/scaling_max_freq": "3628800",
+    "/sys/devices/system/cpu/cpufreq/policy6/scaling_max_freq": "4608000"
+  },
+  "restored": {
+    "/sys/devices/system/cpu/cpufreq/policy0/scaling_max_freq": "3628800",
+    "/sys/devices/system/cpu/cpufreq/policy6/scaling_max_freq": "4608000"
+  },
+  "verified": true
+}
