@@ -1,0 +1,58 @@
+Input Log File Location: /workspace/results/lab4_super_resolution/runs/tiles_t64_h8_cpu4_r2/w1.log
+Log File Created: Mon Sep 22 15:41:49 2025
+Time Scale: 1e-06
+Epoch Timestamp: 1758555709755461 Steady Clock Timestamp: 2272527008
+Generated using: 
+qnn-profile-viewer: v2.40.0.251030114326_189385
+qnn-net-run: v2.40.0.251030114326_189385
+Backend: v2.40.0.251030114326_189385
+
+Qnn Init/Prepare/Finalize/De-Init/Execute/Lib-Load Statistics:
+------------------------------------------------------------
+Init Stats:
+-----------
+    NetRun: 18158 us
+
+Compose Graphs Stats:
+--------------
+    NetRun: 17944 us
+
+Finalize Stats:
+---------------
+Graph 0 (sr_80):
+    NetRun: 211 us
+    Backend (GRAPH_FINALIZE): 207 us
+
+De-Init Stats:
+--------------
+    NetRun: 2694 us
+    Backend (null): 1 us
+
+Execute Stats (Overall):
+------------------------
+    NetRun IPS (includes IO and misc. time): 3.7098 inf/sec 
+
+Execute Stats (Average):
+------------------------
+Total Inference Time: 
+---------------------
+Graph 0 (sr_80):
+    NetRun: 262339 us
+    Backend (GRAPH_EXECUTE): 262226 us
+
+Execute Stats (Min):
+------------------------
+Total Inference Time: 
+---------------------
+Graph 0 (sr_80):
+    NetRun: 148728 us
+    Backend (GRAPH_EXECUTE): 148706 us
+
+Execute Stats (Max):
+------------------------
+Total Inference Time: 
+---------------------
+Graph 0 (sr_80):
+    NetRun: 324886 us
+    Backend (GRAPH_EXECUTE): 324861 us
+

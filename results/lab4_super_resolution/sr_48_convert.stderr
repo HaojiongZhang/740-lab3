@@ -1,0 +1,47 @@
+2026-12-04 02:18:56,142 - 278 - INFO - INFO_INITIALIZATION_SUCCESS: 
+2026-12-04 02:18:56,192 - 283 - WARNING - Unable to register converter supported Operation [Inverse:Version 1] with your Onnx installation. Converter will bail if Model contains this Op.
+2026-12-04 02:18:56,312 - 283 - WARNING - --desired_input_shape and -d are deprecated. Use --source_model_input_shape or -s for achieving this functionality
+2026-12-04 02:18:56,312 - 278 - INFO - Input shape info 
+[0;93m2026-12-04 02:18:56.524814805 [W:onnxruntime:Default, device_discovery.cc:164 DiscoverDevicesForPlatform] GPU device discovery failed: device_discovery.cc:89 ReadFileContents Failed to open file: "/sys/class/drm/card0/device/vendor"[m
+2026-12-04 02:18:57,145 - 283 - WARNING - Onnx model simplification failed due to: No module named 'onnxsim'
+2026-12-04 02:18:57,145 - 283 - WARNING - Simplified model validation failed
+2026-12-04 02:18:57,338 - 283 - WARNING - Onnx model simplification failed due to: No module named 'onnxsim'
+2026-12-04 02:18:57,338 - 283 - WARNING - Simplified model validation failed
+2026-12-04 02:18:57,368 - 283 - WARNING - WARNING_OP_VERSION_NOT_SUPPORTED: Operation PRelu Not Supported. Expected operator version: [1, 6, 7, 9], instead got version: [16]
+2026-12-04 02:18:57,370 - 283 - WARNING - WARNING_OP_VERSION_NOT_SUPPORTED: Operation PRelu Not Supported. Expected operator version: [1, 6, 7, 9], instead got version: [16]
+2026-12-04 02:18:57,371 - 283 - WARNING - WARNING_OP_VERSION_NOT_SUPPORTED: Operation PRelu Not Supported. Expected operator version: [1, 6, 7, 9], instead got version: [16]
+2026-12-04 02:18:57,372 - 283 - WARNING - WARNING_OP_VERSION_NOT_SUPPORTED: Operation PRelu Not Supported. Expected operator version: [1, 6, 7, 9], instead got version: [16]
+2026-12-04 02:18:57,374 - 283 - WARNING - WARNING_OP_VERSION_NOT_SUPPORTED: Operation PRelu Not Supported. Expected operator version: [1, 6, 7, 9], instead got version: [16]
+2026-12-04 02:18:57,375 - 283 - WARNING - WARNING_OP_VERSION_NOT_SUPPORTED: Operation PRelu Not Supported. Expected operator version: [1, 6, 7, 9], instead got version: [16]
+2026-12-04 02:18:57,377 - 283 - WARNING - WARNING_OP_VERSION_NOT_SUPPORTED: Operation PRelu Not Supported. Expected operator version: [1, 6, 7, 9], instead got version: [16]
+2026-12-04 02:18:57,378 - 283 - WARNING - WARNING_OP_VERSION_NOT_SUPPORTED: Operation PRelu Not Supported. Expected operator version: [1, 6, 7, 9], instead got version: [16]
+2026-12-04 02:18:57,380 - 283 - WARNING - WARNING_OP_VERSION_NOT_SUPPORTED: Operation PRelu Not Supported. Expected operator version: [1, 6, 7, 9], instead got version: [16]
+2026-12-04 02:18:57,382 - 283 - WARNING - WARNING_OP_VERSION_NOT_SUPPORTED: Operation PRelu Not Supported. Expected operator version: [1, 6, 7, 9], instead got version: [16]
+2026-12-04 02:18:57,384 - 283 - WARNING - WARNING_OP_VERSION_NOT_SUPPORTED: Operation PRelu Not Supported. Expected operator version: [1, 6, 7, 9], instead got version: [16]
+2026-12-04 02:18:57,385 - 283 - WARNING - WARNING_OP_VERSION_NOT_SUPPORTED: Operation PRelu Not Supported. Expected operator version: [1, 6, 7, 9], instead got version: [16]
+2026-12-04 02:18:57,387 - 283 - WARNING - WARNING_OP_VERSION_NOT_SUPPORTED: Operation PRelu Not Supported. Expected operator version: [1, 6, 7, 9], instead got version: [16]
+2026-12-04 02:18:57,388 - 283 - WARNING - WARNING_OP_VERSION_NOT_SUPPORTED: Operation PRelu Not Supported. Expected operator version: [1, 6, 7, 9], instead got version: [16]
+2026-12-04 02:18:57,390 - 283 - WARNING - WARNING_OP_VERSION_NOT_SUPPORTED: Operation PRelu Not Supported. Expected operator version: [1, 6, 7, 9], instead got version: [16]
+2026-12-04 02:18:57,391 - 283 - WARNING - WARNING_OP_VERSION_NOT_SUPPORTED: Operation PRelu Not Supported. Expected operator version: [1, 6, 7, 9], instead got version: [16]
+2026-12-04 02:18:57,393 - 283 - WARNING - WARNING_OP_VERSION_NOT_SUPPORTED: Operation PRelu Not Supported. Expected operator version: [1, 6, 7, 9], instead got version: [16]
+2026-12-04 02:18:57,394 - 283 - WARNING - WARNING_OP_VERSION_NOT_SUPPORTED: Operation PRelu Not Supported. Expected operator version: [1, 6, 7, 9], instead got version: [16]
+2026-12-04 02:18:57,398 - 283 - WARNING - WARNING_OP_VERSION_NOT_SUPPORTED: Operation PRelu Not Supported. Expected operator version: [1, 6, 7, 9], instead got version: [16]
+2026-12-04 02:18:57,400 - 283 - WARNING - WARNING_OP_VERSION_NOT_SUPPORTED: Operation PRelu Not Supported. Expected operator version: [1, 6, 7, 9], instead got version: [16]
+2026-12-04 02:18:57,401 - 283 - WARNING - WARNING_OP_VERSION_NOT_SUPPORTED: Operation PRelu Not Supported. Expected operator version: [1, 6, 7, 9], instead got version: [16]
+2026-12-04 02:18:57,403 - 283 - WARNING - WARNING_OP_VERSION_NOT_SUPPORTED: Operation PRelu Not Supported. Expected operator version: [1, 6, 7, 9], instead got version: [16]
+2026-12-04 02:18:57,404 - 283 - WARNING - WARNING_OP_VERSION_NOT_SUPPORTED: Operation PRelu Not Supported. Expected operator version: [1, 6, 7, 9], instead got version: [16]
+2026-12-04 02:18:57,406 - 283 - WARNING - WARNING_OP_VERSION_NOT_SUPPORTED: Operation PRelu Not Supported. Expected operator version: [1, 6, 7, 9], instead got version: [16]
+2026-12-04 02:18:57,407 - 283 - WARNING - WARNING_OP_VERSION_NOT_SUPPORTED: Operation PRelu Not Supported. Expected operator version: [1, 6, 7, 9], instead got version: [16]
+2026-12-04 02:18:57,409 - 283 - WARNING - WARNING_OP_VERSION_NOT_SUPPORTED: Operation PRelu Not Supported. Expected operator version: [1, 6, 7, 9], instead got version: [16]
+2026-12-04 02:18:57,410 - 283 - WARNING - WARNING_OP_VERSION_NOT_SUPPORTED: Operation PRelu Not Supported. Expected operator version: [1, 6, 7, 9], instead got version: [16]
+2026-12-04 02:18:57,412 - 283 - WARNING - WARNING_OP_VERSION_NOT_SUPPORTED: Operation PRelu Not Supported. Expected operator version: [1, 6, 7, 9], instead got version: [16]
+2026-12-04 02:18:57,414 - 283 - WARNING - WARNING_OP_VERSION_NOT_SUPPORTED: Operation PRelu Not Supported. Expected operator version: [1, 6, 7, 9], instead got version: [16]
+2026-12-04 02:18:57,416 - 283 - WARNING - WARNING_OP_VERSION_NOT_SUPPORTED: Operation PRelu Not Supported. Expected operator version: [1, 6, 7, 9], instead got version: [16]
+2026-12-04 02:18:57,418 - 283 - WARNING - WARNING_OP_VERSION_NOT_SUPPORTED: Operation PRelu Not Supported. Expected operator version: [1, 6, 7, 9], instead got version: [16]
+2026-12-04 02:18:57,419 - 283 - WARNING - WARNING_OP_VERSION_NOT_SUPPORTED: Operation PRelu Not Supported. Expected operator version: [1, 6, 7, 9], instead got version: [16]
+2026-12-04 02:18:57,421 - 283 - WARNING - WARNING_OP_VERSION_NOT_SUPPORTED: Operation PRelu Not Supported. Expected operator version: [1, 6, 7, 9], instead got version: [16]
+2026-12-04 02:18:57,434 - 283 - WARNING - Unused Input nodes found: []
+2026-12-04 02:18:57,755 - 283 - WARNING - Unused Input nodes found: []
+2026-12-04 02:18:57,756 - 278 - INFO - INFO_INITIALIZATION_SUCCESS: 
+2026-12-04 02:18:57,792 - 278 - INFO - INFO_CONVERSION_SUCCESS: Conversion completed successfully
+2026-12-04 02:18:57,795 - 278 - INFO - INFO_WRITE_SUCCESS: 

@@ -1,0 +1,3 @@
+[INFO] QAIRT_SDK_ROOT=/opt/qcom/aistack/qairt/2.40.0.251030
+[WARN] QNN_SDK_ROOT/SNPE_ROOT set to QAIRT_SDK_ROOT for backwards compatibility and will be deprecated in a future release.
+[INFO] QAIRT SDK environment setup complete

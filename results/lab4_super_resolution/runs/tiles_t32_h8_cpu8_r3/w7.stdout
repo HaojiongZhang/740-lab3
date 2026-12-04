@@ -1,0 +1,10 @@
+qnn-net-run pid:19138
+qnn-net-run build version: v2.40.0.251030114326_189385
+qnn-net-run log level is : QNN_LOG_LEVEL_ERROR
+Processing inference input(s):
+/data/local/tmp/part2_sr_sweep/t32_h8/tile_7.raw
+/data/local/tmp/part2_sr_sweep/t32_h8/tile_15.raw
+Composing Graphs
+Finalizing Graphs
+Executing Graphs
+Finished Executing Graphs

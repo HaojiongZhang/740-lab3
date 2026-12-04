@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "valid_runs": 99,
+  "settings": 33,
+  "repetitions": 3,
+  "independent_metric_recomputation": true,
+  "summary_means_and_sample_sd_verified": true,
+  "clock_restoration_verified": true,
+  "peak_c": 51.2,
+  "thermal_stops": 0,
+  "quality_eligible_settings": 25,
+  "scope": "Numerical checks validate each retained assembled result. Performance is for the documented on-board file/batch protocol; energy is unmeasured."
+}

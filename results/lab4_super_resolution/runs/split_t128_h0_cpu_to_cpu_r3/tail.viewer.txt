@@ -1,0 +1,58 @@
+Input Log File Location: /workspace/results/lab4_super_resolution/runs/split_t128_h0_cpu_to_cpu_r3/tail.log
+Log File Created: Mon Sep 22 15:51:25 2025
+Time Scale: 1e-06
+Epoch Timestamp: 1758556285014565 Steady Clock Timestamp: 2847786111
+Generated using: 
+qnn-profile-viewer: v2.40.0.251030114326_189385
+qnn-net-run: v2.40.0.251030114326_189385
+Backend: v2.40.0.251030114326_189385
+
+Qnn Init/Prepare/Finalize/De-Init/Execute/Lib-Load Statistics:
+------------------------------------------------------------
+Init Stats:
+-----------
+    NetRun: 3920 us
+
+Compose Graphs Stats:
+--------------
+    NetRun: 3850 us
+
+Finalize Stats:
+---------------
+Graph 0 (tail):
+    NetRun: 66 us
+    Backend (GRAPH_FINALIZE): 64 us
+
+De-Init Stats:
+--------------
+    NetRun: 836 us
+    Backend (null): 0 us
+
+Execute Stats (Overall):
+------------------------
+    NetRun IPS (includes IO and misc. time): 63.6659 inf/sec 
+
+Execute Stats (Average):
+------------------------
+Total Inference Time: 
+---------------------
+Graph 0 (tail):
+    NetRun: 5742 us
+    Backend (GRAPH_EXECUTE): 5203 us
+
+Execute Stats (Min):
+------------------------
+Total Inference Time: 
+---------------------
+Graph 0 (tail):
+    NetRun: 4865 us
+    Backend (GRAPH_EXECUTE): 4697 us
+
+Execute Stats (Max):
+------------------------
+Total Inference Time: 
+---------------------
+Graph 0 (tail):
+    NetRun: 7194 us
+    Backend (GRAPH_EXECUTE): 5533 us
+

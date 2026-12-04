@@ -1,0 +1,63 @@
+{
+  "objective": "Find measured latency/throughput and reference-fidelity tradeoffs for a converted super-resolution workload",
+  "hypotheses_before_sweep": [
+    "The NPU will favor the convolution trunk, while setup and file handoffs can outweigh any benefit of moving the small output tail to another engine",
+    "Small tiles reduce working sets but increase dispatch and boundary overhead; overlap improves reference fidelity by recomputing context",
+    "Equal tile distribution across unequal engines may be slower than using the fastest engine alone; CPU replication can improve graph service time but adds context setup"
+  ],
+  "fixed_input": "One committed deterministic float32 RGB gradient/checkerboard image, 1x3x128x128 NCHW; no external image data",
+  "output": "1x3x512x512 NCHW, 4x spatial upscaling",
+  "tiling": {
+    "core_sizes": [
+      32,
+      64,
+      128
+    ],
+    "halo_sizes": [
+      0,
+      8
+    ],
+    "whole_image_halo": 0,
+    "edge_policy": "Shift fixed context patches inside original image bounds, retaining the original image boundary"
+  },
+  "tiling_settings": 24,
+  "stage_split_settings": 9,
+  "stage_split": "34-convolution trunk -> pixel-shuffle, nearest-resize residual and add tail; all 3x3 CPU/GPU/NPU assignments",
+  "independent_process_repetitions": 3,
+  "images_per_process_batch": 4,
+  "first_image": "Per-worker graph warm-up; still included in measured cold batch wall time",
+  "warm_samples_per_process": 3,
+  "order": "Shuffled each round, seed 740",
+  "primary_times": [
+    "On-board monotonic four-image batch wall time including process creation, graph preparation and file I/O",
+    "Image-service span after each worker/stage first image, from validated common-clock QNN events; split spans retain queueing, file handoff and late tail setup"
+  ],
+  "timing_exclusions": "Host tile extraction, reference generation and output assembly/checking are outside board timing; no claim of complete camera/file-to-image application latency",
+  "stage_times": "QNN NETRUN graph execute spans and explicit INIT/COMPOSE/FINALIZE events; setup and graph execution reported separately",
+  "mixed_engine_scope": "Actual concurrent independent tile workers within one experiment; split-stage batches execute trunk then tail with real on-board intermediate files",
+  "cpu_replication": "CPU1 pins one process to core 7; CPU4 uses four independent processes on cores 4,5,6,7; CPU8 uses one process per core. These are process replicas, not a claimed QNN thread-count flag",
+  "accelerator_host_affinity": "GPU on CPU cores 0,1; NPU host on CPU cores 2,3",
+  "cpu_max_frequency_khz": 2112000,
+  "accelerator_power_profile": "QNN balanced, fixed for every accelerator dispatch",
+  "cool_before_case_c": 38,
+  "stop_threshold_c": 65,
+  "thermal_control": "Independent board process-group watchdog plus host backup; a stopped configuration is not repeated without a changed cooling policy",
+  "correctness": {
+    "backend_relative_l2_limit": 0.01,
+    "backend_image_psnr_min_db": 40,
+    "tiling_quality_budget_vs_full_onnx_db": 40,
+    "psnr_peak": 1.0,
+    "finite_and_shape_checks": true
+  },
+  "best_definition": "Lowest mean image-service span subject to numerical checks and at least 40 dB full-image reference PSNR; cold throughput separately reported",
+  "quality_scope": "Agreement with a pretrained model reference, not perceptual restoration quality or accuracy against a high-resolution ground-truth dataset",
+  "energy": "Unavailable for these NPU/mixed configurations without verified supply telemetry; no assumed watts are used as measurements",
+  "roofline": "No measured heterogeneous DRAM roofline: byte-counter units and accelerator DMA coverage remain unverified",
+  "software": {
+    "QAIRT": "2.40.0.251030",
+    "numpy": "1.26.4",
+    "onnx": "1.16.1",
+    "onnxruntime": "1.23.2"
+  },
+  "setup_accounting": "INIT includes COMPOSE and FINALIZE. Use INIT plus DE-INIT, not sum of parent and child events."
+}

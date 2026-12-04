@@ -1,0 +1,6 @@
+{
+  "rc": 137,
+  "elapsed_s": 0.555305206005869,
+  "guard": "STOP pid=8802 max_millic=66000 valid_sensors=1 limit_millic=65000\n",
+  "remaining_group": ""
+}

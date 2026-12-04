@@ -59,8 +59,61 @@ against the ONNX Runtime reference were CPU `5.02e-7`, GPU `4.82e-7`, and NPU
 finite-value checks. These results verify numerical agreement for one fixed
 input; they do not establish restoration quality over a dataset.
 
-This package contains the whole-image compatibility prototype. Tiling, overlap,
-multi-engine scheduling and the full Part 2 study are not implemented yet.
+## Reproduce the Part 2 study
+
+After deployment and checking, run:
+
+```bash
+python workloads/6_super_resolution/run.py --time
+python workloads/6_super_resolution/run.py --sweep
+python workloads/6_super_resolution/summarize.py
+python workloads/6_super_resolution/verify_results.py
+python workloads/6_super_resolution/plot_results.py
+```
+
+`--time` runs the three whole-image baselines; `--sweep` resumes the full
+33-setting, three-repetition study without duplicating successful repetitions.
+Use a fresh results folder for an independent reproduction. Install Matplotlib
+for plotting. The Android NDK API 31 compiler is found through
+`ANDROID_NDK_ROOT`, `ANDROID_NDK_HOME`, or the lab's `.toolchain/android-ndk-r27d`.
+The coordinator and independent thermal guard are built/deployed automatically.
+Only this workload should be running. Root ADB access is required for affinity,
+clock limits and the thermal process-group guard.
+
+The preparation script regenerates static tile models (32, 48, 64, 80 and 128
+input pixels), references, and trunk/tail models from the committed ONNX weights.
+Generated duplicate model files are temporary; `assets.json` records hashes,
+converter commands, tile geometry and algorithm-only reference fidelity.
+
+The matrix contains 24 tiling placements and all nine CPU/GPU/NPU trunk/tail
+placements. Tile core/halo pairs are 128/0, 64/0, 64/8, 32/0 and 32/8.
+CPU4 and CPU8 mean independent pinned process replicas, not QNN thread settings.
+Mixed workers receive tiles round-robin. The split materializes a 3 MiB
+intermediate per image, then launches the output stage; no free handoff is assumed.
+
+Each case processes four copies of the fixed image and has three independent
+process repetitions. The first image per worker/stage is excluded only from
+the post-initial-image graph metrics. Cold-batch wall time includes all four,
+process creation, setup, file I/O and shutdown. Image-service span is earliest
+graph-call start to latest dependent completion; split spans include queueing,
+file handoff and late tail-process setup. It is not pure warmed pipeline latency.
+Host tile extraction and output assembly are outside board timing. Native graph
+work is the sum of QNN execute durations, not parallel latency.
+
+All cases use CPU ceilings of 2.112 GHz, automatic accelerator clocks and QNN
+balanced mode. Cases wait until the hottest monitored sensor is at most 38 C.
+An independent board guard stops the whole process group at 65 C; original
+CPU ceilings are restored afterward. This guard was separately tested using
+a harmless sleeping process and a synthetic over-limit sensor.
+
+Raw records, QNN logs, summaries, stage timings, numerical checks, thermal
+samples, clock restoration and the experiment protocol are retained in
+`results/lab4_super_resolution/`. Report source and vector figures are in
+`reports/lab4_part2/`. Backend accuracy is checked against the matching tiled
+ONNX output; selection separately requires at least 40 dB fidelity to the full
+image ONNX output. An output can pass numerical checks yet fail that budget.
+Energy, accelerator utilization and heterogeneous memory traffic are unmeasured;
+no assumed power is reported as a measurement.
 
 ## Sources
 

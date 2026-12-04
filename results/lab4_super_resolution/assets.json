@@ -1,0 +1,525 @@
+{
+  "parent_shape": [
+    1,
+    3,
+    128,
+    128
+  ],
+  "output_shape": [
+    1,
+    3,
+    512,
+    512
+  ],
+  "variants": [
+    {
+      "name": "t128_h0",
+      "core": 128,
+      "halo": 0,
+      "input_size": 128,
+      "tiles": [
+        {
+          "index": 0,
+          "x": 0,
+          "y": 0,
+          "x0": 0,
+          "y0": 0,
+          "size": 128,
+          "core": 128
+        }
+      ],
+      "work_multiplier": 1.0,
+      "quality_vs_whole_onnx": {
+        "rmse": 0.0,
+        "psnr_db": null,
+        "relative_l2": 0.0
+      },
+      "model": {
+        "path": "/tmp/lab4_sr_sweep/sr_128.dlc",
+        "sha256": "30f21d9a2bb7463a0a85da7843f713d98124b2c3f9aa9e098a06e61db766daa6",
+        "command": "source /opt/qcom/aistack/qairt/2.40.0.251030/bin/envsetup.sh && qairt-converter --input_network /tmp/lab4_sr_sweep/sr_128.onnx -d image 1,3,128,128 --output_path /tmp/lab4_sr_sweep/sr_128.dlc"
+      }
+    },
+    {
+      "name": "t64_h0",
+      "core": 64,
+      "halo": 0,
+      "input_size": 64,
+      "tiles": [
+        {
+          "index": 0,
+          "x": 0,
+          "y": 0,
+          "x0": 0,
+          "y0": 0,
+          "size": 64,
+          "core": 64
+        },
+        {
+          "index": 1,
+          "x": 64,
+          "y": 0,
+          "x0": 64,
+          "y0": 0,
+          "size": 64,
+          "core": 64
+        },
+        {
+          "index": 2,
+          "x": 0,
+          "y": 64,
+          "x0": 0,
+          "y0": 64,
+          "size": 64,
+          "core": 64
+        },
+        {
+          "index": 3,
+          "x": 64,
+          "y": 64,
+          "x0": 64,
+          "y0": 64,
+          "size": 64,
+          "core": 64
+        }
+      ],
+      "work_multiplier": 1.0,
+      "quality_vs_whole_onnx": {
+        "rmse": 0.012021379071987267,
+        "psnr_db": 38.40091415914616,
+        "relative_l2": 0.02088889595914495
+      },
+      "model": {
+        "path": "/tmp/lab4_sr_sweep/sr_64.dlc",
+        "sha256": "326a9b6e0471619ba4db52d53451389dfa7f58e60258599ea263f7aa0e3cb778",
+        "command": "source /opt/qcom/aistack/qairt/2.40.0.251030/bin/envsetup.sh && qairt-converter --input_network /tmp/lab4_sr_sweep/sr_64.onnx -d image 1,3,64,64 --output_path /tmp/lab4_sr_sweep/sr_64.dlc"
+      }
+    },
+    {
+      "name": "t64_h8",
+      "core": 64,
+      "halo": 8,
+      "input_size": 80,
+      "tiles": [
+        {
+          "index": 0,
+          "x": 0,
+          "y": 0,
+          "x0": 0,
+          "y0": 0,
+          "size": 80,
+          "core": 64
+        },
+        {
+          "index": 1,
+          "x": 64,
+          "y": 0,
+          "x0": 48,
+          "y0": 0,
+          "size": 80,
+          "core": 64
+        },
+        {
+          "index": 2,
+          "x": 0,
+          "y": 64,
+          "x0": 0,
+          "y0": 48,
+          "size": 80,
+          "core": 64
+        },
+        {
+          "index": 3,
+          "x": 64,
+          "y": 64,
+          "x0": 48,
+          "y0": 48,
+          "size": 80,
+          "core": 64
+        }
+      ],
+      "work_multiplier": 1.5625,
+      "quality_vs_whole_onnx": {
+        "rmse": 0.0003045154228125889,
+        "psnr_db": 70.32781413465943,
+        "relative_l2": 0.0005291398721391509
+      },
+      "model": {
+        "path": "/tmp/lab4_sr_sweep/sr_80.dlc",
+        "sha256": "78f91d8d338297f98e5925010d04a43439f14219ab864435861a2a95337e444f",
+        "command": "source /opt/qcom/aistack/qairt/2.40.0.251030/bin/envsetup.sh && qairt-converter --input_network /tmp/lab4_sr_sweep/sr_80.onnx -d image 1,3,80,80 --output_path /tmp/lab4_sr_sweep/sr_80.dlc"
+      }
+    },
+    {
+      "name": "t32_h0",
+      "core": 32,
+      "halo": 0,
+      "input_size": 32,
+      "tiles": [
+        {
+          "index": 0,
+          "x": 0,
+          "y": 0,
+          "x0": 0,
+          "y0": 0,
+          "size": 32,
+          "core": 32
+        },
+        {
+          "index": 1,
+          "x": 32,
+          "y": 0,
+          "x0": 32,
+          "y0": 0,
+          "size": 32,
+          "core": 32
+        },
+        {
+          "index": 2,
+          "x": 64,
+          "y": 0,
+          "x0": 64,
+          "y0": 0,
+          "size": 32,
+          "core": 32
+        },
+        {
+          "index": 3,
+          "x": 96,
+          "y": 0,
+          "x0": 96,
+          "y0": 0,
+          "size": 32,
+          "core": 32
+        },
+        {
+          "index": 4,
+          "x": 0,
+          "y": 32,
+          "x0": 0,
+          "y0": 32,
+          "size": 32,
+          "core": 32
+        },
+        {
+          "index": 5,
+          "x": 32,
+          "y": 32,
+          "x0": 32,
+          "y0": 32,
+          "size": 32,
+          "core": 32
+        },
+        {
+          "index": 6,
+          "x": 64,
+          "y": 32,
+          "x0": 64,
+          "y0": 32,
+          "size": 32,
+          "core": 32
+        },
+        {
+          "index": 7,
+          "x": 96,
+          "y": 32,
+          "x0": 96,
+          "y0": 32,
+          "size": 32,
+          "core": 32
+        },
+        {
+          "index": 8,
+          "x": 0,
+          "y": 64,
+          "x0": 0,
+          "y0": 64,
+          "size": 32,
+          "core": 32
+        },
+        {
+          "index": 9,
+          "x": 32,
+          "y": 64,
+          "x0": 32,
+          "y0": 64,
+          "size": 32,
+          "core": 32
+        },
+        {
+          "index": 10,
+          "x": 64,
+          "y": 64,
+          "x0": 64,
+          "y0": 64,
+          "size": 32,
+          "core": 32
+        },
+        {
+          "index": 11,
+          "x": 96,
+          "y": 64,
+          "x0": 96,
+          "y0": 64,
+          "size": 32,
+          "core": 32
+        },
+        {
+          "index": 12,
+          "x": 0,
+          "y": 96,
+          "x0": 0,
+          "y0": 96,
+          "size": 32,
+          "core": 32
+        },
+        {
+          "index": 13,
+          "x": 32,
+          "y": 96,
+          "x0": 32,
+          "y0": 96,
+          "size": 32,
+          "core": 32
+        },
+        {
+          "index": 14,
+          "x": 64,
+          "y": 96,
+          "x0": 64,
+          "y0": 96,
+          "size": 32,
+          "core": 32
+        },
+        {
+          "index": 15,
+          "x": 96,
+          "y": 96,
+          "x0": 96,
+          "y0": 96,
+          "size": 32,
+          "core": 32
+        }
+      ],
+      "work_multiplier": 1.0,
+      "quality_vs_whole_onnx": {
+        "rmse": 0.020918380057500026,
+        "psnr_db": 33.589439014956824,
+        "relative_l2": 0.036348730211260324
+      },
+      "model": {
+        "path": "/tmp/lab4_sr_sweep/sr_32.dlc",
+        "sha256": "286d9793046c4cf8605d5621ff064bd79ca4f2723d1a87c1a27599b43a064c13",
+        "command": "source /opt/qcom/aistack/qairt/2.40.0.251030/bin/envsetup.sh && qairt-converter --input_network /tmp/lab4_sr_sweep/sr_32.onnx -d image 1,3,32,32 --output_path /tmp/lab4_sr_sweep/sr_32.dlc"
+      }
+    },
+    {
+      "name": "t32_h8",
+      "core": 32,
+      "halo": 8,
+      "input_size": 48,
+      "tiles": [
+        {
+          "index": 0,
+          "x": 0,
+          "y": 0,
+          "x0": 0,
+          "y0": 0,
+          "size": 48,
+          "core": 32
+        },
+        {
+          "index": 1,
+          "x": 32,
+          "y": 0,
+          "x0": 24,
+          "y0": 0,
+          "size": 48,
+          "core": 32
+        },
+        {
+          "index": 2,
+          "x": 64,
+          "y": 0,
+          "x0": 56,
+          "y0": 0,
+          "size": 48,
+          "core": 32
+        },
+        {
+          "index": 3,
+          "x": 96,
+          "y": 0,
+          "x0": 80,
+          "y0": 0,
+          "size": 48,
+          "core": 32
+        },
+        {
+          "index": 4,
+          "x": 0,
+          "y": 32,
+          "x0": 0,
+          "y0": 24,
+          "size": 48,
+          "core": 32
+        },
+        {
+          "index": 5,
+          "x": 32,
+          "y": 32,
+          "x0": 24,
+          "y0": 24,
+          "size": 48,
+          "core": 32
+        },
+        {
+          "index": 6,
+          "x": 64,
+          "y": 32,
+          "x0": 56,
+          "y0": 24,
+          "size": 48,
+          "core": 32
+        },
+        {
+          "index": 7,
+          "x": 96,
+          "y": 32,
+          "x0": 80,
+          "y0": 24,
+          "size": 48,
+          "core": 32
+        },
+        {
+          "index": 8,
+          "x": 0,
+          "y": 64,
+          "x0": 0,
+          "y0": 56,
+          "size": 48,
+          "core": 32
+        },
+        {
+          "index": 9,
+          "x": 32,
+          "y": 64,
+          "x0": 24,
+          "y0": 56,
+          "size": 48,
+          "core": 32
+        },
+        {
+          "index": 10,
+          "x": 64,
+          "y": 64,
+          "x0": 56,
+          "y0": 56,
+          "size": 48,
+          "core": 32
+        },
+        {
+          "index": 11,
+          "x": 96,
+          "y": 64,
+          "x0": 80,
+          "y0": 56,
+          "size": 48,
+          "core": 32
+        },
+        {
+          "index": 12,
+          "x": 0,
+          "y": 96,
+          "x0": 0,
+          "y0": 80,
+          "size": 48,
+          "core": 32
+        },
+        {
+          "index": 13,
+          "x": 32,
+          "y": 96,
+          "x0": 24,
+          "y0": 80,
+          "size": 48,
+          "core": 32
+        },
+        {
+          "index": 14,
+          "x": 64,
+          "y": 96,
+          "x0": 56,
+          "y0": 80,
+          "size": 48,
+          "core": 32
+        },
+        {
+          "index": 15,
+          "x": 96,
+          "y": 96,
+          "x0": 80,
+          "y0": 80,
+          "size": 48,
+          "core": 32
+        }
+      ],
+      "work_multiplier": 2.25,
+      "quality_vs_whole_onnx": {
+        "rmse": 0.0018721725351946428,
+        "psnr_db": 54.55308260308945,
+        "relative_l2": 0.003253172291720022
+      },
+      "model": {
+        "path": "/tmp/lab4_sr_sweep/sr_48.dlc",
+        "sha256": "458431ad88c01102a69de493e073695fdb5d145e54938224d9f85a1574e2b8c1",
+        "command": "source /opt/qcom/aistack/qairt/2.40.0.251030/bin/envsetup.sh && qairt-converter --input_network /tmp/lab4_sr_sweep/sr_48.onnx -d image 1,3,48,48 --output_path /tmp/lab4_sr_sweep/sr_48.dlc"
+      }
+    }
+  ],
+  "models": {
+    "32": {
+      "path": "/tmp/lab4_sr_sweep/sr_32.dlc",
+      "sha256": "286d9793046c4cf8605d5621ff064bd79ca4f2723d1a87c1a27599b43a064c13",
+      "command": "source /opt/qcom/aistack/qairt/2.40.0.251030/bin/envsetup.sh && qairt-converter --input_network /tmp/lab4_sr_sweep/sr_32.onnx -d image 1,3,32,32 --output_path /tmp/lab4_sr_sweep/sr_32.dlc"
+    },
+    "48": {
+      "path": "/tmp/lab4_sr_sweep/sr_48.dlc",
+      "sha256": "458431ad88c01102a69de493e073695fdb5d145e54938224d9f85a1574e2b8c1",
+      "command": "source /opt/qcom/aistack/qairt/2.40.0.251030/bin/envsetup.sh && qairt-converter --input_network /tmp/lab4_sr_sweep/sr_48.onnx -d image 1,3,48,48 --output_path /tmp/lab4_sr_sweep/sr_48.dlc"
+    },
+    "64": {
+      "path": "/tmp/lab4_sr_sweep/sr_64.dlc",
+      "sha256": "326a9b6e0471619ba4db52d53451389dfa7f58e60258599ea263f7aa0e3cb778",
+      "command": "source /opt/qcom/aistack/qairt/2.40.0.251030/bin/envsetup.sh && qairt-converter --input_network /tmp/lab4_sr_sweep/sr_64.onnx -d image 1,3,64,64 --output_path /tmp/lab4_sr_sweep/sr_64.dlc"
+    },
+    "80": {
+      "path": "/tmp/lab4_sr_sweep/sr_80.dlc",
+      "sha256": "78f91d8d338297f98e5925010d04a43439f14219ab864435861a2a95337e444f",
+      "command": "source /opt/qcom/aistack/qairt/2.40.0.251030/bin/envsetup.sh && qairt-converter --input_network /tmp/lab4_sr_sweep/sr_80.onnx -d image 1,3,80,80 --output_path /tmp/lab4_sr_sweep/sr_80.dlc"
+    },
+    "128": {
+      "path": "/tmp/lab4_sr_sweep/sr_128.dlc",
+      "sha256": "30f21d9a2bb7463a0a85da7843f713d98124b2c3f9aa9e098a06e61db766daa6",
+      "command": "source /opt/qcom/aistack/qairt/2.40.0.251030/bin/envsetup.sh && qairt-converter --input_network /tmp/lab4_sr_sweep/sr_128.onnx -d image 1,3,128,128 --output_path /tmp/lab4_sr_sweep/sr_128.dlc"
+    }
+  },
+  "split_tensor": "conv2d_33",
+  "trunk": {
+    "path": "/tmp/lab4_sr_sweep/trunk.dlc",
+    "sha256": "8ad69c7fe497a0de555e9959c84bb6b76d64b68ca3593388ef2e08987a14dad5",
+    "command": "source /opt/qcom/aistack/qairt/2.40.0.251030/bin/envsetup.sh && qairt-converter --input_network /tmp/lab4_sr_sweep/trunk.onnx -d image 1,3,128,128 --output_path /tmp/lab4_sr_sweep/trunk.dlc"
+  },
+  "tail": {
+    "path": "/tmp/lab4_sr_sweep/tail.dlc",
+    "sha256": "91a25ed15b275a180fa406126166ecd91ea31d736a4b96acc88229408278cf0e",
+    "command": "source /opt/qcom/aistack/qairt/2.40.0.251030/bin/envsetup.sh && qairt-converter --input_network /tmp/lab4_sr_sweep/tail.onnx -d conv2d_33 1,48,128,128 -d image 1,3,128,128 --output_path /tmp/lab4_sr_sweep/tail.dlc"
+  },
+  "split_reference_check": {
+    "rmse": 0.0,
+    "psnr_db": null,
+    "relative_l2": 0.0
+  },
+  "boundary_policy": "Fixed patches shift within the image at edges; no input padding beyond the original image",
+  "quality_peak_value": 1.0
+}

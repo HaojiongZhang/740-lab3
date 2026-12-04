@@ -1,0 +1,19 @@
+{
+  "handout": "Lab4_F26.pdf, Part 2 pages 5-7 and Section III pages 16-18",
+  "workload_selection": "Section 1: distinct restoration workload, recent relevance citation, mobile scope, public model and BSD license",
+  "heterogeneity_and_configuration": "Section 1 and Figure 1: convolution trunk versus output tail, tiling, halos, process replication and real mixed-engine placement",
+  "converted_all_engines": "FP32 DLC locally converted by QAIRT 2.40; correctness and timing recorded on CPU, GPU and NPU",
+  "big_enough": "Figure 4 left: CPU1 graph calls account for about 89% of four-image batch wall time",
+  "checkable": "Fixed synthetic input file, laptop ONNX reference, backend and algorithm-fidelity checks separated",
+  "reproduction": "Section 2 plus workload README, exporter, registered runner, task_check, preparation, sweep, summary and independent verification scripts",
+  "experimental_design": "33 settings, 3 independent process repetitions, 4 images each; shuffled order; thermal waits; one experiment at a time",
+  "metrics": "Section 2 explicitly distinguishes graph work, dependent image-service spans and cold-batch wall throughput, with timing exclusions",
+  "spread_and_fairness": "Process-level sample SD in vector figures and stage table; complete CoV in summary; no discarded outliers",
+  "mechanisms_and_negative_results": "Section 3: halo recomputation, unbalanced tile queues, replicated contexts, graph setup and explicit stage handoff",
+  "defended_best": "Section 3.4: quality-constrained service and cold-throughput choices; all 33 settings retained",
+  "unavailable_measurements": "Energy, true utilization and heterogeneous DRAM roofline are explicitly unmeasured; no fabricated substitutes",
+  "format": "Official acmart sigconf class; no margin/font/spacing modifications; at most four main-text/figure pages, references excluded",
+  "figures": "Original vector plots/block diagram, labeled units and baselines, self-contained captions and prose references",
+  "limitations": "One synthetic image, only three repetitions, automatic accelerator clocks, profiling overhead and file-based batch schedule",
+  "citations": "Original Real-ESRGAN paper, AIM 2025 benchmark, Qualcomm model card and upstream BSD license"
+}
