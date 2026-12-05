@@ -1,0 +1,35 @@
+
+
+Loading model... |-\|/-\|/ 
+
+▄▄ ▄▄
+██ ██
+██ ██  ▀▀█▄ ███▄███▄  ▀▀█▄    ▄████ ████▄ ████▄
+██ ██ ▄█▀██ ██ ██ ██ ▄█▀██    ██    ██ ██ ██ ██
+██ ██ ▀█▄██ ██ ██ ██ ▀█▄██ ██ ▀████ ████▀ ████▀
+                                    ██    ██
+                                    ▀▀    ▀▀
+
+build      : b11960-8642541b2
+model      : /data/local/tmp/gguf/Llama-3.2-1B-Instruct-Q4_0.gguf
+ftype      : Q4_0
+modalities : text
+
+available commands:
+  /exit or Ctrl+C     stop or exit
+  /regen              regenerate the last response
+  /clear              clear the chat history
+  /read <file>        add a text file
+  /glob <pattern>     add text files using globbing pattern
+
+
+
+> Mira has three blue pens and two red pens. She gives one pen to a friend. How many pens does Mira have left? Give the answer and a short explanation.
+To find out how many pens Mira has left, we need to subtract the number of pens she gave away from the total number of pens she had.
+
+M
+
+[ Prompt: 887.6 t/s | Generation: 72.6 t/s ]
+
+
+Exiting...

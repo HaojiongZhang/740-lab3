@@ -1,0 +1,44 @@
+[0;93m2026-12-05 05:39:00.719168755 [W:onnxruntime:Default, device_discovery.cc:164 DiscoverDevicesForPlatform] GPU device discovery failed: device_discovery.cc:89 ReadFileContents Failed to open file: "/sys/class/drm/card0/device/vendor"[m
+COOLING 45.3
+COOLING 42.0
+COOLING 40.7
+COOLING 39.5
+COOLING 38.4
+Traceback (most recent call last):
+  File "/workspace/scripts/supplement_lab4.py", line 195, in <module>
+    if __name__=='__main__':main()
+  File "/workspace/scripts/supplement_lab4.py", line 187, in main
+    {'llm-reuse':reuse_llm,'sr-reuse':reuse_sr,'natural-sr':natural_sr,'real-text':real_text}[phase](p)
+  File "/workspace/scripts/supplement_lab4.py", line 151, in real_text
+    sr.run('adb','pull',remote+'/logits.raw',str(folder/'logits.raw'))
+  File "/workspace/workloads/6_super_resolution/sweep.py", line 50, in run
+    return subprocess.run(args,check=True,capture_output=True,text=True)
+  File "/usr/lib/python3.10/subprocess.py", line 526, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '('adb', 'pull', '/data/local/tmp/lab4_followup/real_text_factual_summary_cpu/logits.raw', '/workspace/results/lab4_confirmation/supplemental/real_text/factual_summary_cpu/logits.raw')' returned non-zero exit status 1.
+[0;93m2026-12-05 05:42:14.204864188 [W:onnxruntime:Default, device_discovery.cc:164 DiscoverDevicesForPlatform] GPU device discovery failed: device_discovery.cc:89 ReadFileContents Failed to open file: "/sys/class/drm/card0/device/vendor"[m
+{"kind": "real_text", "config": {"engine": "cpu", "threads": 4, "ngl": 0, "prompt": 0, "generated": 32, "flash_attention": "on", "batch": 2048, "ubatch": 128, "cpu_cap_khz": 2112000, "poll": "on", "split": null, "cache_k": "f16", "cache_v": "f16"}, "rep": 1, "ok": true, "thermal_stop": false, "peak_c": 44.9, "metrics": null}
+{"kind": "real_text", "config": {"engine": "gpu", "threads": 4, "ngl": 4, "prompt": 0, "generated": 32, "flash_attention": "on", "batch": 2048, "ubatch": 128, "cpu_cap_khz": 2112000, "poll": "on", "split": null, "cache_k": "f16", "cache_v": "f16"}, "rep": 1, "ok": true, "thermal_stop": false, "peak_c": 46.5, "metrics": null}
+{"kind": "real_text", "config": {"engine": "npu", "threads": 4, "ngl": 16, "prompt": 0, "generated": 32, "flash_attention": "on", "batch": 2048, "ubatch": 128, "cpu_cap_khz": 2112000, "poll": "on", "split": null, "cache_k": "f16", "cache_v": "f16"}, "rep": 1, "ok": true, "thermal_stop": false, "peak_c": 52.6, "metrics": null}
+{"kind": "real_text", "config": {"engine": "gpu+npu", "threads": 1, "ngl": 16, "prompt": 0, "generated": 32, "flash_attention": "on", "batch": 2048, "ubatch": 128, "cpu_cap_khz": 2112000, "poll": "on", "split": "1/1", "cache_k": "f16", "cache_v": "f16"}, "rep": 1, "ok": false, "thermal_stop": false, "peak_c": 34.9, "metrics": null}
+Traceback (most recent call last):
+  File "/workspace/scripts/supplement_lab4.py", line 195, in <module>
+    if __name__=='__main__':main()
+  File "/workspace/scripts/supplement_lab4.py", line 187, in main
+    {'llm-reuse':reuse_llm,'sr-reuse':reuse_sr,'natural-sr':natural_sr,'real-text':real_text}[phase](p)
+  File "/workspace/scripts/supplement_lab4.py", line 160, in real_text
+    elif not r['ok']:raise RuntimeError('Real-text check failed; inspect '+str(folder))
+RuntimeError: Real-text check failed; inspect /workspace/results/lab4_confirmation/supplemental/real_text/factual_summary_mixed
+[0;93m2026-12-05 05:43:29.725508668 [W:onnxruntime:Default, device_discovery.cc:164 DiscoverDevicesForPlatform] GPU device discovery failed: device_discovery.cc:89 ReadFileContents Failed to open file: "/sys/class/drm/card0/device/vendor"[m
+{"kind": "real_text", "config": {"engine": "gpu+npu", "threads": 1, "ngl": 16, "prompt": 0, "generated": 32, "flash_attention": "on", "batch": 2048, "ubatch": 128, "cpu_cap_khz": 2112000, "poll": "on", "split": "1/1", "cache_k": "f16", "cache_v": "f16"}, "rep": 1, "ok": true, "thermal_stop": false, "peak_c": 48.0, "metrics": null}
+{"kind": "real_text", "config": {"engine": "npu", "threads": 4, "ngl": 16, "prompt": 0, "generated": 32, "flash_attention": "on", "batch": 2048, "ubatch": 128, "cpu_cap_khz": 2112000, "poll": "on", "split": null, "cache_k": "q8_0", "cache_v": "q8_0"}, "rep": 1, "ok": true, "thermal_stop": false, "peak_c": 50.7, "metrics": null}
+{"kind": "real_text", "config": {"engine": "cpu", "threads": 4, "ngl": 0, "prompt": 0, "generated": 32, "flash_attention": "on", "batch": 2048, "ubatch": 128, "cpu_cap_khz": 2112000, "poll": "on", "split": null, "cache_k": "f16", "cache_v": "f16"}, "rep": 1, "ok": true, "thermal_stop": false, "peak_c": 46.5, "metrics": null}
+{"kind": "real_text", "config": {"engine": "gpu", "threads": 4, "ngl": 4, "prompt": 0, "generated": 32, "flash_attention": "on", "batch": 2048, "ubatch": 128, "cpu_cap_khz": 2112000, "poll": "on", "split": null, "cache_k": "f16", "cache_v": "f16"}, "rep": 1, "ok": true, "thermal_stop": false, "peak_c": 46.1, "metrics": null}
+{"kind": "real_text", "config": {"engine": "npu", "threads": 4, "ngl": 16, "prompt": 0, "generated": 32, "flash_attention": "on", "batch": 2048, "ubatch": 128, "cpu_cap_khz": 2112000, "poll": "on", "split": null, "cache_k": "f16", "cache_v": "f16"}, "rep": 1, "ok": true, "thermal_stop": false, "peak_c": 55.7, "metrics": null}
+{"kind": "real_text", "config": {"engine": "gpu+npu", "threads": 1, "ngl": 16, "prompt": 0, "generated": 32, "flash_attention": "on", "batch": 2048, "ubatch": 128, "cpu_cap_khz": 2112000, "poll": "on", "split": "1/1", "cache_k": "f16", "cache_v": "f16"}, "rep": 1, "ok": true, "thermal_stop": false, "peak_c": 47.6, "metrics": null}
+{"kind": "real_text", "config": {"engine": "npu", "threads": 4, "ngl": 16, "prompt": 0, "generated": 32, "flash_attention": "on", "batch": 2048, "ubatch": 128, "cpu_cap_khz": 2112000, "poll": "on", "split": null, "cache_k": "q8_0", "cache_v": "q8_0"}, "rep": 1, "ok": true, "thermal_stop": false, "peak_c": 54.6, "metrics": null}
+{"kind": "real_text", "config": {"engine": "cpu", "threads": 4, "ngl": 0, "prompt": 0, "generated": 32, "flash_attention": "on", "batch": 2048, "ubatch": 128, "cpu_cap_khz": 2112000, "poll": "on", "split": null, "cache_k": "f16", "cache_v": "f16"}, "rep": 1, "ok": true, "thermal_stop": false, "peak_c": 46.7, "metrics": null}
+{"kind": "real_text", "config": {"engine": "gpu", "threads": 4, "ngl": 4, "prompt": 0, "generated": 32, "flash_attention": "on", "batch": 2048, "ubatch": 128, "cpu_cap_khz": 2112000, "poll": "on", "split": null, "cache_k": "f16", "cache_v": "f16"}, "rep": 1, "ok": true, "thermal_stop": false, "peak_c": 46.5, "metrics": null}
+{"kind": "real_text", "config": {"engine": "npu", "threads": 4, "ngl": 16, "prompt": 0, "generated": 32, "flash_attention": "on", "batch": 2048, "ubatch": 128, "cpu_cap_khz": 2112000, "poll": "on", "split": null, "cache_k": "f16", "cache_v": "f16"}, "rep": 1, "ok": true, "thermal_stop": false, "peak_c": 53.0, "metrics": null}
+{"kind": "real_text", "config": {"engine": "gpu+npu", "threads": 1, "ngl": 16, "prompt": 0, "generated": 32, "flash_attention": "on", "batch": 2048, "ubatch": 128, "cpu_cap_khz": 2112000, "poll": "on", "split": "1/1", "cache_k": "f16", "cache_v": "f16"}, "rep": 1, "ok": true, "thermal_stop": false, "peak_c": 45.7, "metrics": null}
+{"kind": "real_text", "config": {"engine": "npu", "threads": 4, "ngl": 16, "prompt": 0, "generated": 32, "flash_attention": "on", "batch": 2048, "ubatch": 128, "cpu_cap_khz": 2112000, "poll": "on", "split": null, "cache_k": "q8_0", "cache_v": "q8_0"}, "rep": 1, "ok": true, "thermal_stop": false, "peak_c": 52.3, "metrics": null}

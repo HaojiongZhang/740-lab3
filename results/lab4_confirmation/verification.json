@@ -1,0 +1,219 @@
+{
+  "passed": true,
+  "finished": true,
+  "counts": {
+    "llm": {
+      "attempts": 40,
+      "valid": 37
+    },
+    "super_resolution": {
+      "attempts": 35,
+      "valid": 35
+    },
+    "thermal_alternatives/llm": {
+      "attempts": 11,
+      "valid": 10
+    },
+    "thermal_alternatives/super_resolution": {
+      "attempts": 0,
+      "valid": 0
+    },
+    "sr_reuse": {
+      "attempts": 23,
+      "valid": 21
+    },
+    "natural_sr": {
+      "attempts": 21,
+      "valid": 21
+    },
+    "llm_reuse": {
+      "attempts": 4,
+      "valid": 0
+    },
+    "real_text": {
+      "attempts": 16,
+      "valid": 15
+    }
+  },
+  "thermal_stops": [
+    {
+      "cohort": ".",
+      "config": {
+        "engine": "npu",
+        "threads": 4,
+        "ngl": 16,
+        "prompt": 512,
+        "generated": 64,
+        "flash_attention": "on",
+        "batch": 2048,
+        "ubatch": 512,
+        "cpu_cap_khz": 2112000,
+        "poll": "on",
+        "split": null,
+        "cache_k": "f16",
+        "cache_v": "f16"
+      },
+      "guard": "STOP pid=8540 max_millic=66500 valid_sensors=40 limit_millic=65000"
+    },
+    {
+      "cohort": ".",
+      "config": {
+        "engine": "gpu+npu",
+        "threads": 4,
+        "ngl": 16,
+        "prompt": 64,
+        "generated": 512,
+        "flash_attention": "on",
+        "batch": 2048,
+        "ubatch": 64,
+        "cpu_cap_khz": 2112000,
+        "poll": "on",
+        "split": "1/1",
+        "cache_k": "f16",
+        "cache_v": "f16"
+      },
+      "guard": "STOP pid=10830 max_millic=65300 valid_sensors=40 limit_millic=65000"
+    },
+    {
+      "cohort": ".",
+      "config": {
+        "engine": "gpu+npu",
+        "threads": 4,
+        "ngl": 16,
+        "prompt": 64,
+        "generated": 512,
+        "flash_attention": "on",
+        "batch": 2048,
+        "ubatch": 16,
+        "cpu_cap_khz": 2112000,
+        "poll": "on",
+        "split": "1/1",
+        "cache_k": "f16",
+        "cache_v": "f16"
+      },
+      "guard": "STOP pid=11236 max_millic=65300 valid_sensors=40 limit_millic=65000"
+    },
+    {
+      "cohort": "thermal_alternatives",
+      "config": {
+        "engine": "gpu+npu",
+        "threads": 1,
+        "ngl": 16,
+        "prompt": 64,
+        "generated": 512,
+        "flash_attention": "on",
+        "batch": 2048,
+        "ubatch": 64,
+        "cpu_cap_khz": 2112000,
+        "poll": "on",
+        "split": "1/1",
+        "cache_k": "f16",
+        "cache_v": "f16"
+      },
+      "guard": "STOP pid=23739 max_millic=65300 valid_sensors=40 limit_millic=65000"
+    },
+    {
+      "cohort": "sr_reuse",
+      "config": {
+        "mode": "tiles",
+        "variant": "t128_h0",
+        "mapping": "cpu1",
+        "images_per_batch": 64,
+        "tag": "reuse64"
+      },
+      "guard": "STOP pid=25929 max_millic=65100 valid_sensors=40 limit_millic=65000\n"
+    },
+    {
+      "cohort": "sr_reuse",
+      "config": {
+        "mode": "tiles",
+        "variant": "t128_h0",
+        "mapping": "gpu",
+        "images_per_batch": 64,
+        "tag": "reuse64"
+      },
+      "guard": "STOP pid=26395 max_millic=67400 valid_sensors=40 limit_millic=65000\n"
+    },
+    {
+      "cohort": "llm_reuse",
+      "config": {
+        "engine": "gpu",
+        "threads": 4,
+        "ngl": 4,
+        "prompt": 64,
+        "generated": 512,
+        "flash_attention": "on",
+        "batch": 2048,
+        "ubatch": 512,
+        "cpu_cap_khz": 2112000,
+        "poll": "on",
+        "split": null
+      },
+      "guard": "STOP pid=30791 max_millic=65100 valid_sensors=40 limit_millic=65000\n"
+    },
+    {
+      "cohort": "llm_reuse",
+      "config": {
+        "engine": "npu",
+        "threads": 4,
+        "ngl": 16,
+        "prompt": 512,
+        "generated": 64,
+        "flash_attention": "on",
+        "batch": 2048,
+        "ubatch": 128,
+        "cpu_cap_khz": 2112000,
+        "poll": "on",
+        "split": null,
+        "cache_k": "f16",
+        "cache_v": "f16"
+      },
+      "guard": "STOP pid=31224 max_millic=65300 valid_sensors=40 limit_millic=65000\n"
+    },
+    {
+      "cohort": "llm_reuse",
+      "config": {
+        "engine": "gpu",
+        "threads": 8,
+        "ngl": 4,
+        "prompt": 512,
+        "generated": 64,
+        "flash_attention": "on",
+        "batch": 2048,
+        "ubatch": 512,
+        "cpu_cap_khz": 2112000,
+        "poll": "on",
+        "split": null
+      },
+      "guard": "STOP pid=31658 max_millic=65100 valid_sensors=40 limit_millic=65000\n"
+    },
+    {
+      "cohort": "llm_reuse",
+      "config": {
+        "engine": "npu",
+        "threads": 4,
+        "ngl": 4,
+        "prompt": 64,
+        "generated": 512,
+        "flash_attention": "on",
+        "batch": 2048,
+        "ubatch": 512,
+        "cpu_cap_khz": 2112000,
+        "poll": "on",
+        "split": null
+      },
+      "guard": "STOP pid=31877 max_millic=65100 valid_sensors=40 limit_millic=65000\n"
+    }
+  ],
+  "clock_restore_records": [
+    "clock_restore.json",
+    "thermal_alternatives/clock_restore.json",
+    "supplemental/clock_restore.json",
+    "supplemental/affinity/clock_restore.json"
+  ],
+  "provenance_verified": true,
+  "independent_timing_recomputation": true,
+  "completed_requests_in_censored_sequences": 5,
+  "affinity_correction_verified": true,
+  "scope": "Valid records and numerical diagnostics are verified. Thermal exclusions remain censored observations. This does not certify language-model quality or measure energy."
+}

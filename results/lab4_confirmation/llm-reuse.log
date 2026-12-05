@@ -1,0 +1,10 @@
+[0;93m2026-12-05 05:37:05.828170575 [W:onnxruntime:Default, device_discovery.cc:164 DiscoverDevicesForPlatform] GPU device discovery failed: device_discovery.cc:89 ReadFileContents Failed to open file: "/sys/class/drm/card0/device/vendor"[m
+{"kind": "llm_reuse", "config": {"engine": "gpu", "threads": 4, "ngl": 4, "prompt": 64, "generated": 512, "flash_attention": "on", "batch": 2048, "ubatch": 512, "cpu_cap_khz": 2112000, "poll": "on", "split": null}, "rep": 1, "ok": false, "thermal_stop": true, "peak_c": 45.1, "metrics": {"request_latency_s": [10.482644267, 10.465277339], "first_request_s": 10.482644267, "later_request_mean_s": 10.465277339}}
+COOLING 40.7
+COOLING 38.4
+{"kind": "llm_reuse", "config": {"engine": "npu", "threads": 4, "ngl": 16, "prompt": 512, "generated": 64, "flash_attention": "on", "batch": 2048, "ubatch": 128, "cpu_cap_khz": 2112000, "poll": "on", "split": null, "cache_k": "f16", "cache_v": "f16"}, "rep": 1, "ok": false, "thermal_stop": true, "peak_c": 61.1, "metrics": {"request_latency_s": [1.261562499], "first_request_s": 1.261562499, "later_request_mean_s": null}}
+COOLING 39.5
+{"kind": "llm_reuse", "config": {"engine": "gpu", "threads": 8, "ngl": 4, "prompt": 512, "generated": 64, "flash_attention": "on", "batch": 2048, "ubatch": 512, "cpu_cap_khz": 2112000, "poll": "on", "split": null}, "rep": 1, "ok": false, "thermal_stop": true, "peak_c": 64.7, "metrics": {"request_latency_s": [2.313475624], "first_request_s": 2.313475624, "later_request_mean_s": null}}
+COOLING 41.8
+COOLING 39.9
+{"kind": "llm_reuse", "config": {"engine": "npu", "threads": 4, "ngl": 4, "prompt": 64, "generated": 512, "flash_attention": "on", "batch": 2048, "ubatch": 512, "cpu_cap_khz": 2112000, "poll": "on", "split": null}, "rep": 1, "ok": false, "thermal_stop": true, "peak_c": 56.7, "metrics": {"request_latency_s": [10.015857183], "first_request_s": 10.015857183, "later_request_mean_s": null}}

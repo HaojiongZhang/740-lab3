@@ -1,0 +1,342 @@
+{
+  "config": {
+    "mode": "tiles",
+    "variant": "t128_h0",
+    "mapping": "npu",
+    "images_per_batch": 16,
+    "tag": "reuse16"
+  },
+  "rep": 3,
+  "validation": false,
+  "ok": true,
+  "thermal_stop": false,
+  "guard_log": "",
+  "temperatures": [
+    {
+      "cpullc-0-0": 33.9,
+      "cpullc-0-1": 34.3,
+      "cpu-0-2-1": 34.5,
+      "cpu-0-3-0": 34.1,
+      "cpu-0-3-1": 34.5,
+      "cpu-0-4-0": 34.1,
+      "cpu-0-4-1": 34.1,
+      "cpu-0-5-0": 34.1,
+      "cpu-0-5-1": 34.5,
+      "cpullc-1-0": 33.9,
+      "cpullc-1-1": 34.7,
+      "cpu-1-0-0": 33.7,
+      "cpu-1-0-1": 34.1,
+      "cpu-1-1-0": 33.7,
+      "cpu-1-1-1": 33.7,
+      "nsphvx-0": 33.8,
+      "nsphvx-1": 33.8,
+      "nsphvx-2": 34.2,
+      "nsphvx-3": 33.8,
+      "nsphmx-0": 33.8,
+      "nsphmx-1": 33.8,
+      "nsphmx-2": 33.8,
+      "nsphmx-3": 33.8,
+      "gpuss-0": 33.3,
+      "gpuss-1": 33.7,
+      "gpuss-2": 34.1,
+      "gpuss-3": 34.1,
+      "gpuss-4": 33.7,
+      "gpuss-5": 33.3,
+      "gpuss-6": 34.1,
+      "gpuss-7": 33.3,
+      "gpuss-8": 33.7,
+      "gpuss-9": 33.7,
+      "gpuss-10": 33.3,
+      "ddr": 34.5,
+      "cpu-0-0-0": 34.1,
+      "cpu-0-0-1": 34.5,
+      "cpu-0-1-0": 34.5,
+      "cpu-0-1-1": 35.6,
+      "cpu-0-2-0": 34.5
+    },
+    {
+      "cpullc-0-0": 36.3,
+      "cpullc-0-1": 36.6,
+      "cpu-0-2-1": 38.4,
+      "cpu-0-3-0": 35.2,
+      "cpu-0-3-1": 35.2,
+      "cpu-0-4-0": 36.8,
+      "cpu-0-4-1": 37.2,
+      "cpu-0-5-0": 35.2,
+      "cpu-0-5-1": 35.6,
+      "cpullc-1-0": 35.1,
+      "cpullc-1-1": 35.9,
+      "cpu-1-0-0": 34.5,
+      "cpu-1-0-1": 34.5,
+      "cpu-1-1-0": 34.5,
+      "cpu-1-1-1": 34.9,
+      "nsphvx-0": 34.2,
+      "nsphvx-1": 33.8,
+      "nsphvx-2": 34.2,
+      "nsphvx-3": 34.2,
+      "nsphmx-0": 33.8,
+      "nsphmx-1": 34.2,
+      "nsphmx-2": 34.2,
+      "nsphmx-3": 33.8,
+      "gpuss-0": 33.7,
+      "gpuss-1": 34.5,
+      "gpuss-2": 34.5,
+      "gpuss-3": 34.1,
+      "gpuss-4": 33.7,
+      "gpuss-5": 33.7,
+      "gpuss-6": 34.5,
+      "gpuss-7": 34.1,
+      "gpuss-8": 34.5,
+      "gpuss-9": 34.1,
+      "gpuss-10": 33.7,
+      "ddr": 34.9,
+      "cpu-0-0-0": 36.4,
+      "cpu-0-0-1": 38.0,
+      "cpu-0-1-0": 35.2,
+      "cpu-0-1-1": 35.2,
+      "cpu-0-2-0": 37.2
+    },
+    {
+      "cpullc-0-0": 37.0,
+      "cpullc-0-1": 37.0,
+      "cpu-0-2-1": 39.1,
+      "cpu-0-3-0": 36.0,
+      "cpu-0-3-1": 36.4,
+      "cpu-0-4-0": 37.6,
+      "cpu-0-4-1": 36.8,
+      "cpu-0-5-0": 36.8,
+      "cpu-0-5-1": 38.4,
+      "cpullc-1-0": 35.5,
+      "cpullc-1-1": 36.3,
+      "cpu-1-0-0": 34.9,
+      "cpu-1-0-1": 34.9,
+      "cpu-1-1-0": 34.9,
+      "cpu-1-1-1": 35.2,
+      "nsphvx-0": 34.2,
+      "nsphvx-1": 34.2,
+      "nsphvx-2": 34.2,
+      "nsphvx-3": 34.2,
+      "nsphmx-0": 33.8,
+      "nsphmx-1": 33.8,
+      "nsphmx-2": 34.2,
+      "nsphmx-3": 34.2,
+      "gpuss-0": 33.7,
+      "gpuss-1": 34.5,
+      "gpuss-2": 34.5,
+      "gpuss-3": 34.5,
+      "gpuss-4": 34.1,
+      "gpuss-5": 34.1,
+      "gpuss-6": 34.9,
+      "gpuss-7": 34.9,
+      "gpuss-8": 34.5,
+      "gpuss-9": 34.1,
+      "gpuss-10": 33.7,
+      "ddr": 34.9,
+      "cpu-0-0-0": 35.6,
+      "cpu-0-0-1": 36.4,
+      "cpu-0-1-0": 35.6,
+      "cpu-0-1-1": 36.4,
+      "cpu-0-2-0": 37.6
+    },
+    {
+      "cpullc-0-0": 35.5,
+      "cpullc-0-1": 35.5,
+      "cpu-0-2-1": 34.9,
+      "cpu-0-3-0": 35.2,
+      "cpu-0-3-1": 35.2,
+      "cpu-0-4-0": 35.2,
+      "cpu-0-4-1": 35.2,
+      "cpu-0-5-0": 35.2,
+      "cpu-0-5-1": 35.6,
+      "cpullc-1-0": 35.1,
+      "cpullc-1-1": 36.3,
+      "cpu-1-0-0": 34.9,
+      "cpu-1-0-1": 34.9,
+      "cpu-1-1-0": 35.2,
+      "cpu-1-1-1": 35.2,
+      "nsphvx-0": 34.9,
+      "nsphvx-1": 34.6,
+      "nsphvx-2": 35.3,
+      "nsphvx-3": 34.9,
+      "nsphmx-0": 37.6,
+      "nsphmx-1": 37.3,
+      "nsphmx-2": 36.9,
+      "nsphmx-3": 36.5,
+      "gpuss-0": 33.7,
+      "gpuss-1": 34.5,
+      "gpuss-2": 34.9,
+      "gpuss-3": 34.5,
+      "gpuss-4": 33.7,
+      "gpuss-5": 34.1,
+      "gpuss-6": 34.5,
+      "gpuss-7": 34.1,
+      "gpuss-8": 34.5,
+      "gpuss-9": 34.5,
+      "gpuss-10": 34.1,
+      "ddr": 34.9,
+      "cpu-0-0-0": 35.6,
+      "cpu-0-0-1": 36.4,
+      "cpu-0-1-0": 34.5,
+      "cpu-0-1-1": 35.2,
+      "cpu-0-2-0": 35.2
+    }
+  ],
+  "peak_c": 39.1,
+  "host_wall_s": 1.8109963160000007,
+  "assignments": [
+    {
+      "engine": "npu",
+      "mask": "c",
+      "tile_ids": [
+        0
+      ],
+      "output": "/data/local/tmp/part2_sr_sweep/reuse16_tiles_t128_h0_npu_r3/w0"
+    }
+  ],
+  "commands": [
+    "env LD_LIBRARY_PATH=/data/local/tmp/part2_sr_sweep ADSP_LIBRARY_PATH=/data/local/tmp/part2_sr_sweep taskset c /data/local/tmp/part2_sr_sweep/qnn-net-run --dlc_path /data/local/tmp/part2_sr_sweep/sr_128.dlc --backend libQnnHtp.so --input_list /data/local/tmp/part2_sr_sweep/reuse16_tiles_t128_h0_npu_r3/inputs_0.txt --output_dir /data/local/tmp/part2_sr_sweep/reuse16_tiles_t128_h0_npu_r3/w0 --num_inferences 16 --keep_num_outputs 1 --profiling_level basic --perf_profile balanced --synchronous > /data/local/tmp/part2_sr_sweep/reuse16_tiles_t128_h0_npu_r3/w0.stdout 2> /data/local/tmp/part2_sr_sweep/reuse16_tiles_t128_h0_npu_r3/w0.stderr"
+  ],
+  "timestamp": 1796448675.6049626,
+  "timer": {
+    "start_ns": 2546486076214,
+    "end_ns": 2548180614495,
+    "batch_wall_ns": 1694538281,
+    "worker_wall_ns": [
+      1694538177
+    ],
+    "exit_codes": [
+      0
+    ]
+  },
+  "profiles": [
+    {
+      "executions": [
+        {
+          "start_ns": 2547603520000,
+          "end_ns": 2547623735000,
+          "duration_ns": 20215000
+        },
+        {
+          "start_ns": 2547697878000,
+          "end_ns": 2547715788000,
+          "duration_ns": 17910000
+        },
+        {
+          "start_ns": 2547716300000,
+          "end_ns": 2547736998000,
+          "duration_ns": 20698000
+        },
+        {
+          "start_ns": 2547737498000,
+          "end_ns": 2547755489000,
+          "duration_ns": 17991000
+        },
+        {
+          "start_ns": 2547755794000,
+          "end_ns": 2547773488000,
+          "duration_ns": 17694000
+        },
+        {
+          "start_ns": 2547773798000,
+          "end_ns": 2547791593000,
+          "duration_ns": 17795000
+        },
+        {
+          "start_ns": 2547791965000,
+          "end_ns": 2547812854000,
+          "duration_ns": 20889000
+        },
+        {
+          "start_ns": 2547813330000,
+          "end_ns": 2547831182000,
+          "duration_ns": 17852000
+        },
+        {
+          "start_ns": 2547831510000,
+          "end_ns": 2547849163000,
+          "duration_ns": 17653000
+        },
+        {
+          "start_ns": 2547849480000,
+          "end_ns": 2547867299000,
+          "duration_ns": 17819000
+        },
+        {
+          "start_ns": 2547867657000,
+          "end_ns": 2547885558000,
+          "duration_ns": 17901000
+        },
+        {
+          "start_ns": 2547886029000,
+          "end_ns": 2547903867000,
+          "duration_ns": 17838000
+        },
+        {
+          "start_ns": 2547904300000,
+          "end_ns": 2547923454000,
+          "duration_ns": 19154000
+        },
+        {
+          "start_ns": 2547923980000,
+          "end_ns": 2547944998000,
+          "duration_ns": 21018000
+        },
+        {
+          "start_ns": 2547945537000,
+          "end_ns": 2547965851000,
+          "duration_ns": 20314000
+        },
+        {
+          "start_ns": 2547966338000,
+          "end_ns": 2547984284000,
+          "duration_ns": 17946000
+        }
+      ],
+      "setup_s": {
+        "INIT": 0.997597,
+        "COMPOSE GRAPHS": 0.235154,
+        "FINALIZE": 0.762395,
+        "DE-INIT": 0.036051
+      },
+      "clock_alignment_verified": true,
+      "executions_per_image": 1
+    }
+  ],
+  "metrics": {
+    "batch_wall_s": 1.694538281,
+    "cold_images_s": 9.442100057224968,
+    "warm_latency_s": 0.018698133333333332,
+    "warm_latency_samples_s": [
+      0.01791,
+      0.020698,
+      0.017991,
+      0.017694,
+      0.017795,
+      0.020889,
+      0.017852,
+      0.017653,
+      0.017819,
+      0.017901,
+      0.017838,
+      0.019154,
+      0.021018,
+      0.020314,
+      0.017946
+    ],
+    "warm_images_s": 52.37320447197335,
+    "warm_graph_work_s": 0.018698133333333332
+  },
+  "backend_check": {
+    "rmse": 0.0002558922457994391,
+    "psnr_db": 71.83885748331437,
+    "relative_l2": 0.00044465002453109796
+  },
+  "fidelity_to_whole": {
+    "rmse": 0.0002558922457994391,
+    "psnr_db": 71.83885748331437,
+    "relative_l2": 0.00044465002453109796
+  },
+  "quality_budget_met": true,
+  "errors": [],
+  "assembled_sha256": "4f10e20551a11e8d35979a326c2151ec3a539fa1a47dccea06439e104f38cc51"
+}

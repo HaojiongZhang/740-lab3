@@ -1,0 +1,7 @@
+fa0390e7c043f89ae1847bd6682d748041a99d4ef3de0e0b27d33b6af97a8be8  /data/local/tmp/gguf/Llama-3.2-1B-Instruct-Q4_0.gguf
+30f21d9a2bb7463a0a85da7843f713d98124b2c3f9aa9e098a06e61db766daa6  /data/local/tmp/part2_sr_sweep/sr_128.dlc
+10cba5c0f0cd802b76357eb30606a8feb6dc89b3a045ac621d4d5273ab79255d  /data/local/tmp/libllm_phase_trace.so
+6e9f2de408a17b39f086ab6d8dde4a8ca095ba59b29ffb979ba6646c6f85a4fe  /data/local/tmp/libllm_reuse_trace.so
+ea53564094d7ae08eb57d6e6b02fe230de479638f421453422b258e2188c2906  /data/local/tmp/libllm_logits_check.so
+9c2eeafb8e1f548d26288b13f69035c94742195cd53a920ef0d881e3323ca701  /data/local/tmp/llama.cpp/bin/llama-bench
+4fa17535724868ed37f7aab0c243472d6206b0799feaf6742438547f6221c0c4  /data/local/tmp/llama.cpp/bin/llama-cli

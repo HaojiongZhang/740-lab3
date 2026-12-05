@@ -1,0 +1,40 @@
+
+
+Loading model... |-\|/-\|/ 
+
+▄▄ ▄▄
+██ ██
+██ ██  ▀▀█▄ ███▄███▄  ▀▀█▄    ▄████ ████▄ ████▄
+██ ██ ▄█▀██ ██ ██ ██ ▄█▀██    ██    ██ ██ ██ ██
+██ ██ ▀█▄██ ██ ██ ██ ▀█▄██ ██ ▀████ ████▀ ████▀
+                                    ██    ██
+                                    ▀▀    ▀▀
+
+build      : b11960-8642541b2
+model      : /data/local/tmp/gguf/Llama-3.2-1B-Instruct-Q4_0.gguf
+ftype      : Q4_0
+modalities : text
+
+available commands:
+  /exit or Ctrl+C     stop or exit
+  /regen              regenerate the last response
+  /clear              clear the chat history
+  /read <file>        add a text file
+  /glob <pattern>     add text files using globbing pattern
+
+
+
+> Complete this Python function so it returns the sum of the even numbers in the input list.
+def sum_even(numbers):
+    
+Here's a Python function that calculates the sum of even numbers in a given list:
+
+```python
+def sum_even(numbers):
+    """
+    Returns the sum of
+
+[ Prompt: 166.7 t/s | Generation: 42.4 t/s ]
+
+
+Exiting...

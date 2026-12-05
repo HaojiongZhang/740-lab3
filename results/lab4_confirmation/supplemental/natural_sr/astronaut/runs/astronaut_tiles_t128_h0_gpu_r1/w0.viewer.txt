@@ -1,0 +1,58 @@
+Input Log File Location: /workspace/results/lab4_confirmation/supplemental/natural_sr/astronaut/runs/astronaut_tiles_t128_h0_gpu_r1/w0.log
+Log File Created: Mon Sep 22 15:46:48 2025
+Time Scale: 1e-06
+Epoch Timestamp: 1758556008367401 Steady Clock Timestamp: 2571125152
+Generated using: 
+qnn-profile-viewer: v2.40.0.251030114326_189385
+qnn-net-run: v2.40.0.251030114326_189385
+Backend: v2.40.0.251030114326_189385
+
+Qnn Init/Prepare/Finalize/De-Init/Execute/Lib-Load Statistics:
+------------------------------------------------------------
+Init Stats:
+-----------
+    NetRun: 487840 us
+
+Compose Graphs Stats:
+--------------
+    NetRun: 11107 us
+
+Finalize Stats:
+---------------
+Graph 0 (model):
+    NetRun: 476717 us
+    Backend (QnnGraph_finalize): 476713 us
+
+De-Init Stats:
+--------------
+    NetRun: 12537 us
+    Backend (QnnContext_free): 12533 us
+
+Execute Stats (Overall):
+------------------------
+    NetRun IPS (includes IO and misc. time): 11.4367 inf/sec 
+
+Execute Stats (Average):
+------------------------
+Total Inference Time: 
+---------------------
+Graph 0 (model):
+    NetRun: 56104 us
+    Backend (QnnGraph_execute): 56090 us
+
+Execute Stats (Min):
+------------------------
+Total Inference Time: 
+---------------------
+Graph 0 (model):
+    NetRun: 55455 us
+    Backend (QnnGraph_execute): 55440 us
+
+Execute Stats (Max):
+------------------------
+Total Inference Time: 
+---------------------
+Graph 0 (model):
+    NetRun: 56754 us
+    Backend (QnnGraph_execute): 56740 us
+

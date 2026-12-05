@@ -1,0 +1,16 @@
+input log file location, /workspace/results/lab4_confirmation/supplemental/natural_sr/astronaut/runs/astronaut_tiles_t128_h0_gpu_r1/w0.log
+qnn-profile-viewer version, v2.40.0.251030114326_189385
+qnn-net-run version, v2.40.0.251030114326_189385
+Backend version, v2.40.0.251030114326_189385
+Msg Timestamp, Message, Time, Unit of Measurement, Timing Source, Event Level, Event Identifier
+2571161364,INIT,487840,US,NETRUN,ROOT,null
+2571173266,COMPOSE GRAPHS,11107,US,NETRUN,ROOT,null
+2571649980,FINALIZE,476717,US,NETRUN,ROOT,Graph 0: model
+2571649980,FINALIZE,476713,US,BACKEND,ROOT,QnnGraph_finalize
+2571837969,DE-INIT,12537,US,NETRUN,ROOT,null
+2571837969,DE-INIT,12533,US,BACKEND,ROOT,QnnContext_free
+2571706948,EXECUTE,56754,US,NETRUN,ROOT,Graph 0: model
+2571706948,EXECUTE,56740,US,BACKEND,ROOT,QnnGraph_execute
+2571824895,EXECUTE,55455,US,NETRUN,ROOT,Graph 0: model
+2571824895,EXECUTE,55440,US,BACKEND,ROOT,QnnGraph_execute
+2571825118,EXECUTE IPS,11.436741,INF/SEC,NETRUN,ROOT,null

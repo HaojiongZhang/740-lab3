@@ -1,0 +1,47 @@
+[0;93m2026-12-05 05:17:57.003593099 [W:onnxruntime:Default, device_discovery.cc:164 DiscoverDevicesForPlatform] GPU device discovery failed: device_discovery.cc:89 ReadFileContents Failed to open file: "/sys/class/drm/card0/device/vendor"[m
+{"config": {"engine": "npu", "threads": 4, "ngl": 4, "prompt": 64, "generated": 512, "flash_attention": "on", "batch": 2048, "ubatch": 512, "cpu_cap_khz": 2112000, "poll": "on", "split": null}, "rep": 4, "ok": true, "errors": [], "metrics": {"latency_s": 10.012513225, "trace_latency_s": 10.012315101, "prefill_s": 0.285148125, "decode_s": 9.727164684, "first_decode_completion_s": 0.303623854, "prefill_tokens_s": 224.44475130250288, "decode_tokens_s": 52.63609866112142, "energy_j": null, "mean_itl_ms": 18.99939578669276, "p95_itl_ms": 20.481302}, "peak_c": 60.8}
+PROGRESS {"valid_new_runs": 1, "planned_new_runs": 14, "blocked_settings": 0, "elapsed_minutes": 0.29046412706375124}
+Cooling 43.8 C
+Cooling 39.5 C
+{"config": {"engine": "gpu+npu", "threads": 1, "ngl": 16, "prompt": 64, "generated": 512, "flash_attention": "on", "batch": 2048, "ubatch": 64, "cpu_cap_khz": 2112000, "poll": "on", "split": "1/1", "cache_k": "f16", "cache_v": "f16"}, "rep": 4, "ok": true, "errors": [], "metrics": {"latency_s": 9.43901359, "trace_latency_s": 9.438812549, "prefill_s": 0.120335469, "decode_s": 9.31847083, "first_decode_completion_s": 0.141729063, "prefill_tokens_s": 531.8465165079466, "decode_tokens_s": 54.9446373059044, "energy_j": null, "mean_itl_ms": 18.193901146771037, "p95_itl_ms": 19.599115}, "peak_c": 64.2}
+PROGRESS {"valid_new_runs": 2, "planned_new_runs": 14, "blocked_settings": 0, "elapsed_minutes": 0.9281938989957174}
+Cooling 46.1 C
+Cooling 41.5 C
+Cooling 39.1 C
+{"config": {"engine": "npu", "threads": 4, "ngl": 4, "prompt": 64, "generated": 512, "flash_attention": "on", "batch": 2048, "ubatch": 512, "cpu_cap_khz": 2112000, "poll": "on", "split": null}, "rep": 5, "ok": true, "errors": [], "metrics": {"latency_s": 10.029767027, "trace_latency_s": 10.029558538, "prefill_s": 0.284587135, "decode_s": 9.744969267, "first_decode_completion_s": 0.302888229, "prefill_tokens_s": 224.88718613369505, "decode_tokens_s": 52.53992967774846, "energy_j": null, "mean_itl_ms": 19.034579861056752, "p95_itl_ms": 20.492239}, "peak_c": 60.2}
+PROGRESS {"valid_new_runs": 3, "planned_new_runs": 14, "blocked_settings": 0, "elapsed_minutes": 2.1784114996592203}
+{"config": {"engine": "gpu+npu", "threads": 1, "ngl": 16, "prompt": 64, "generated": 512, "flash_attention": "on", "batch": 2048, "ubatch": 64, "cpu_cap_khz": 2112000, "poll": "on", "split": "1/1", "cache_k": "f16", "cache_v": "f16"}, "rep": 5, "ok": true, "errors": [], "metrics": {"latency_s": 9.482513903, "trace_latency_s": 9.482351975, "prefill_s": 0.120297708, "decode_s": 9.362047965, "first_decode_completion_s": 0.139317291, "prefill_tokens_s": 532.013461137597, "decode_tokens_s": 54.68888878951604, "energy_j": null, "mean_itl_ms": 18.283825213307242, "p95_itl_ms": 19.50125}, "peak_c": 64.9}
+PROGRESS {"valid_new_runs": 4, "planned_new_runs": 14, "blocked_settings": 0, "elapsed_minutes": 2.485844655831655}
+Cooling 45.5 C
+Cooling 41.8 C
+Cooling 38.7 C
+{"config": {"engine": "gpu+npu", "threads": 1, "ngl": 16, "prompt": 64, "generated": 512, "flash_attention": "on", "batch": 2048, "ubatch": 64, "cpu_cap_khz": 2112000, "poll": "on", "split": "1/1", "cache_k": "f16", "cache_v": "f16"}, "rep": 6, "ok": true, "errors": [], "metrics": {"latency_s": 9.502012184, "trace_latency_s": 9.501776767, "prefill_s": 0.120389687, "decode_s": 9.381381038, "first_decode_completion_s": 0.14233552, "prefill_tokens_s": 531.6069972006821, "decode_tokens_s": 54.576186376622466, "energy_j": null, "mean_itl_ms": 18.315931990215265, "p95_itl_ms": 19.374948}, "peak_c": 62.6}
+PROGRESS {"valid_new_runs": 5, "planned_new_runs": 14, "blocked_settings": 0, "elapsed_minutes": 3.753268229961395}
+Cooling 38.4 C
+{"config": {"engine": "npu", "threads": 4, "ngl": 4, "prompt": 64, "generated": 512, "flash_attention": "on", "batch": 2048, "ubatch": 512, "cpu_cap_khz": 2112000, "poll": "on", "split": null}, "rep": 6, "ok": true, "errors": [], "metrics": {"latency_s": 10.0464876, "trace_latency_s": 10.046275778, "prefill_s": 0.284802084, "decode_s": 9.761471559, "first_decode_completion_s": 0.303221875, "prefill_tokens_s": 224.71745677254242, "decode_tokens_s": 52.45110810448861, "energy_j": null, "mean_itl_ms": 19.0666416888454, "p95_itl_ms": 20.536354}, "peak_c": 62.4}
+PROGRESS {"valid_new_runs": 6, "planned_new_runs": 14, "blocked_settings": 0, "elapsed_minutes": 4.1983380595843}
+Cooling 44.6 C
+Cooling 41.1 C
+Cooling 39.1 C
+{"config": {"engine": "gpu+npu", "threads": 1, "ngl": 16, "prompt": 64, "generated": 512, "flash_attention": "on", "batch": 2048, "ubatch": 64, "cpu_cap_khz": 2112000, "poll": "on", "split": "1/1", "cache_k": "f16", "cache_v": "f16"}, "rep": 7, "ok": false, "errors": ["thermal_stop", "invalid_trace"], "metrics": {}, "peak_c": 65.3}
+PROGRESS {"valid_new_runs": 6, "planned_new_runs": 14, "blocked_settings": 1, "elapsed_minutes": 5.0132234454154965}
+Cooling 45.1 C
+Cooling 40.9 C
+Cooling 39.5 C
+{"config": {"engine": "npu", "threads": 4, "ngl": 4, "prompt": 64, "generated": 512, "flash_attention": "on", "batch": 2048, "ubatch": 512, "cpu_cap_khz": 2112000, "poll": "on", "split": null}, "rep": 7, "ok": true, "errors": [], "metrics": {"latency_s": 10.001113382, "trace_latency_s": 10.000923589, "prefill_s": 0.284847812, "decode_s": 9.716073121, "first_decode_completion_s": 0.302803749, "prefill_tokens_s": 224.68138178993632, "decode_tokens_s": 52.69618637321492, "energy_j": null, "mean_itl_ms": 18.978708101761253, "p95_itl_ms": 20.435261}, "peak_c": 62.5}
+PROGRESS {"valid_new_runs": 7, "planned_new_runs": 14, "blocked_settings": 1, "elapsed_minutes": 5.793802817662557}
+Cooling 44.9 C
+Cooling 40.7 C
+Cooling 38.7 C
+Cooling 38.7 C
+{"config": {"engine": "npu", "threads": 4, "ngl": 4, "prompt": 64, "generated": 512, "flash_attention": "on", "batch": 2048, "ubatch": 512, "cpu_cap_khz": 2112000, "poll": "on", "split": null}, "rep": 8, "ok": true, "errors": [], "metrics": {"latency_s": 10.035883226, "trace_latency_s": 10.035673798, "prefill_s": 0.2847625, "decode_s": 9.750909267, "first_decode_completion_s": 0.302922552, "prefill_tokens_s": 224.74869408717794, "decode_tokens_s": 52.507923720792014, "energy_j": null, "mean_itl_ms": 19.046479933463797, "p95_itl_ms": 20.529167}, "peak_c": 62.4}
+PROGRESS {"valid_new_runs": 8, "planned_new_runs": 14, "blocked_settings": 1, "elapsed_minutes": 6.742841426531474}
+Cooling 44.9 C
+Cooling 41.1 C
+Cooling 38.7 C
+Cooling 38.4 C
+{"config": {"engine": "npu", "threads": 4, "ngl": 4, "prompt": 64, "generated": 512, "flash_attention": "on", "batch": 2048, "ubatch": 512, "cpu_cap_khz": 2112000, "poll": "on", "split": null}, "rep": 9, "ok": true, "errors": [], "metrics": {"latency_s": 9.986601038, "trace_latency_s": 9.9863801, "prefill_s": 0.284807343, "decode_s": 9.701570673, "first_decode_completion_s": 0.303020989, "prefill_tokens_s": 224.71330733912995, "decode_tokens_s": 52.774959566590994, "energy_j": null, "mean_itl_ms": 18.949822135029354, "p95_itl_ms": 20.470521}, "peak_c": 39.9}
+PROGRESS {"valid_new_runs": 9, "planned_new_runs": 14, "blocked_settings": 1, "elapsed_minutes": 8.526084276040395}
+Cooling 38.7 C
+{"config": {"engine": "npu", "threads": 4, "ngl": 4, "prompt": 64, "generated": 512, "flash_attention": "on", "batch": 2048, "ubatch": 512, "cpu_cap_khz": 2112000, "poll": "on", "split": null}, "rep": 10, "ok": true, "errors": [], "metrics": {"latency_s": 10.018998486, "trace_latency_s": 10.018780933, "prefill_s": 0.28481151, "decode_s": 9.733967236, "first_decode_completion_s": 0.302967552, "prefill_tokens_s": 224.71001961964248, "decode_tokens_s": 52.59931409121912, "energy_j": null, "mean_itl_ms": 19.01333342661448, "p95_itl_ms": 20.513021}, "peak_c": 61.2}
+PROGRESS {"valid_new_runs": 10, "planned_new_runs": 14, "blocked_settings": 1, "elapsed_minutes": 8.970786639054616}

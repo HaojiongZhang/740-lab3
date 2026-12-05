@@ -27,7 +27,7 @@ labels=['128 / 0','64 / 0*','64 / 8','32 / 0*','32 / 8']
 fig,ax=plt.subplots(figsize=(6.8,2.25))
 for i,(m,c) in enumerate(zip(['cpu1','gpu','npu'],['#4c78a8','#f58518','#54a24b'])):
     rs=[row(v,m) for v in variants];x=np.arange(5)+(i-1)*.25
-    ax.bar(x,[val(r,'warm_latency_s')*1000 for r in rs],.24,color=c,label=m.upper(),yerr=[sd(r,'warm_latency_s')*1000 for r in rs],capsize=2)
+    ax.bar(x,[val(r,'warm_latency_s')*1000 for r in rs],.24,color=c,label='CPU (1 worker)' if m=='cpu1' else m.upper(),yerr=[sd(r,'warm_latency_s')*1000 for r in rs],capsize=2)
 ax.set(xticks=np.arange(5),xticklabels=labels,ylabel='Image-service span (ms)',xlabel='Core tile / halo (input pixels); * below 40 dB fidelity budget')
 ax.legend(ncol=3,frameon=False);save('tiling')
 
@@ -63,7 +63,7 @@ for m in eng:
 bottom=np.zeros(3)
 for i,(label,color) in enumerate(zip(['Graph calls','QNN setup / teardown','Other lifecycle / I/O'],['#54a24b','#f58518','#4c78a8'])):
     values=np.array(parts)[:,i]*1000;ax.bar(range(3),values,bottom=bottom,label=label,color=color);bottom+=values
-ax.set(xticks=range(3),xticklabels=['CPU1','GPU','NPU'],ylabel='Four-image cold batch (ms)')
+ax.set(xticks=range(3),xticklabels=['CPU worker','GPU','NPU'],ylabel='Four-image cold batch (ms)')
 ax.errorbar(range(3),bottom,yerr=[1000*sd(row('t128_h0',m),'batch_wall_s') for m in ('cpu1','gpu','npu')],fmt='none',ecolor='black',capsize=2)
 ax.legend(fontsize=6,frameon=False);save('startup')
 

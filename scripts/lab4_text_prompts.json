@@ -1,0 +1,17 @@
+{
+  "scope": "Three fixed real-text diagnostics, not a standardized language-quality benchmark",
+  "prompts": [
+    {
+      "name": "factual_summary",
+      "text": "Read the experiment notes and summarize the main deployment tradeoff in one sentence.\n\nA team compared a phone CPU, GPU, and NPU using the same neural network and the same image. The CPU began work quickly. The NPU finished individual prepared-graph executions faster, but preparing its graph took longer. GPU execution lay between those two extremes. The experiment therefore recorded both graph execution and complete process lifetime.\n\nEvery configuration used fixed input files. The board cooled before each independently launched process. The investigators repeated the experiments in randomized order and retained the temperature trace. A separate watchdog stopped a run if a monitored sensor reached the temperature limit. A stopped run was reported rather than silently replaced by a successful retry.\n\nThe image network enlarged each spatial dimension by four. Its convolution trunk performed most arithmetic, while the output stage rearranged data and added a resized residual. Splitting those stages required moving an intermediate tensor. A faster output stage did not necessarily repay the cost of another process and a file-based transfer.\n\nTiling changed the amount of input context available near internal boundaries. Tiles without overlap reduced redundant arithmetic but sometimes changed the resulting image too much. Adding a halo restored reference fidelity by recomputing neighboring pixels. The investigators checked numerical backend agreement separately from the algorithmic difference caused by tiling.\n\nFor language generation, the team separated prompt processing from token-by-token decoding. Prompt-heavy requests and long generation requests favored different placements. A configuration with the shortest isolated request could still exceed the temperature limit during repeated use. Throughput, latency, startup, numerical agreement, and thermal feasibility therefore answered different questions.\n\nThe study did not have a verified whole-board power measurement. It did not replace missing energy with assumed watts or claim that logical tensor sizes measured physical DRAM traffic. Its conclusions were limited to the tested inputs and runtime protocol. Further work would use persistent contexts, shared intermediate memory, and a larger input collection.\n\nOne-sentence summary:"
+    },
+    {
+      "name": "arithmetic",
+      "text": "Mira has three blue pens and two red pens. She gives one pen to a friend. How many pens does Mira have left? Give the answer and a short explanation."
+    },
+    {
+      "name": "code_completion",
+      "text": "Complete this Python function so it returns the sum of the even numbers in the input list.\ndef sum_even(numbers):\n    "
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+Input Log File Location: /workspace/results/lab4_confirmation/supplemental/natural_sr/chelsea/runs/chelsea_tiles_t128_h0_gpu_r1/w0.log
+Log File Created: Mon Sep 22 15:49:12 2025
+Time Scale: 1e-06
+Epoch Timestamp: 1758556152429542 Steady Clock Timestamp: 2715187294
+Generated using: 
+qnn-profile-viewer: v2.40.0.251030114326_189385
+qnn-net-run: v2.40.0.251030114326_189385
+Backend: v2.40.0.251030114326_189385
+
+Qnn Init/Prepare/Finalize/De-Init/Execute/Lib-Load Statistics:
+------------------------------------------------------------
+Init Stats:
+-----------
+    NetRun: 487078 us
+
+Compose Graphs Stats:
+--------------
+    NetRun: 11282 us
+
+Finalize Stats:
+---------------
+Graph 0 (model):
+    NetRun: 475779 us
+    Backend (QnnGraph_finalize): 475775 us
+
+De-Init Stats:
+--------------
+    NetRun: 14019 us
+    Backend (QnnContext_free): 14015 us
+
+Execute Stats (Overall):
+------------------------
+    NetRun IPS (includes IO and misc. time): 11.3508 inf/sec 
+
+Execute Stats (Average):
+------------------------
+Total Inference Time: 
+---------------------
+Graph 0 (model):
+    NetRun: 55076 us
+    Backend (QnnGraph_execute): 55061 us
+
+Execute Stats (Min):
+------------------------
+Total Inference Time: 
+---------------------
+Graph 0 (model):
+    NetRun: 52085 us
+    Backend (QnnGraph_execute): 52076 us
+
+Execute Stats (Max):
+------------------------
+Total Inference Time: 
+---------------------
+Graph 0 (model):
+    NetRun: 58067 us
+    Backend (QnnGraph_execute): 58046 us
+

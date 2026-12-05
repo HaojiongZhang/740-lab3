@@ -1,0 +1,6 @@
+[
+  "{\"batch\": 2048, \"cache_k\": \"f16\", \"cache_v\": \"f16\", \"cpu_cap_khz\": 2112000, \"engine\": \"gpu+npu\", \"flash_attention\": \"on\", \"generated\": 512, \"ngl\": 16, \"poll\": \"on\", \"prompt\": 64, \"split\": \"1/1\", \"threads\": 1, \"ubatch\": 64}",
+  "{\"batch\": 2048, \"cache_k\": \"f16\", \"cache_v\": \"f16\", \"cpu_cap_khz\": 2112000, \"engine\": \"gpu+npu\", \"flash_attention\": \"on\", \"generated\": 512, \"ngl\": 16, \"poll\": \"on\", \"prompt\": 64, \"split\": \"1/1\", \"threads\": 4, \"ubatch\": 16}",
+  "{\"batch\": 2048, \"cache_k\": \"f16\", \"cache_v\": \"f16\", \"cpu_cap_khz\": 2112000, \"engine\": \"gpu+npu\", \"flash_attention\": \"on\", \"generated\": 512, \"ngl\": 16, \"poll\": \"on\", \"prompt\": 64, \"split\": \"1/1\", \"threads\": 4, \"ubatch\": 64}",
+  "{\"batch\": 2048, \"cache_k\": \"f16\", \"cache_v\": \"f16\", \"cpu_cap_khz\": 2112000, \"engine\": \"npu\", \"flash_attention\": \"on\", \"generated\": 64, \"ngl\": 16, \"poll\": \"on\", \"prompt\": 512, \"split\": null, \"threads\": 4, \"ubatch\": 512}"
+]
