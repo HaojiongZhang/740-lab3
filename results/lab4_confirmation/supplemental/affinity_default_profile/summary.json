@@ -1,0 +1,100 @@
+{
+  "requested_main_core": 7,
+  "snapshot_count": 6,
+  "active_threads": 6,
+  "expanded_active_helpers": 5,
+  "threads": [
+    {
+      "tid": 8821,
+      "first_ticks": 13,
+      "last_ticks": 242,
+      "masks": [
+        "7"
+      ],
+      "cpu_tick_delta": 229
+    },
+    {
+      "tid": 8823,
+      "first_ticks": 0,
+      "last_ticks": 0,
+      "masks": [
+        "7"
+      ],
+      "cpu_tick_delta": 0
+    },
+    {
+      "tid": 8824,
+      "first_ticks": 0,
+      "last_ticks": 0,
+      "masks": [
+        "7"
+      ],
+      "cpu_tick_delta": 0
+    },
+    {
+      "tid": 8825,
+      "first_ticks": 0,
+      "last_ticks": 0,
+      "masks": [
+        "7"
+      ],
+      "cpu_tick_delta": 0
+    },
+    {
+      "tid": 8826,
+      "first_ticks": 0,
+      "last_ticks": 0,
+      "masks": [
+        "7"
+      ],
+      "cpu_tick_delta": 0
+    },
+    {
+      "tid": 8827,
+      "first_ticks": 13,
+      "last_ticks": 236,
+      "masks": [
+        "0-7"
+      ],
+      "cpu_tick_delta": 223
+    },
+    {
+      "tid": 8828,
+      "first_ticks": 15,
+      "last_ticks": 238,
+      "masks": [
+        "0-7"
+      ],
+      "cpu_tick_delta": 223
+    },
+    {
+      "tid": 8829,
+      "first_ticks": 15,
+      "last_ticks": 239,
+      "masks": [
+        "0-7"
+      ],
+      "cpu_tick_delta": 224
+    },
+    {
+      "tid": 8830,
+      "first_ticks": 16,
+      "last_ticks": 240,
+      "masks": [
+        "0-7"
+      ],
+      "cpu_tick_delta": 224
+    },
+    {
+      "tid": 8831,
+      "first_ticks": 17,
+      "last_ticks": 240,
+      "masks": [
+        "0-7"
+      ],
+      "cpu_tick_delta": 223
+    }
+  ],
+  "conclusion": "CPU1 is one QNN worker process with backend-managed multithreading, not one confined CPU core",
+  "performance_data_included": false
+}

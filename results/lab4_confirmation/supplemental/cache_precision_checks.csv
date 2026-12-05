@@ -1,0 +1,4 @@
+prompt,q8_vs_f16_relative_l2,q8_vs_f16_cosine,generated_token_ids_identical,scope
+factual_summary,0.010887325984438168,0.9999537466455237,True,"Requested NPU backend, identical model/prompt/options except KV precision; per-operator routing is unverified"
+arithmetic,0.013809952485353171,0.9999296071007066,True,"Requested NPU backend, identical model/prompt/options except KV precision; per-operator routing is unverified"
+code_completion,0.010746693228788231,0.9999491041079472,True,"Requested NPU backend, identical model/prompt/options except KV precision; per-operator routing is unverified"

@@ -1,0 +1,4 @@
+[0;93m2026-12-05 05:54:29.578577487 [W:onnxruntime:Default, device_discovery.cc:164 DiscoverDevicesForPlatform] GPU device discovery failed: device_discovery.cc:89 ReadFileContents Failed to open file: "/sys/class/drm/card0/device/vendor"[m
+{"ok": true, "thermal_stop": false, "snapshots": 6}
+[0;93m2026-12-05 06:05:43.175737277 [W:onnxruntime:Default, device_discovery.cc:164 DiscoverDevicesForPlatform] GPU device discovery failed: device_discovery.cc:89 ReadFileContents Failed to open file: "/sys/class/drm/card0/device/vendor"[m
+{"ok": true, "thermal_stop": false, "snapshots": 6}

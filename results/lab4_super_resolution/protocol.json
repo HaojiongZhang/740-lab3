@@ -59,5 +59,11 @@
     "onnx": "1.16.1",
     "onnxruntime": "1.23.2"
   },
-  "setup_accounting": "INIT includes COMPOSE and FINALIZE. Use INIT plus DE-INIT, not sum of parent and child events."
+  "setup_accounting": "INIT includes COMPOSE and FINALIZE. Use INIT plus DE-INIT, not sum of parent and child events.",
+  "post_collection_affinity_audit": {
+    "date": "2026-12-05",
+    "requested_masks_only": true,
+    "finding": "QNN CPU compute helpers expand their affinity to cores0-7. CPU1/CPU4/CPU8 count worker processes, not confined CPU cores.",
+    "evidence": "results/lab4_confirmation/supplemental/affinity/summary.json"
+  }
 }

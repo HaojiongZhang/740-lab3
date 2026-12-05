@@ -39,3 +39,12 @@ The exporter, runner, full reproduction instructions and analysis programs are
 in `workloads/6_super_resolution/`. The ACM report, vector plots and requirement
 coverage checklist are in `reports/lab4_part2/`. Generated tile model duplicates
 are recreated from the committed baseline ONNX model rather than redistributed.
+
+## Affinity correction from the follow-up audit
+
+CPU1, CPU4 and CPU8 count worker processes, not confined CPU cores. The main
+thread requests the documented mask, but active QNN CPU helpers were observed
+expanding their masks to cores0–7. The numerical results remain measurements of
+those worker configurations; the earlier strict single-core interpretation is
+unsupported. The matched balanced/synchronous/basic diagnostic is retained in
+`results/lab4_confirmation/supplemental/affinity/`.

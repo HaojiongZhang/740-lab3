@@ -1,0 +1,5 @@
+config,rep,completed_requests,target_requests,ok,thermal_stop,observed_peak_c
+"{""batch"": 2048, ""cpu_cap_khz"": 2112000, ""engine"": ""gpu"", ""flash_attention"": ""on"", ""generated"": 512, ""ngl"": 4, ""poll"": ""on"", ""prompt"": 64, ""split"": null, ""threads"": 4, ""ubatch"": 512}",1,2,3,False,True,65.1
+"{""batch"": 2048, ""cache_k"": ""f16"", ""cache_v"": ""f16"", ""cpu_cap_khz"": 2112000, ""engine"": ""npu"", ""flash_attention"": ""on"", ""generated"": 64, ""ngl"": 16, ""poll"": ""on"", ""prompt"": 512, ""split"": null, ""threads"": 4, ""ubatch"": 128}",1,1,3,False,True,65.3
+"{""batch"": 2048, ""cpu_cap_khz"": 2112000, ""engine"": ""gpu"", ""flash_attention"": ""on"", ""generated"": 64, ""ngl"": 4, ""poll"": ""on"", ""prompt"": 512, ""split"": null, ""threads"": 8, ""ubatch"": 512}",1,1,3,False,True,65.1
+"{""batch"": 2048, ""cpu_cap_khz"": 2112000, ""engine"": ""npu"", ""flash_attention"": ""on"", ""generated"": 512, ""ngl"": 4, ""poll"": ""on"", ""prompt"": 64, ""split"": null, ""threads"": 4, ""ubatch"": 512}",1,1,3,False,True,65.1

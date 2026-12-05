@@ -1,0 +1,50 @@
+[
+  {
+    "workload": "llm",
+    "config": {
+      "engine": "gpu+npu",
+      "threads": 1,
+      "ngl": 16,
+      "prompt": 64,
+      "generated": 512,
+      "flash_attention": "on",
+      "batch": 2048,
+      "ubatch": 64,
+      "cpu_cap_khz": 2112000,
+      "poll": "on",
+      "split": "1/1",
+      "cache_k": "f16",
+      "cache_v": "f16"
+    },
+    "source": "results/lab4_llm_fine",
+    "prior_reps": [
+      1,
+      2,
+      3
+    ],
+    "source_sha256": "03ff80e241d1eeae62f16df2c7be6647123584bfcb49cf32876d5d71852541f2"
+  },
+  {
+    "workload": "llm",
+    "config": {
+      "engine": "npu",
+      "threads": 4,
+      "ngl": 4,
+      "prompt": 64,
+      "generated": 512,
+      "flash_attention": "on",
+      "batch": 2048,
+      "ubatch": 512,
+      "cpu_cap_khz": 2112000,
+      "poll": "on",
+      "split": null
+    },
+    "source": "results/lab4_llm_short",
+    "prior_reps": [
+      1,
+      2,
+      3
+    ],
+    "source_sha256": "7ce112a5103257efe9f379ca88eb22e680517e0b793a80703fe6af600b633c7b"
+  }
+]

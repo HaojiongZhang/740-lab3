@@ -1,0 +1,11 @@
+{
+  "client_date": "2026-12-05",
+  "llm_reuse": "Three back-to-back timed synthetic requests after standard warmup, same loaded model/context; three independently launched processes per eligible setting. Context is cleared between requests.",
+  "llm_reuse_hypothesis": "Short isolated-request rankings may change under repeated use and temperature limits; exclude previously thermally stopped settings from retries.",
+  "sr_reuse": "4,16,64 images per process on whole-image CPU1/GPU/NPU; three process repetitions, randomized order seed744; first graph call excluded only from service/work metrics. As in exploration, one output per worker is retained for checking; cold throughput is not file-to-file application throughput exporting every image.",
+  "sr_reuse_hypothesis": "Graph setup amortization reverses the cold-batch engine ranking as image count grows.",
+  "natural_images": "Three pinned publicly usable photographs, central square crop and bicubic resize to128; compare full and tiled ONNX references and on-board backends. Two identical images per case; correctness diagnostic, not a repeated timing study.",
+  "real_text": "Three fixed prompts, 32 greedy output tokens maximum, seed740, FA on; compare first-step shared-context full-vocabulary logits and sampled token IDs with CPU. Not a standardized quality benchmark or perplexity test.",
+  "thermal": "Start at most38C, stop at65C, independent process-group kill guard plus host backup; restore CPU ceilings after phase.",
+  "energy": "Unmeasured; no verified external supply telemetry."
+}

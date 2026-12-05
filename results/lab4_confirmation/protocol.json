@@ -1,0 +1,26 @@
+{
+  "client_date": "2026-12-04",
+  "purpose": "Confirm selected configurations in a separate session; retain old exploration separately",
+  "settings": 13,
+  "new_independent_runs": 91,
+  "new_repetition_ids": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "shuffle_seed": 741,
+  "cooling_start_c": 38,
+  "stop_c": 65,
+  "cpu_ceiling_khz": 2112000,
+  "analysis": "New seven-run cohort is the confirmation evidence; pooled ten-run estimates are descriptive and labeled",
+  "energy": "Unmeasured: no verified external supply telemetry",
+  "hypotheses": [
+    "Prior LLM finalists preserve their ranking beyond the selection session",
+    "Whole-image NPU minimizes SR graph service while CPU wins four-image cold throughput",
+    "64/8 GPU+NPU trades higher service span for higher cold throughput than NPU alone"
+  ]
+}

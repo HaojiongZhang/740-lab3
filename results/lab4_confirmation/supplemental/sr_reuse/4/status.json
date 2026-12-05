@@ -1,0 +1,228 @@
+{
+  "config": {
+    "mode": "tiles",
+    "variant": "t128_h0",
+    "mapping": "gpu",
+    "images_per_batch": 4,
+    "tag": "reuse4"
+  },
+  "rep": 3,
+  "validation": false,
+  "ok": true,
+  "thermal_stop": false,
+  "guard_log": "",
+  "temperatures": [
+    {
+      "cpullc-0-0": 33.9,
+      "cpullc-0-1": 33.9,
+      "cpu-0-2-1": 34.1,
+      "cpu-0-3-0": 34.1,
+      "cpu-0-3-1": 34.1,
+      "cpu-0-4-0": 34.1,
+      "cpu-0-4-1": 34.5,
+      "cpu-0-5-0": 34.1,
+      "cpu-0-5-1": 34.1,
+      "cpullc-1-0": 33.6,
+      "cpullc-1-1": 34.3,
+      "cpu-1-0-0": 33.3,
+      "cpu-1-0-1": 33.3,
+      "cpu-1-1-0": 32.9,
+      "cpu-1-1-1": 33.3,
+      "nsphvx-0": 33.8,
+      "nsphvx-1": 33.8,
+      "nsphvx-2": 33.4,
+      "nsphvx-3": 33.8,
+      "nsphmx-0": 33.4,
+      "nsphmx-1": 33.4,
+      "nsphmx-2": 33.0,
+      "nsphmx-3": 33.4,
+      "gpuss-0": 33.3,
+      "gpuss-1": 33.7,
+      "gpuss-2": 33.7,
+      "gpuss-3": 33.7,
+      "gpuss-4": 33.3,
+      "gpuss-5": 33.3,
+      "gpuss-6": 33.7,
+      "gpuss-7": 33.3,
+      "gpuss-8": 33.7,
+      "gpuss-9": 33.3,
+      "gpuss-10": 32.9,
+      "ddr": 34.1,
+      "cpu-0-0-0": 33.7,
+      "cpu-0-0-1": 34.5,
+      "cpu-0-1-0": 33.3,
+      "cpu-0-1-1": 34.1,
+      "cpu-0-2-0": 33.7
+    },
+    {
+      "cpullc-0-0": 36.3,
+      "cpullc-0-1": 36.6,
+      "cpu-0-2-1": 35.6,
+      "cpu-0-3-0": 34.9,
+      "cpu-0-3-1": 35.6,
+      "cpu-0-4-0": 35.6,
+      "cpu-0-4-1": 36.0,
+      "cpu-0-5-0": 36.4,
+      "cpu-0-5-1": 37.2,
+      "cpullc-1-0": 34.3,
+      "cpullc-1-1": 35.5,
+      "cpu-1-0-0": 33.7,
+      "cpu-1-0-1": 34.1,
+      "cpu-1-1-0": 35.2,
+      "cpu-1-1-1": 34.9,
+      "nsphvx-0": 33.8,
+      "nsphvx-1": 33.4,
+      "nsphvx-2": 33.8,
+      "nsphvx-3": 33.8,
+      "nsphmx-0": 33.4,
+      "nsphmx-1": 33.4,
+      "nsphmx-2": 33.4,
+      "nsphmx-3": 33.4,
+      "gpuss-0": 33.7,
+      "gpuss-1": 33.7,
+      "gpuss-2": 34.1,
+      "gpuss-3": 34.1,
+      "gpuss-4": 33.7,
+      "gpuss-5": 33.7,
+      "gpuss-6": 34.1,
+      "gpuss-7": 34.1,
+      "gpuss-8": 34.1,
+      "gpuss-9": 33.7,
+      "gpuss-10": 33.3,
+      "ddr": 34.5,
+      "cpu-0-0-0": 36.4,
+      "cpu-0-0-1": 36.8,
+      "cpu-0-1-0": 36.0,
+      "cpu-0-1-1": 37.6,
+      "cpu-0-2-0": 35.2
+    },
+    {
+      "cpullc-0-0": 36.6,
+      "cpullc-0-1": 37.0,
+      "cpu-0-2-1": 38.0,
+      "cpu-0-3-0": 38.4,
+      "cpu-0-3-1": 38.4,
+      "cpu-0-4-0": 37.2,
+      "cpu-0-4-1": 37.6,
+      "cpu-0-5-0": 38.0,
+      "cpu-0-5-1": 39.1,
+      "cpullc-1-0": 35.9,
+      "cpullc-1-1": 36.3,
+      "cpu-1-0-0": 35.6,
+      "cpu-1-0-1": 35.6,
+      "cpu-1-1-0": 34.5,
+      "cpu-1-1-1": 34.9,
+      "nsphvx-0": 34.6,
+      "nsphvx-1": 34.2,
+      "nsphvx-2": 34.6,
+      "nsphvx-3": 34.2,
+      "nsphmx-0": 33.8,
+      "nsphmx-1": 33.8,
+      "nsphmx-2": 34.2,
+      "nsphmx-3": 33.8,
+      "gpuss-0": 50.0,
+      "gpuss-1": 55.0,
+      "gpuss-2": 51.2,
+      "gpuss-3": 53.9,
+      "gpuss-4": 55.8,
+      "gpuss-5": 52.3,
+      "gpuss-6": 50.0,
+      "gpuss-7": 50.0,
+      "gpuss-8": 50.0,
+      "gpuss-9": 47.3,
+      "gpuss-10": 49.2,
+      "ddr": 45.7,
+      "cpu-0-0-0": 36.0,
+      "cpu-0-0-1": 36.4,
+      "cpu-0-1-0": 36.4,
+      "cpu-0-1-1": 36.8,
+      "cpu-0-2-0": 38.4
+    }
+  ],
+  "peak_c": 55.8,
+  "host_wall_s": 1.1612451870000768,
+  "assignments": [
+    {
+      "engine": "gpu",
+      "mask": "3",
+      "tile_ids": [
+        0
+      ],
+      "output": "/data/local/tmp/part2_sr_sweep/reuse4_tiles_t128_h0_gpu_r3/w0"
+    }
+  ],
+  "commands": [
+    "env LD_LIBRARY_PATH=/data/local/tmp/part2_sr_sweep ADSP_LIBRARY_PATH=/data/local/tmp/part2_sr_sweep taskset 3 /data/local/tmp/part2_sr_sweep/qnn-net-run --dlc_path /data/local/tmp/part2_sr_sweep/sr_128.dlc --backend libQnnGpu.so --input_list /data/local/tmp/part2_sr_sweep/reuse4_tiles_t128_h0_gpu_r3/inputs_0.txt --output_dir /data/local/tmp/part2_sr_sweep/reuse4_tiles_t128_h0_gpu_r3/w0 --num_inferences 4 --keep_num_outputs 1 --profiling_level basic --perf_profile balanced --synchronous > /data/local/tmp/part2_sr_sweep/reuse4_tiles_t128_h0_gpu_r3/w0.stdout 2> /data/local/tmp/part2_sr_sweep/reuse4_tiles_t128_h0_gpu_r3/w0.stderr"
+  ],
+  "timestamp": 1796448682.686242,
+  "timer": {
+    "start_ns": 2554184457722,
+    "end_ns": 2555081509753,
+    "batch_wall_ns": 897052031,
+    "worker_wall_ns": [
+      897051978
+    ],
+    "exit_codes": [
+      0
+    ]
+  },
+  "profiles": [
+    {
+      "executions": [
+        {
+          "start_ns": 2554747033000,
+          "end_ns": 2554802184000,
+          "duration_ns": 55151000
+        },
+        {
+          "start_ns": 2554881281000,
+          "end_ns": 2554945351000,
+          "duration_ns": 64070000
+        },
+        {
+          "start_ns": 2554945730000,
+          "end_ns": 2555001061000,
+          "duration_ns": 55331000
+        },
+        {
+          "start_ns": 2555001598000,
+          "end_ns": 2555053706000,
+          "duration_ns": 52108000
+        }
+      ],
+      "setup_s": {
+        "INIT": 0.489256,
+        "COMPOSE GRAPHS": 0.01134,
+        "FINALIZE": 0.4779,
+        "DE-INIT": 0.008866
+      },
+      "clock_alignment_verified": true,
+      "executions_per_image": 1
+    }
+  ],
+  "metrics": {
+    "batch_wall_s": 0.897052031,
+    "cold_images_s": 4.459050157370415,
+    "warm_latency_s": 0.05716966666666667,
+    "warm_latency_samples_s": [
+      0.06407,
+      0.055331,
+      0.052108
+    ],
+    "warm_images_s": 17.398869073510223,
+    "warm_graph_work_s": 0.05716966666666667
+  },
+  "backend_check": {
+    "rmse": 2.772078067496169e-07,
+    "psnr_db": 131.14389086500412,
+    "relative_l2": 4.816889143566977e-07
+  },
+  "fidelity_to_whole": {
+    "rmse": 2.772078067496169e-07,
+    "psnr_db": 131.14389086500412,
+    "relative_l2": 4.816889143566977e-07
+  },
+  "quality_budget_met": true,
+  "errors": [],
+  "assembled_sha256": "ce6414ad450c92bdf8546ed572d95ad65f70db481507a65afc02215d6f7c3b8f"
+}

@@ -34,6 +34,21 @@
     },
     "lab4_llm": {
       "role": "Historical initial experiment plan; superseded by the short and fine protocol.json files"
+    },
+    "lab4_confirmation": {
+      "role": "Additional LLM isolated-request confirmation, short repeated-use attempts and real-text numerical diagnostics",
+      "packet": "results/lab4_confirmation",
+      "new_isolated_successes": 47,
+      "fully_confirmed_llm_settings": 6,
+      "new_processes_per_confirmed_setting": 7,
+      "pooled_descriptive_repetitions": 10,
+      "isolated_thermal_stops": 4,
+      "continued_use_sequences": 4,
+      "continued_use_completed_sequences": 0,
+      "continued_use_thermal_stops": 4,
+      "real_text_valid_captures": 15,
+      "energy_measured": false,
+      "notes": "Initial and adaptive confirmation cohorts remain separate. Failed runs and setup diagnostics are retained; no sustained performance winner is inferred."
     }
   },
   "measurement_scope": {

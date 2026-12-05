@@ -1,0 +1,14 @@
+START ['scripts/confirm_lab4.py', '--thermal-alternatives']
+FINISHED ['scripts/confirm_lab4.py', '--thermal-alternatives'] rc 0
+START ['scripts/supplement_lab4.py', '--phase', 'sr-reuse']
+FINISHED ['scripts/supplement_lab4.py', '--phase', 'sr-reuse'] rc 0
+START ['scripts/supplement_lab4.py', '--phase', 'natural-sr']
+FINISHED ['scripts/supplement_lab4.py', '--phase', 'natural-sr'] rc 0
+START ['scripts/supplement_lab4.py', '--phase', 'llm-reuse']
+FINISHED ['scripts/supplement_lab4.py', '--phase', 'llm-reuse'] rc 0
+START ['scripts/supplement_lab4.py', '--phase', 'real-text']
+FINISHED ['scripts/supplement_lab4.py', '--phase', 'real-text'] rc 1
+START ['scripts/supplement_lab4.py', '--phase', 'real-text']
+FINISHED ['scripts/supplement_lab4.py', '--phase', 'real-text'] rc 1
+START ['scripts/supplement_lab4.py', '--phase', 'real-text']
+FINISHED ['scripts/supplement_lab4.py', '--phase', 'real-text'] rc 0

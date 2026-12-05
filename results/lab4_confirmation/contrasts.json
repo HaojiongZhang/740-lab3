@@ -1,0 +1,51 @@
+[
+  {
+    "prompt": 64,
+    "generated": 512,
+    "comparison": "smaller/larger microbatch request latency; paired by randomized round",
+    "paired_n": 1,
+    "mean_ratio": 1.0002653988325922,
+    "bootstrap95_low": null,
+    "bootstrap95_high": null
+  },
+  {
+    "comparison": "Whole-image CPU/NPU service span",
+    "metric": "warm_latency_s",
+    "paired_n": 7,
+    "ratio_of_means": 9.083779394960002,
+    "bootstrap95_low": 8.748411462212111,
+    "bootstrap95_high": 9.409498084322264
+  },
+  {
+    "comparison": "Whole-image CPU/NPU cold throughput",
+    "metric": "cold_images_s",
+    "paired_n": 7,
+    "ratio_of_means": 1.852670534219376,
+    "bootstrap95_low": 1.8337617950445328,
+    "bootstrap95_high": 1.8713440661575986
+  },
+  {
+    "comparison": "64/8 mixed/NPU service span",
+    "metric": "warm_latency_s",
+    "paired_n": 7,
+    "ratio_of_means": 1.6703663882677262,
+    "bootstrap95_low": 1.5574951825286374,
+    "bootstrap95_high": 1.7780785575986753
+  },
+  {
+    "comparison": "64/8 mixed/NPU cold throughput",
+    "metric": "cold_images_s",
+    "paired_n": 7,
+    "ratio_of_means": 1.2162580645011338,
+    "bootstrap95_low": 1.1930773073460494,
+    "bootstrap95_high": 1.2379592842085452
+  },
+  {
+    "comparison": "Prompt-heavy GPU/NPU128 request latency",
+    "metric": "latency_s",
+    "paired_n": 7,
+    "ratio_of_means": 1.8913637644701324,
+    "bootstrap95_low": 1.8667466789604354,
+    "bootstrap95_high": 1.9124464073327812
+  }
+]

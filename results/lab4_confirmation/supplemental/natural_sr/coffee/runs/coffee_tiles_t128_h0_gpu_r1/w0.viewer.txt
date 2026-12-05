@@ -1,0 +1,58 @@
+Input Log File Location: /workspace/results/lab4_confirmation/supplemental/natural_sr/coffee/runs/coffee_tiles_t128_h0_gpu_r1/w0.log
+Log File Created: Mon Sep 22 15:48:18 2025
+Time Scale: 1e-06
+Epoch Timestamp: 1758556098622361 Steady Clock Timestamp: 2661380112
+Generated using: 
+qnn-profile-viewer: v2.40.0.251030114326_189385
+qnn-net-run: v2.40.0.251030114326_189385
+Backend: v2.40.0.251030114326_189385
+
+Qnn Init/Prepare/Finalize/De-Init/Execute/Lib-Load Statistics:
+------------------------------------------------------------
+Init Stats:
+-----------
+    NetRun: 490464 us
+
+Compose Graphs Stats:
+--------------
+    NetRun: 11042 us
+
+Finalize Stats:
+---------------
+Graph 0 (model):
+    NetRun: 479405 us
+    Backend (QnnGraph_finalize): 479400 us
+
+De-Init Stats:
+--------------
+    NetRun: 13756 us
+    Backend (QnnContext_free): 13752 us
+
+Execute Stats (Overall):
+------------------------
+    NetRun IPS (includes IO and misc. time): 11.1754 inf/sec 
+
+Execute Stats (Average):
+------------------------
+Total Inference Time: 
+---------------------
+Graph 0 (model):
+    NetRun: 56362 us
+    Backend (QnnGraph_execute): 56347 us
+
+Execute Stats (Min):
+------------------------
+Total Inference Time: 
+---------------------
+Graph 0 (model):
+    NetRun: 55039 us
+    Backend (QnnGraph_execute): 55023 us
+
+Execute Stats (Max):
+------------------------
+Total Inference Time: 
+---------------------
+Graph 0 (model):
+    NetRun: 57686 us
+    Backend (QnnGraph_execute): 57671 us
+

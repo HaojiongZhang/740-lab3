@@ -1,0 +1,37 @@
+
+
+Loading model... |-\|/-\|/ 
+
+▄▄ ▄▄
+██ ██
+██ ██  ▀▀█▄ ███▄███▄  ▀▀█▄    ▄████ ████▄ ████▄
+██ ██ ▄█▀██ ██ ██ ██ ▄█▀██    ██    ██ ██ ██ ██
+██ ██ ▀█▄██ ██ ██ ██ ▀█▄██ ██ ▀████ ████▀ ████▀
+                                    ██    ██
+                                    ▀▀    ▀▀
+
+build      : b11960-8642541b2
+model      : /data/local/tmp/gguf/Llama-3.2-1B-Instruct-Q4_0.gguf
+ftype      : Q4_0
+modalities : text
+
+available commands:
+  /exit or Ctrl+C     stop or exit
+  /regen              regenerate the last response
+  /clear              clear the chat history
+  /read <file>        add a text file
+  /glob <pattern>     add text files using globbing pattern
+
+
+
+> Read the experiment notes and summarize the main deployment tradeoff in one sentence.
+
+A team compared a phone CPU, GPU, and NPU using the same neural network and the same image. The CPU began work quickly. The NPU finished individual prepared-graph executions faster, but preparing its graph took longer. GPU execution lay between those two extremes. The experiment therefore recorded both graph execution and complete process lifetime.
+
+Every configuration used fixed input files. The board cooled  ... (truncated)
+The experiment notes reveal that the main deployment tradeoff in the comparison of phone CPU, GPU, and NPU for neural network and image processing tasks is the trade
+
+[ Prompt: 178.6 t/s | Generation: 38.7 t/s ]
+
+
+Exiting...

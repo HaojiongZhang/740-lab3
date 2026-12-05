@@ -1,0 +1,58 @@
+Input Log File Location: /workspace/results/lab4_confirmation/supplemental/sr_reuse/16/runs/reuse16_tiles_t128_h0_gpu_r1/w0.log
+Log File Created: Mon Sep 22 15:44:10 2025
+Time Scale: 1e-06
+Epoch Timestamp: 1758555850514840 Steady Clock Timestamp: 2413272591
+Generated using: 
+qnn-profile-viewer: v2.40.0.251030114326_189385
+qnn-net-run: v2.40.0.251030114326_189385
+Backend: v2.40.0.251030114326_189385
+
+Qnn Init/Prepare/Finalize/De-Init/Execute/Lib-Load Statistics:
+------------------------------------------------------------
+Init Stats:
+-----------
+    NetRun: 485239 us
+
+Compose Graphs Stats:
+--------------
+    NetRun: 11312 us
+
+Finalize Stats:
+---------------
+Graph 0 (model):
+    NetRun: 473910 us
+    Backend (QnnGraph_finalize): 473906 us
+
+De-Init Stats:
+--------------
+    NetRun: 12085 us
+    Backend (QnnContext_free): 12080 us
+
+Execute Stats (Overall):
+------------------------
+    NetRun IPS (includes IO and misc. time): 17.1577 inf/sec 
+
+Execute Stats (Average):
+------------------------
+Total Inference Time: 
+---------------------
+Graph 0 (model):
+    NetRun: 53830 us
+    Backend (QnnGraph_execute): 53814 us
+
+Execute Stats (Min):
+------------------------
+Total Inference Time: 
+---------------------
+Graph 0 (model):
+    NetRun: 52128 us
+    Backend (QnnGraph_execute): 52117 us
+
+Execute Stats (Max):
+------------------------
+Total Inference Time: 
+---------------------
+Graph 0 (model):
+    NetRun: 57501 us
+    Backend (QnnGraph_execute): 57486 us
+

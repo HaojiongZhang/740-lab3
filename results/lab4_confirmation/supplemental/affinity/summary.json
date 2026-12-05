@@ -1,0 +1,109 @@
+{
+  "requested_main_core": 7,
+  "snapshot_count": 6,
+  "active_threads": 6,
+  "expanded_active_helpers": 5,
+  "threads": [
+    {
+      "tid": 10665,
+      "first_ticks": 18,
+      "last_ticks": 248,
+      "masks": [
+        "7"
+      ],
+      "cpu_tick_delta": 230
+    },
+    {
+      "tid": 10667,
+      "first_ticks": 0,
+      "last_ticks": 0,
+      "masks": [
+        "7"
+      ],
+      "cpu_tick_delta": 0
+    },
+    {
+      "tid": 10668,
+      "first_ticks": 0,
+      "last_ticks": 0,
+      "masks": [
+        "7"
+      ],
+      "cpu_tick_delta": 0
+    },
+    {
+      "tid": 10669,
+      "first_ticks": 0,
+      "last_ticks": 0,
+      "masks": [
+        "7"
+      ],
+      "cpu_tick_delta": 0
+    },
+    {
+      "tid": 10670,
+      "first_ticks": 0,
+      "last_ticks": 0,
+      "masks": [
+        "7"
+      ],
+      "cpu_tick_delta": 0
+    },
+    {
+      "tid": 10671,
+      "first_ticks": 0,
+      "last_ticks": 0,
+      "masks": [
+        "7"
+      ],
+      "cpu_tick_delta": 0
+    },
+    {
+      "tid": 10672,
+      "first_ticks": 18,
+      "last_ticks": 244,
+      "masks": [
+        "0-7"
+      ],
+      "cpu_tick_delta": 226
+    },
+    {
+      "tid": 10673,
+      "first_ticks": 19,
+      "last_ticks": 246,
+      "masks": [
+        "0-7"
+      ],
+      "cpu_tick_delta": 227
+    },
+    {
+      "tid": 10674,
+      "first_ticks": 19,
+      "last_ticks": 247,
+      "masks": [
+        "0-7"
+      ],
+      "cpu_tick_delta": 228
+    },
+    {
+      "tid": 10675,
+      "first_ticks": 19,
+      "last_ticks": 247,
+      "masks": [
+        "0-7"
+      ],
+      "cpu_tick_delta": 228
+    },
+    {
+      "tid": 10676,
+      "first_ticks": 20,
+      "last_ticks": 248,
+      "masks": [
+        "0-7"
+      ],
+      "cpu_tick_delta": 228
+    }
+  ],
+  "conclusion": "CPU1 is one QNN worker process with backend-managed multithreading, not one confined CPU core",
+  "performance_data_included": false
+}

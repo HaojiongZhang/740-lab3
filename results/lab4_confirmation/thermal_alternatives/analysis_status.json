@@ -1,0 +1,9 @@
+{
+  "valid_confirmation_runs": 10,
+  "planned": 14,
+  "failed_or_stopped_attempts": 1,
+  "thermally_or_backend_blocked_settings": 1,
+  "remaining_eligible_runs": 0,
+  "complete_settings": 1,
+  "inference": "Seven new independent processes per setting are the confirmation cohort. Prior selected data are pooled only descriptively. Bootstrap intervals are percentile intervals over process-level samples, not token-level samples."
+}

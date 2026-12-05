@@ -1,0 +1,260 @@
+{
+  "confirmed_settings": [
+    {
+      "workload": "llm",
+      "cohort": "initial",
+      "config": {
+        "batch": 2048,
+        "cpu_cap_khz": 2112000,
+        "engine": "cpu",
+        "flash_attention": "on",
+        "generated": 64,
+        "ngl": 0,
+        "poll": "on",
+        "prompt": 512,
+        "split": null,
+        "threads": 8,
+        "ubatch": 512
+      },
+      "new_independent_processes": 7,
+      "pooled_descriptive_processes": 10,
+      "latency_s": 2.6494186375714284,
+      "decode_tokens_s": 53.25992197692955,
+      "prefill_tokens_s": 353.95095017141995
+    },
+    {
+      "workload": "llm",
+      "cohort": "initial",
+      "config": {
+        "batch": 2048,
+        "cache_k": "f16",
+        "cache_v": "f16",
+        "cpu_cap_khz": 2112000,
+        "engine": "npu",
+        "flash_attention": "on",
+        "generated": 64,
+        "ngl": 16,
+        "poll": "on",
+        "prompt": 512,
+        "split": null,
+        "threads": 4,
+        "ubatch": 128
+      },
+      "new_independent_processes": 7,
+      "pooled_descriptive_processes": 10,
+      "latency_s": 1.2620567034285715,
+      "decode_tokens_s": 73.2150846523307,
+      "prefill_tokens_s": 1320.2903972246618
+    },
+    {
+      "workload": "llm",
+      "cohort": "initial",
+      "config": {
+        "batch": 2048,
+        "cpu_cap_khz": 2112000,
+        "engine": "gpu",
+        "flash_attention": "on",
+        "generated": 64,
+        "ngl": 4,
+        "poll": "on",
+        "prompt": 512,
+        "split": null,
+        "threads": 8,
+        "ubatch": 512
+      },
+      "new_independent_processes": 7,
+      "pooled_descriptive_processes": 10,
+      "latency_s": 2.3870083175714285,
+      "decode_tokens_s": 58.96772425700863,
+      "prefill_tokens_s": 393.82686742866116
+    },
+    {
+      "workload": "llm",
+      "cohort": "initial",
+      "config": {
+        "batch": 2048,
+        "cpu_cap_khz": 2112000,
+        "engine": "gpu",
+        "flash_attention": "on",
+        "generated": 512,
+        "ngl": 4,
+        "poll": "on",
+        "prompt": 64,
+        "split": null,
+        "threads": 4,
+        "ubatch": 512
+      },
+      "new_independent_processes": 7,
+      "pooled_descriptive_processes": 10,
+      "latency_s": 10.487380762428572,
+      "decode_tokens_s": 50.27673866609941,
+      "prefill_tokens_s": 210.86689390254432
+    },
+    {
+      "workload": "llm",
+      "cohort": "initial",
+      "config": {
+        "batch": 2048,
+        "cpu_cap_khz": 2112000,
+        "engine": "cpu",
+        "flash_attention": "on",
+        "generated": 512,
+        "ngl": 0,
+        "poll": "on",
+        "prompt": 64,
+        "split": null,
+        "threads": 4,
+        "ubatch": 512
+      },
+      "new_independent_processes": 7,
+      "pooled_descriptive_processes": 10,
+      "latency_s": 13.146038759571429,
+      "decode_tokens_s": 39.95205562971784,
+      "prefill_tokens_s": 193.68129616542225
+    },
+    {
+      "workload": "super_resolution",
+      "cohort": "initial",
+      "config": {
+        "mapping": "gpu+npu",
+        "mode": "tiles",
+        "variant": "t64_h8"
+      },
+      "new_independent_processes": 7,
+      "pooled_descriptive_processes": 10,
+      "warm_latency_s": 0.05837047619047619,
+      "cold_images_s": 4.194250355344806
+    },
+    {
+      "workload": "super_resolution",
+      "cohort": "initial",
+      "config": {
+        "mapping": "npu",
+        "mode": "tiles",
+        "variant": "t64_h8"
+      },
+      "new_independent_processes": 7,
+      "pooled_descriptive_processes": 10,
+      "warm_latency_s": 0.03494471428571429,
+      "cold_images_s": 3.448487190146723
+    },
+    {
+      "workload": "super_resolution",
+      "cohort": "initial",
+      "config": {
+        "mapping": "gpu",
+        "mode": "tiles",
+        "variant": "t128_h0"
+      },
+      "new_independent_processes": 7,
+      "pooled_descriptive_processes": 10,
+      "warm_latency_s": 0.05504104761904762,
+      "cold_images_s": 4.409230825100823
+    },
+    {
+      "workload": "super_resolution",
+      "cohort": "initial",
+      "config": {
+        "mapping": "npu",
+        "mode": "tiles",
+        "variant": "t128_h0"
+      },
+      "new_independent_processes": 7,
+      "pooled_descriptive_processes": 10,
+      "warm_latency_s": 0.01821052380952381,
+      "cold_images_s": 2.7163132531815317
+    },
+    {
+      "workload": "super_resolution",
+      "cohort": "initial",
+      "config": {
+        "mapping": "cpu1",
+        "mode": "tiles",
+        "variant": "t128_h0"
+      },
+      "new_independent_processes": 7,
+      "pooled_descriptive_processes": 10,
+      "warm_latency_s": 0.16542038095238096,
+      "cold_images_s": 5.032433525878999
+    },
+    {
+      "workload": "llm",
+      "cohort": "adaptive",
+      "config": {
+        "batch": 2048,
+        "cpu_cap_khz": 2112000,
+        "engine": "npu",
+        "flash_attention": "on",
+        "generated": 512,
+        "ngl": 4,
+        "poll": "on",
+        "prompt": 64,
+        "split": null,
+        "threads": 4,
+        "ubatch": 512
+      },
+      "new_independent_processes": 7,
+      "pooled_descriptive_processes": 10,
+      "latency_s": 10.01876628342857,
+      "decode_tokens_s": 52.60078859931079,
+      "prefill_tokens_s": 224.70039957780386
+    }
+  ],
+  "llm_mean_based_frontiers": {
+    "p512_g64": [
+      {
+        "workload": "llm",
+        "cohort": "initial",
+        "config": {
+          "batch": 2048,
+          "cache_k": "f16",
+          "cache_v": "f16",
+          "cpu_cap_khz": 2112000,
+          "engine": "npu",
+          "flash_attention": "on",
+          "generated": 64,
+          "ngl": 16,
+          "poll": "on",
+          "prompt": 512,
+          "split": null,
+          "threads": 4,
+          "ubatch": 128
+        },
+        "new_independent_processes": 7,
+        "pooled_descriptive_processes": 10,
+        "latency_s": 1.2620567034285715,
+        "decode_tokens_s": 73.2150846523307,
+        "prefill_tokens_s": 1320.2903972246618
+      }
+    ],
+    "p64_g512": [
+      {
+        "workload": "llm",
+        "cohort": "adaptive",
+        "config": {
+          "batch": 2048,
+          "cpu_cap_khz": 2112000,
+          "engine": "npu",
+          "flash_attention": "on",
+          "generated": 512,
+          "ngl": 4,
+          "poll": "on",
+          "prompt": 64,
+          "split": null,
+          "threads": 4,
+          "ubatch": 512
+        },
+        "new_independent_processes": 7,
+        "pooled_descriptive_processes": 10,
+        "latency_s": 10.01876628342857,
+        "decode_tokens_s": 52.60078859931079,
+        "prefill_tokens_s": 224.70039957780386
+      }
+    ]
+  },
+  "eligibility": "Seven new successful independent processes and no observed stop for the setting. Frontier is descriptive, limited to the confirmed shortlist.",
+  "comparison_limit": "Adaptive alternatives were measured in a later phase; they are not paired contemporaneous controls for the first-phase baselines.",
+  "continued_use": "All four tested three-request sequences stopped at the policy threshold; no sustained winner is established. CPU-only continued-use sequences were not tested.",
+  "energy": "Unavailable; no energy frontier or three-metric average winner is inferred",
+  "cpu_labels": "SR cpu1/cpu4/cpu8 count QNN worker processes, not confined CPU cores"
+}

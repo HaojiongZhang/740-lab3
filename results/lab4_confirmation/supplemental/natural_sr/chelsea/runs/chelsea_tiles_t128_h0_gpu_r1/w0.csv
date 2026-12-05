@@ -1,0 +1,16 @@
+input log file location, /workspace/results/lab4_confirmation/supplemental/natural_sr/chelsea/runs/chelsea_tiles_t128_h0_gpu_r1/w0.log
+qnn-profile-viewer version, v2.40.0.251030114326_189385
+qnn-net-run version, v2.40.0.251030114326_189385
+Backend version, v2.40.0.251030114326_189385
+Msg Timestamp, Message, Time, Unit of Measurement, Timing Source, Event Level, Event Identifier
+2715224017,INIT,487078,US,NETRUN,ROOT,null
+2715236108,COMPOSE GRAPHS,11282,US,NETRUN,ROOT,null
+2715711878,FINALIZE,475779,US,NETRUN,ROOT,Graph 0: model
+2715711878,FINALIZE,475775,US,BACKEND,ROOT,QnnGraph_finalize
+2715902733,DE-INIT,14019,US,NETRUN,ROOT,null
+2715902733,DE-INIT,14015,US,BACKEND,ROOT,QnnContext_free
+2715770170,EXECUTE,58067,US,NETRUN,ROOT,Graph 0: model
+2715770170,EXECUTE,58046,US,BACKEND,ROOT,QnnGraph_execute
+2715888158,EXECUTE,52085,US,NETRUN,ROOT,Graph 0: model
+2715888158,EXECUTE,52076,US,BACKEND,ROOT,QnnGraph_execute
+2715888352,EXECUTE IPS,11.350802,INF/SEC,NETRUN,ROOT,null

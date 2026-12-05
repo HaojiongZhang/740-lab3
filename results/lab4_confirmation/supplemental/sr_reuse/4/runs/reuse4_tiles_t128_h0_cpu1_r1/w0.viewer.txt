@@ -1,0 +1,58 @@
+Input Log File Location: /workspace/results/lab4_confirmation/supplemental/sr_reuse/4/runs/reuse4_tiles_t128_h0_cpu1_r1/w0.log
+Log File Created: Mon Sep 22 15:43:47 2025
+Time Scale: 1e-06
+Epoch Timestamp: 1758555827000502 Steady Clock Timestamp: 2389758253
+Generated using: 
+qnn-profile-viewer: v2.40.0.251030114326_189385
+qnn-net-run: v2.40.0.251030114326_189385
+Backend: v2.40.0.251030114326_189385
+
+Qnn Init/Prepare/Finalize/De-Init/Execute/Lib-Load Statistics:
+------------------------------------------------------------
+Init Stats:
+-----------
+    NetRun: 12653 us
+
+Compose Graphs Stats:
+--------------
+    NetRun: 12512 us
+
+Finalize Stats:
+---------------
+Graph 0 (model):
+    NetRun: 138 us
+    Backend (GRAPH_FINALIZE): 137 us
+
+De-Init Stats:
+--------------
+    NetRun: 3312 us
+    Backend (null): 0 us
+
+Execute Stats (Overall):
+------------------------
+    NetRun IPS (includes IO and misc. time): 5.3871 inf/sec 
+
+Execute Stats (Average):
+------------------------
+Total Inference Time: 
+---------------------
+Graph 0 (model):
+    NetRun: 176877 us
+    Backend (GRAPH_EXECUTE): 176733 us
+
+Execute Stats (Min):
+------------------------
+Total Inference Time: 
+---------------------
+Graph 0 (model):
+    NetRun: 164312 us
+    Backend (GRAPH_EXECUTE): 164269 us
+
+Execute Stats (Max):
+------------------------
+Total Inference Time: 
+---------------------
+Graph 0 (model):
+    NetRun: 210120 us
+    Backend (GRAPH_EXECUTE): 209694 us
+

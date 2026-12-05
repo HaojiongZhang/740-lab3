@@ -1,0 +1,877 @@
+{
+  "images": [
+    {
+      "name": "astronaut",
+      "source": "https://raw.githubusercontent.com/scikit-image/scikit-image/v0.25.2/skimage/data/astronaut.png",
+      "license_credit": "NASA; public domain",
+      "source_sha256": "88431cd9653ccd539741b555fb0a46b61558b301d4110412b5bc28b5e3ea6cb5",
+      "input_sha256": "0c52e5207b855d4fbd34967a6e18a439dede594352eafc778392b26d8526165a",
+      "preprocessing": "Central square crop, Pillow bicubic resize to 128x128, RGB uint8 /255, FP32 NCHW",
+      "variants": [
+        {
+          "name": "t128_h0",
+          "core": 128,
+          "halo": 0,
+          "input_size": 128,
+          "tiles": [
+            {
+              "index": 0,
+              "x": 0,
+              "y": 0,
+              "x0": 0,
+              "y0": 0,
+              "size": 128,
+              "core": 128
+            }
+          ],
+          "quality_vs_whole_onnx": {
+            "rmse": 0.0,
+            "psnr_db": null,
+            "relative_l2": 0.0
+          }
+        },
+        {
+          "name": "t64_h0",
+          "core": 64,
+          "halo": 0,
+          "input_size": 64,
+          "tiles": [
+            {
+              "index": 0,
+              "x": 0,
+              "y": 0,
+              "x0": 0,
+              "y0": 0,
+              "size": 64,
+              "core": 64
+            },
+            {
+              "index": 1,
+              "x": 64,
+              "y": 0,
+              "x0": 64,
+              "y0": 0,
+              "size": 64,
+              "core": 64
+            },
+            {
+              "index": 2,
+              "x": 0,
+              "y": 64,
+              "x0": 0,
+              "y0": 64,
+              "size": 64,
+              "core": 64
+            },
+            {
+              "index": 3,
+              "x": 64,
+              "y": 64,
+              "x0": 64,
+              "y0": 64,
+              "size": 64,
+              "core": 64
+            }
+          ],
+          "quality_vs_whole_onnx": {
+            "rmse": 0.015193827588038673,
+            "psnr_db": 36.36665612120971,
+            "relative_l2": 0.02714806472879115,
+            "seam_band_rmse": 0.04120218424871606
+          }
+        },
+        {
+          "name": "t64_h8",
+          "core": 64,
+          "halo": 8,
+          "input_size": 80,
+          "tiles": [
+            {
+              "index": 0,
+              "x": 0,
+              "y": 0,
+              "x0": 0,
+              "y0": 0,
+              "size": 80,
+              "core": 64
+            },
+            {
+              "index": 1,
+              "x": 64,
+              "y": 0,
+              "x0": 48,
+              "y0": 0,
+              "size": 80,
+              "core": 64
+            },
+            {
+              "index": 2,
+              "x": 0,
+              "y": 64,
+              "x0": 0,
+              "y0": 48,
+              "size": 80,
+              "core": 64
+            },
+            {
+              "index": 3,
+              "x": 64,
+              "y": 64,
+              "x0": 48,
+              "y0": 48,
+              "size": 80,
+              "core": 64
+            }
+          ],
+          "quality_vs_whole_onnx": {
+            "rmse": 0.0005850321099092412,
+            "psnr_db": 64.65640593395653,
+            "relative_l2": 0.0010453251161505683,
+            "seam_band_rmse": 0.0015735393582692648
+          }
+        },
+        {
+          "name": "t32_h8",
+          "core": 32,
+          "halo": 8,
+          "input_size": 48,
+          "tiles": [
+            {
+              "index": 0,
+              "x": 0,
+              "y": 0,
+              "x0": 0,
+              "y0": 0,
+              "size": 48,
+              "core": 32
+            },
+            {
+              "index": 1,
+              "x": 32,
+              "y": 0,
+              "x0": 24,
+              "y0": 0,
+              "size": 48,
+              "core": 32
+            },
+            {
+              "index": 2,
+              "x": 64,
+              "y": 0,
+              "x0": 56,
+              "y0": 0,
+              "size": 48,
+              "core": 32
+            },
+            {
+              "index": 3,
+              "x": 96,
+              "y": 0,
+              "x0": 80,
+              "y0": 0,
+              "size": 48,
+              "core": 32
+            },
+            {
+              "index": 4,
+              "x": 0,
+              "y": 32,
+              "x0": 0,
+              "y0": 24,
+              "size": 48,
+              "core": 32
+            },
+            {
+              "index": 5,
+              "x": 32,
+              "y": 32,
+              "x0": 24,
+              "y0": 24,
+              "size": 48,
+              "core": 32
+            },
+            {
+              "index": 6,
+              "x": 64,
+              "y": 32,
+              "x0": 56,
+              "y0": 24,
+              "size": 48,
+              "core": 32
+            },
+            {
+              "index": 7,
+              "x": 96,
+              "y": 32,
+              "x0": 80,
+              "y0": 24,
+              "size": 48,
+              "core": 32
+            },
+            {
+              "index": 8,
+              "x": 0,
+              "y": 64,
+              "x0": 0,
+              "y0": 56,
+              "size": 48,
+              "core": 32
+            },
+            {
+              "index": 9,
+              "x": 32,
+              "y": 64,
+              "x0": 24,
+              "y0": 56,
+              "size": 48,
+              "core": 32
+            },
+            {
+              "index": 10,
+              "x": 64,
+              "y": 64,
+              "x0": 56,
+              "y0": 56,
+              "size": 48,
+              "core": 32
+            },
+            {
+              "index": 11,
+              "x": 96,
+              "y": 64,
+              "x0": 80,
+              "y0": 56,
+              "size": 48,
+              "core": 32
+            },
+            {
+              "index": 12,
+              "x": 0,
+              "y": 96,
+              "x0": 0,
+              "y0": 80,
+              "size": 48,
+              "core": 32
+            },
+            {
+              "index": 13,
+              "x": 32,
+              "y": 96,
+              "x0": 24,
+              "y0": 80,
+              "size": 48,
+              "core": 32
+            },
+            {
+              "index": 14,
+              "x": 64,
+              "y": 96,
+              "x0": 56,
+              "y0": 80,
+              "size": 48,
+              "core": 32
+            },
+            {
+              "index": 15,
+              "x": 96,
+              "y": 96,
+              "x0": 80,
+              "y0": 80,
+              "size": 48,
+              "core": 32
+            }
+          ],
+          "quality_vs_whole_onnx": {
+            "rmse": 0.004091031363548823,
+            "psnr_db": 47.763343820132874,
+            "relative_l2": 0.007309783109068491,
+            "seam_band_rmse": 0.00617641115435134
+          }
+        }
+      ]
+    },
+    {
+      "name": "coffee",
+      "source": "https://raw.githubusercontent.com/scikit-image/scikit-image/v0.25.2/skimage/data/coffee.png",
+      "license_credit": "Rachel Michetti; CC0",
+      "source_sha256": "cc02f8ca188b167c775a7101b5d767d1e71792cf762c33d6fa15a4599b5a8de7",
+      "input_sha256": "87da1e43916ca4039f0610d80d31e64e540769843ad08447a6da7a48e2a8e9e8",
+      "preprocessing": "Central square crop, Pillow bicubic resize to 128x128, RGB uint8 /255, FP32 NCHW",
+      "variants": [
+        {
+          "name": "t128_h0",
+          "core": 128,
+          "halo": 0,
+          "input_size": 128,
+          "tiles": [
+            {
+              "index": 0,
+              "x": 0,
+              "y": 0,
+              "x0": 0,
+              "y0": 0,
+              "size": 128,
+              "core": 128
+            }
+          ],
+          "quality_vs_whole_onnx": {
+            "rmse": 0.0,
+            "psnr_db": null,
+            "relative_l2": 0.0
+          }
+        },
+        {
+          "name": "t64_h0",
+          "core": 64,
+          "halo": 0,
+          "input_size": 64,
+          "tiles": [
+            {
+              "index": 0,
+              "x": 0,
+              "y": 0,
+              "x0": 0,
+              "y0": 0,
+              "size": 64,
+              "core": 64
+            },
+            {
+              "index": 1,
+              "x": 64,
+              "y": 0,
+              "x0": 64,
+              "y0": 0,
+              "size": 64,
+              "core": 64
+            },
+            {
+              "index": 2,
+              "x": 0,
+              "y": 64,
+              "x0": 0,
+              "y0": 64,
+              "size": 64,
+              "core": 64
+            },
+            {
+              "index": 3,
+              "x": 64,
+              "y": 64,
+              "x0": 64,
+              "y0": 64,
+              "size": 64,
+              "core": 64
+            }
+          ],
+          "quality_vs_whole_onnx": {
+            "rmse": 0.00812432642127548,
+            "psnr_db": 41.80425271442688,
+            "relative_l2": 0.016907557656387986,
+            "seam_band_rmse": 0.022030826093437674
+          }
+        },
+        {
+          "name": "t64_h8",
+          "core": 64,
+          "halo": 8,
+          "input_size": 80,
+          "tiles": [
+            {
+              "index": 0,
+              "x": 0,
+              "y": 0,
+              "x0": 0,
+              "y0": 0,
+              "size": 80,
+              "core": 64
+            },
+            {
+              "index": 1,
+              "x": 64,
+              "y": 0,
+              "x0": 48,
+              "y0": 0,
+              "size": 80,
+              "core": 64
+            },
+            {
+              "index": 2,
+              "x": 0,
+              "y": 64,
+              "x0": 0,
+              "y0": 48,
+              "size": 80,
+              "core": 64
+            },
+            {
+              "index": 3,
+              "x": 64,
+              "y": 64,
+              "x0": 48,
+              "y0": 48,
+              "size": 80,
+              "core": 64
+            }
+          ],
+          "quality_vs_whole_onnx": {
+            "rmse": 0.0005594282526043053,
+            "psnr_db": 65.04511208784501,
+            "relative_l2": 0.0011642276473222944,
+            "seam_band_rmse": 0.0015542878375353266
+          }
+        },
+        {
+          "name": "t32_h8",
+          "core": 32,
+          "halo": 8,
+          "input_size": 48,
+          "tiles": [
+            {
+              "index": 0,
+              "x": 0,
+              "y": 0,
+              "x0": 0,
+              "y0": 0,
+              "size": 48,
+              "core": 32
+            },
+            {
+              "index": 1,
+              "x": 32,
+              "y": 0,
+              "x0": 24,
+              "y0": 0,
+              "size": 48,
+              "core": 32
+            },
+            {
+              "index": 2,
+              "x": 64,
+              "y": 0,
+              "x0": 56,
+              "y0": 0,
+              "size": 48,
+              "core": 32
+            },
+            {
+              "index": 3,
+              "x": 96,
+              "y": 0,
+              "x0": 80,
+              "y0": 0,
+              "size": 48,
+              "core": 32
+            },
+            {
+              "index": 4,
+              "x": 0,
+              "y": 32,
+              "x0": 0,
+              "y0": 24,
+              "size": 48,
+              "core": 32
+            },
+            {
+              "index": 5,
+              "x": 32,
+              "y": 32,
+              "x0": 24,
+              "y0": 24,
+              "size": 48,
+              "core": 32
+            },
+            {
+              "index": 6,
+              "x": 64,
+              "y": 32,
+              "x0": 56,
+              "y0": 24,
+              "size": 48,
+              "core": 32
+            },
+            {
+              "index": 7,
+              "x": 96,
+              "y": 32,
+              "x0": 80,
+              "y0": 24,
+              "size": 48,
+              "core": 32
+            },
+            {
+              "index": 8,
+              "x": 0,
+              "y": 64,
+              "x0": 0,
+              "y0": 56,
+              "size": 48,
+              "core": 32
+            },
+            {
+              "index": 9,
+              "x": 32,
+              "y": 64,
+              "x0": 24,
+              "y0": 56,
+              "size": 48,
+              "core": 32
+            },
+            {
+              "index": 10,
+              "x": 64,
+              "y": 64,
+              "x0": 56,
+              "y0": 56,
+              "size": 48,
+              "core": 32
+            },
+            {
+              "index": 11,
+              "x": 96,
+              "y": 64,
+              "x0": 80,
+              "y0": 56,
+              "size": 48,
+              "core": 32
+            },
+            {
+              "index": 12,
+              "x": 0,
+              "y": 96,
+              "x0": 0,
+              "y0": 80,
+              "size": 48,
+              "core": 32
+            },
+            {
+              "index": 13,
+              "x": 32,
+              "y": 96,
+              "x0": 24,
+              "y0": 80,
+              "size": 48,
+              "core": 32
+            },
+            {
+              "index": 14,
+              "x": 64,
+              "y": 96,
+              "x0": 56,
+              "y0": 80,
+              "size": 48,
+              "core": 32
+            },
+            {
+              "index": 15,
+              "x": 96,
+              "y": 96,
+              "x0": 80,
+              "y0": 80,
+              "size": 48,
+              "core": 32
+            }
+          ],
+          "quality_vs_whole_onnx": {
+            "rmse": 0.002659593819066761,
+            "psnr_db": 51.5036937005185,
+            "relative_l2": 0.005534887879527525,
+            "seam_band_rmse": 0.0041810855872042975
+          }
+        }
+      ]
+    },
+    {
+      "name": "chelsea",
+      "source": "https://raw.githubusercontent.com/scikit-image/scikit-image/v0.25.2/skimage/data/chelsea.png",
+      "license_credit": "Stefan van der Walt; CC0",
+      "source_sha256": "596aa1e7cb875eb79f437e310381d26b338a81c2da23439704a73c4651e8c4bb",
+      "input_sha256": "203bf4e07d6c2a0bbc6f08b7d108d2b66f276e9e25c84b8640551d0216606f82",
+      "preprocessing": "Central square crop, Pillow bicubic resize to 128x128, RGB uint8 /255, FP32 NCHW",
+      "variants": [
+        {
+          "name": "t128_h0",
+          "core": 128,
+          "halo": 0,
+          "input_size": 128,
+          "tiles": [
+            {
+              "index": 0,
+              "x": 0,
+              "y": 0,
+              "x0": 0,
+              "y0": 0,
+              "size": 128,
+              "core": 128
+            }
+          ],
+          "quality_vs_whole_onnx": {
+            "rmse": 0.0,
+            "psnr_db": null,
+            "relative_l2": 0.0
+          }
+        },
+        {
+          "name": "t64_h0",
+          "core": 64,
+          "halo": 0,
+          "input_size": 64,
+          "tiles": [
+            {
+              "index": 0,
+              "x": 0,
+              "y": 0,
+              "x0": 0,
+              "y0": 0,
+              "size": 64,
+              "core": 64
+            },
+            {
+              "index": 1,
+              "x": 64,
+              "y": 0,
+              "x0": 64,
+              "y0": 0,
+              "size": 64,
+              "core": 64
+            },
+            {
+              "index": 2,
+              "x": 0,
+              "y": 64,
+              "x0": 0,
+              "y0": 64,
+              "size": 64,
+              "core": 64
+            },
+            {
+              "index": 3,
+              "x": 64,
+              "y": 64,
+              "x0": 64,
+              "y0": 64,
+              "size": 64,
+              "core": 64
+            }
+          ],
+          "quality_vs_whole_onnx": {
+            "rmse": 0.005773320275029607,
+            "psnr_db": 44.771486986802486,
+            "relative_l2": 0.012317392793954792,
+            "seam_band_rmse": 0.014392629179332659
+          }
+        },
+        {
+          "name": "t64_h8",
+          "core": 64,
+          "halo": 8,
+          "input_size": 80,
+          "tiles": [
+            {
+              "index": 0,
+              "x": 0,
+              "y": 0,
+              "x0": 0,
+              "y0": 0,
+              "size": 80,
+              "core": 64
+            },
+            {
+              "index": 1,
+              "x": 64,
+              "y": 0,
+              "x0": 48,
+              "y0": 0,
+              "size": 80,
+              "core": 64
+            },
+            {
+              "index": 2,
+              "x": 0,
+              "y": 64,
+              "x0": 0,
+              "y0": 48,
+              "size": 80,
+              "core": 64
+            },
+            {
+              "index": 3,
+              "x": 64,
+              "y": 64,
+              "x0": 48,
+              "y0": 48,
+              "size": 80,
+              "core": 64
+            }
+          ],
+          "quality_vs_whole_onnx": {
+            "rmse": 0.0003022639623804933,
+            "psnr_db": 70.39227257561352,
+            "relative_l2": 0.0006448808960419334,
+            "seam_band_rmse": 0.0007969769418494671
+          }
+        },
+        {
+          "name": "t32_h8",
+          "core": 32,
+          "halo": 8,
+          "input_size": 48,
+          "tiles": [
+            {
+              "index": 0,
+              "x": 0,
+              "y": 0,
+              "x0": 0,
+              "y0": 0,
+              "size": 48,
+              "core": 32
+            },
+            {
+              "index": 1,
+              "x": 32,
+              "y": 0,
+              "x0": 24,
+              "y0": 0,
+              "size": 48,
+              "core": 32
+            },
+            {
+              "index": 2,
+              "x": 64,
+              "y": 0,
+              "x0": 56,
+              "y0": 0,
+              "size": 48,
+              "core": 32
+            },
+            {
+              "index": 3,
+              "x": 96,
+              "y": 0,
+              "x0": 80,
+              "y0": 0,
+              "size": 48,
+              "core": 32
+            },
+            {
+              "index": 4,
+              "x": 0,
+              "y": 32,
+              "x0": 0,
+              "y0": 24,
+              "size": 48,
+              "core": 32
+            },
+            {
+              "index": 5,
+              "x": 32,
+              "y": 32,
+              "x0": 24,
+              "y0": 24,
+              "size": 48,
+              "core": 32
+            },
+            {
+              "index": 6,
+              "x": 64,
+              "y": 32,
+              "x0": 56,
+              "y0": 24,
+              "size": 48,
+              "core": 32
+            },
+            {
+              "index": 7,
+              "x": 96,
+              "y": 32,
+              "x0": 80,
+              "y0": 24,
+              "size": 48,
+              "core": 32
+            },
+            {
+              "index": 8,
+              "x": 0,
+              "y": 64,
+              "x0": 0,
+              "y0": 56,
+              "size": 48,
+              "core": 32
+            },
+            {
+              "index": 9,
+              "x": 32,
+              "y": 64,
+              "x0": 24,
+              "y0": 56,
+              "size": 48,
+              "core": 32
+            },
+            {
+              "index": 10,
+              "x": 64,
+              "y": 64,
+              "x0": 56,
+              "y0": 56,
+              "size": 48,
+              "core": 32
+            },
+            {
+              "index": 11,
+              "x": 96,
+              "y": 64,
+              "x0": 80,
+              "y0": 56,
+              "size": 48,
+              "core": 32
+            },
+            {
+              "index": 12,
+              "x": 0,
+              "y": 96,
+              "x0": 0,
+              "y0": 80,
+              "size": 48,
+              "core": 32
+            },
+            {
+              "index": 13,
+              "x": 32,
+              "y": 96,
+              "x0": 24,
+              "y0": 80,
+              "size": 48,
+              "core": 32
+            },
+            {
+              "index": 14,
+              "x": 64,
+              "y": 96,
+              "x0": 56,
+              "y0": 80,
+              "size": 48,
+              "core": 32
+            },
+            {
+              "index": 15,
+              "x": 96,
+              "y": 96,
+              "x0": 80,
+              "y0": 80,
+              "size": 48,
+              "core": 32
+            }
+          ],
+          "quality_vs_whole_onnx": {
+            "rmse": 0.002263561516743972,
+            "psnr_db": 52.904153964002695,
+            "relative_l2": 0.004829313979965486,
+            "seam_band_rmse": 0.003333704723817299
+          }
+        }
+      ]
+    }
+  ],
+  "license_source": "https://scikit-image.org/docs/0.25.x/api/skimage.data.html",
+  "scope": "Agreement with full-image pretrained ONNX output, not restoration accuracy against HR ground truth",
+  "pillow_version": "12.3.0"
+}

@@ -1,0 +1,55 @@
+{
+  "finished": true,
+  "recorded_case_attempts": 150,
+  "successful_measured_or_diagnostic_cases": 139,
+  "thermal_stop_cases": 10,
+  "excluded_setup_errors": 1,
+  "fully_confirmed_settings": 11,
+  "new_processes_per_fully_confirmed_setting": 7,
+  "pooled_descriptive_processes_per_confirmed_setting": 10,
+  "extra_affinity_diagnostics": 2,
+  "initial_observer_probe_excluded": true,
+  "observed_max_c": 67.4,
+  "counts": {
+    "llm": {
+      "attempts": 40,
+      "valid": 37,
+      "thermal_stops": 3
+    },
+    "super_resolution": {
+      "attempts": 35,
+      "valid": 35,
+      "thermal_stops": 0
+    },
+    "thermal_alternatives/llm": {
+      "attempts": 11,
+      "valid": 10,
+      "thermal_stops": 1
+    },
+    "thermal_alternatives/super_resolution": {
+      "attempts": 0,
+      "valid": 0,
+      "thermal_stops": 0
+    },
+    "sr_reuse": {
+      "attempts": 23,
+      "valid": 21,
+      "thermal_stops": 2
+    },
+    "natural_sr": {
+      "attempts": 21,
+      "valid": 21,
+      "thermal_stops": 0
+    },
+    "llm_reuse": {
+      "attempts": 4,
+      "valid": 0,
+      "thermal_stops": 4
+    },
+    "real_text": {
+      "attempts": 16,
+      "valid": 15,
+      "thermal_stops": 0
+    }
+  }
+}

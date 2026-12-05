@@ -146,6 +146,7 @@ def pull_image(p,remote,index,local,size):
 def measure(p,c,rep,assets,validation=False):
     global ACTIVE
     key = c['mode']+'_'+c['variant']+'_'+c['mapping'].replace('>','_to_').replace('+','_')+f'_r{rep}'
+    if c.get('tag'):key=c['tag']+'_'+key
     if validation: key += '_validation'
     local = OUT/'runs'/key
     local.mkdir(parents=True,exist_ok=True)
@@ -242,9 +243,9 @@ def measure(p,c,rep,assets,validation=False):
             expected=np.fromfile(WORK/c['variant']/'reference.raw',dtype=np.float32).reshape(1,3,512,512)
         else:
             assembled=pull_image(p,remote+'/tail',0,local/'check_output.raw',512)
-            expected=np.fromfile(HERE/'reference.raw',dtype=np.float32).reshape(1,3,512,512)
+            expected=np.fromfile(assets.get('full_reference_path',HERE/'reference.raw'),dtype=np.float32).reshape(1,3,512,512)
         check=quality(assembled,expected)
-        full=np.fromfile(HERE/'reference.raw',dtype=np.float32).reshape(1,3,512,512)
+        full=np.fromfile(assets.get('full_reference_path',HERE/'reference.raw'),dtype=np.float32).reshape(1,3,512,512)
         fidelity=quality(assembled,full)
         r['backend_check']=check;r['fidelity_to_whole']=fidelity
         r['quality_budget_met']=bool(fidelity['psnr_db'] is None or fidelity['psnr_db']>=40)

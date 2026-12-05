@@ -87,7 +87,10 @@ converter commands, tile geometry and algorithm-only reference fidelity.
 
 The matrix contains 24 tiling placements and all nine CPU/GPU/NPU trunk/tail
 placements. Tile core/halo pairs are 128/0, 64/0, 64/8, 32/0 and 32/8.
-CPU4 and CPU8 mean independent pinned process replicas, not QNN thread settings.
+CPU1, CPU4 and CPU8 count independent worker processes, not strictly confined
+cores or QNN thread settings. The launch requests main-thread affinities, but a
+follow-up audit found five active CPU compute helpers expanding to cores 0–7.
+The QNN CPU backend therefore manages a multithreaded pool even for CPU1.
 Mixed workers receive tiles round-robin. The split materializes a 3 MiB
 intermediate per image, then launches the output stage; no free handoff is assumed.
 
@@ -114,6 +117,10 @@ ONNX output; selection separately requires at least 40 dB fidelity to the full
 image ONNX output. An output can pass numerical checks yet fail that budget.
 Energy, accelerator utilization and heterogeneous memory traffic are unmeasured;
 no assumed power is reported as a measurement.
+
+Focused confirmation, graph-reuse and natural-image follow-ups are retained in
+`results/lab4_confirmation/`. Their findings distinguish isolated timing from
+thermal feasibility, and correct the earlier interpretation of CPU1 as one core.
 
 ## Sources
 
