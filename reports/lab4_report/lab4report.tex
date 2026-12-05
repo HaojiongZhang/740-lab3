@@ -101,12 +101,10 @@ For a single request with a longer prompt, NPU $(4,16,128)$ was the best confirm
 
 \clearpage
 \labpart{Real-ESRGAN Image Super Resolution}
-\subsection{Workload and its two stages}
-The second workload was Real-ESRGAN-General-x4v3, which enlarges and restores images~\cite{realesrgan}. It provides a different workload from the supplied classification, diffusion, language and camera examples. Efficient restoration is also studied in the recent AIM 2025 benchmark~\cite{aim2025}. The Qualcomm model~\cite{model} has 1.21 million parameters and a 4.94~MB file with 32-bit floating-point (FP32) storage. Public source and weights use the BSD-3-Clause license~\cite{license}. No other candidate was prototyped.
+\subsection{Model and hypotheses}
+Real-ESRGAN-General-x4v3 turns a $128\times128$ RGB image into a $512\times512$ image~\cite{realesrgan}. Image restoration gives the board a different task from the supplied classification, diffusion, language and camera workloads. The AIM 2025 benchmark also studies how to make this type of restoration more efficient~\cite{aim2025}. The public Qualcomm model has 1.21 million parameters and a 4.94~MB model file with 32-bit floating-point (FP32) storage~\cite{model}. The code and weights use a BSD-3-Clause license~\cite{license}.
 
-The input is a $128\times128$ RGB image and the output is $512\times512$. Most work is in the main stage, or trunk: 34 convolutions and 33 PReLU activation operations extract and transform image features. This amounts to about 19.81 billion multiply-accumulate operations (MACs), calculated from the model rather than measured by a hardware counter. The output stage, or tail, rearranges features into pixels and adds an enlarged copy of the input. Since the stages do different amounts of work, they were also tested on separate processors.
-
-Conversion used QAIRT version 2.40.0.251030 to produce a DLC model. QNN then ran it on CPU, GPU and Hexagon v81. All three used the same FP32-storage file, although internal arithmetic could differ. The exporter generated fixed inputs and laptop reference outputs, and the runner handled deployment, test options and output checks. Reference tools were ONNX 1.16.1, ONNX Runtime 1.23.2 and NumPy 1.26.4. QNN used balanced mode, synchronous calls and basic timing profiles.
+The model has two stages. The main stage uses 34 convolutions and 33 PReLU activations to build features from nearby pixels. It requires about 19.81 billion multiply-accumulate operations per full image, based on the model's layer sizes. The output stage rearranges those features into pixels (pixel shuffle) and adds an enlarged copy of the input. Figure~\ref{fig:diagram} shows how the tests divide the image into tiles or run the stages separately.
 
 \begin{figure}[t]
 \centering
@@ -121,38 +119,40 @@ Conversion used QAIRT version 2.40.0.251030 to produce a DLC model. QNN then ran
 \node[b,right=of file] (tail) {Output stage\\CPU/GPU/NPU};
 \draw[->](in)--(trunk);\draw[->](trunk)--(file);\draw[->](file)--(tail);
 \end{tikzpicture}
-\caption{Tiled execution and the trunk/tail split. The tail also receives the input image. Host tile extraction and final assembly are outside board timing.}
+\caption{Two ways to divide the work. The output stage also receives the original image. Tile preparation and final assembly happen on the host.}
 \Description{Input branches to tiled engine workers or a convolution trunk whose intermediate is passed to an output-tail engine.}
 \label{fig:diagram}
 \end{figure}
 
-\subsection{Hypotheses and test design}
-The Part~2 hypotheses concerned the cost of dividing work. \textbf{H4.} Smaller tiles could help memory reuse, but would need overlap to preserve the output. Without neighboring pixels, a tile can differ from full-image processing. An overlapping border, or halo, restores some context while repeating computation. \textbf{H5.} Dividing tiles equally across processors could leave a slow processor holding up an image. \textbf{H6.} The preferred processor would change as more images shared setup. \textbf{H7.} Moving the small output stage to another processor could add more setup and transfer time than it saved.
+\begin{enumerate}
+\item Overlapping tiles should give results closer to processing the whole image. The extra border pixels give each tile more context, but the model has to process those pixels more than once.
+\item The fastest processor should depend on how many images share one setup. CPU could lead on short runs if it starts sooner. As the image count grows, GPU or NPU could pull ahead.
+\end{enumerate}
 
-The original sweep completed 99 runs across 33 settings, with three fresh processes per setting and shuffled round order using seed 740. Twenty-four settings varied tiling and processor assignment. The tile interior/border pairs were $(128,0)$, $(64,0)$, $(64,8)$, $(32,0)$ and $(32,8)$ on one CPU worker, GPU and NPU. Four CPU workers tested the four smaller-tile cases, and eight workers tested $(32,8)$. At $(64,8)$, tiles were assigned in turn to CPU+\allowbreak GPU, CPU+\allowbreak NPU, GPU+\allowbreak NPU and all three processors. The remaining nine settings covered every trunk/tail processor pair. Each run handled four identical images. Five settings received seven new confirmation runs; later tests varied setup reuse and checked three photographs.
+\subsection{How the tests worked}
+QAIRT 2.40.0.251030 converted the model to a DLC file that QNN could run on CPU, GPU and Hexagon v81 NPU. All three used the same FP32 file. Their internal precision could differ. QNN used balanced mode, synchronous calls and basic timing profiles. A laptop generated reference outputs with ONNX 1.16.1, ONNX Runtime 1.23.2 and NumPy 1.26.4. The fixed input combined gradients and an eight-pixel checkerboard. RGB values used FP32 in $[0,1]$, in batch, channel, height and width order.
 
-CPU1, CPU4 and CPU8 refer to worker processes, not strictly assigned CPU cores. Their main threads requested cores 7, 4--7 and 0--7. A check using both default and baseline flags found five active helper threads allowed on cores 0--7 while the single worker's main thread stayed on core 7. Thus CPU1 cannot be reported as a single-core test. GPU/NPU main threads requested cores 0--1/2--3, but their full helper-thread restrictions were not verified. The thread checks were separate from the timing comparisons.
+The first sweep finished 99 runs across 33 settings. Table~\ref{tab:sr-all} lists the 24 settings that changed tile size or processor and all nine main-stage/output-stage processor pairs. In mixed tile tests, workers took turns receiving tiles. Each setting ran in three fresh processes, each handling four copies of the same image. The order was shuffled within each round using seed 740. Three runs gave a first estimate of variation across many settings. Five settings received seven new runs each to check the main performance comparisons with fresh data. The reuse tests used three fresh processes per completed setting to check whether the throughput ranking repeated. These counts give a sense of timing variation, with limited evidence about small differences or rare failures.
 
-The clock and temperature rules were the same as Part~1: CPU cap 2.112~GHz, automatic accelerator clocks, start at most $38^\circ$C and stop at a sampled $65^\circ$C. Caches were not cleared. A cool board therefore did not imply empty caches. The original sweep peaked at $51.2^\circ$C without a stop. Stopped follow-ups were retained rather than rerun until successful. Three repetitions checked variation across the search. Seven new runs gave a closer check of the selected comparisons. This was practical coverage of the hypotheses, not proof of rare-failure rates or small performance differences.
+The CPU labels count workers. A single worker could use all eight cores through its helper threads. CPU1, CPU4 and CPU8 describe how many workers were launched, regardless of how many cores they used.
 
-\subsection{Timing and output checks}
-Two timing measures were needed because startup was a large part of short runs. Cold-batch wall time covered process launch, model preparation, input/output and shutdown, using an on-board clock. ``Cold'' here means a fresh process, not empty caches. Throughput was $R/T_{\mathrm{batch}}$ for $R$ images processed one at a time after one setup; the tensor batch dimension stayed fixed. Host preprocessing, deployment, reference generation and final assembly were excluded. Only one output per worker/tile assignment was kept for checking, so this did not measure an application that exports every processed image.
+The board used the clock and temperature rules from Part~1. Caches were left in place. The first sweep peaked at $51.2^\circ$C without a stop. A stopped follow-up was recorded, and later repeats of that setting were skipped.
 
-Image-service span measured the time from the first required model call to the last completion for one image. The first call for each worker or stage was excluded, leaving three spans to average in a four-image run. This measure included waiting for workers needed by that image. Summing model-call durations instead measured total graph work, which is different when calls overlap. In split tests, all four trunk images finished before the tail was launched, so span included file handoff and late tail setup. QNN's INIT already contained COMPOSE and FINALIZE, so these were not added again. Because workers could overlap images, the reciprocal of service span was not the measured cold throughput.
+Two measures answer different questions. \textbf{Throughput including startup} is the number of images divided by the time from process launch to shutdown on the board. It includes setup and file I/O. Each process runs images one at a time, so increasing the image count spreads setup over more images without changing the model's input shape. Host deployment, tile preparation, reference generation and final assembly are outside this timer. The test saves one output per worker or tile assignment for checking, so a program that exports every image would have a different throughput.
 
-The fixed input combined gradients and an eight-pixel checkerboard. RGB values were FP32 in $[0,1]$, ordered by batch, channel, height and width (NCHW). Output checks required the expected dimensions, finite values, relative $L_2$ error at most 0.01 and PSNR at least 40~dB against the matching ONNX reference. Relative $L_2$ compares the size of the error with the reference values. PSNR measures pixel agreement, with larger values meaning closer results. For maximum pixel value one,
-\[ \mathrm{PSNR}=-20\log_{10}(\mathrm{RMSE}). \]
-Tiled outputs were also compared with full-image ONNX output. This separated backend rounding from changes caused by removing image context. All 99 original runs passed their matching references, with maximum relative $L_2$ error 0.000445. A tiled algorithm could still miss the full-image accuracy target. These comparisons measured reference agreement, not restoration quality against an original high-resolution photograph.
+\textbf{Image-service span} measures how long one image takes from its first model call to its last. Each worker or stage skips its first call for this measure, leaving three images to average in a four-image run. The span includes waiting between calls. The split version also includes the wait for the output stage to start. When two calls overlap, adding their times gives more time than the actual wait.
 
-\subsection{Tiles, overlap and combined processors}
-For a tile interior of width $t$ and border of width $h$, the model processes width $t+2h$. Approximate convolution work is therefore multiplied by $(t+2h)^2/t^2$ compared with processing the image once. Border outputs are cropped away before the interiors are joined. Tiles at image boundaries shift inward to stay inside the input. With no overlap, the missing neighboring pixels change the result even if the tiled model runs correctly.
+Each board output was checked against the laptop result for the same setting. It needed the right dimensions, finite values, relative $L_2$ error at most 0.01 and PSNR of at least 40~dB. PSNR measures how closely the pixels match. All 99 runs passed, with a maximum relative $L_2$ error of 0.000445. A second comparison used the whole-image output as the reference to see how much tiling changed the result.
+
+\subsection{What overlap changed}
+A 64/8 tile adds an eight-pixel border on each side of a 64-pixel square. The model processes the full 80-pixel square. The border is then cropped from the result before the centers are joined. Tiles near the edges shift inward to stay inside the image. The larger input area accounts for the extra work shown in Table~\ref{tab:tiling-fidelity}.
 
 \begin{table}[t]
 \centering
-\caption{Synthetic-image agreement: tiled ONNX output versus full-image ONNX. Work is relative to processing the whole image once. Core/halo means tile interior/overlap width in pixels.}
+\caption{Checkerboard results against the whole-image reference. Work is relative to processing the image once.}
 \label{tab:tiling-fidelity}
 \begin{tabular}{rrrr}\toprule
-Core/halo & Calls/image & Work & PSNR (dB)\\\midrule
+Tile/border & Calls/image & Work & PSNR (dB)\\\midrule
 128/0 & 1 & $1.00\times$ & exact\\
 64/0 & 4 & $1.00\times$ & 38.40\\
 64/8 & 4 & $1.5625\times$ & 70.33\\
@@ -161,30 +161,30 @@ Core/halo & Calls/image & Work & PSNR (dB)\\\midrule
 \end{tabular}
 \end{table}
 
-\begin{figure}[t]
-\centering\labfig{part2-tiling.pdf}{All single-engine tiling settings}
-\caption{Tiling service spans (mean $\pm$ sample SD, $n=3$). Asterisks mark settings below the full-image accuracy target.}
-\Description{CPU, GPU and NPU service spans for five tiling algorithms.}
-\label{fig:tiling}
-\end{figure}
+The checkerboard showed the tradeoff clearly. A 64-pixel tile without overlap scored 38.40~dB against the whole-image reference, below the 40~dB target. Adding an eight-pixel border raised it to 70.33~dB at the cost of 56.25\% more convolution work. At 32 pixels, the same border added 125\% more work. The timings show the cost of tiling. Cache reuse and memory bandwidth were not measured directly.
 
-The overlap results matched H4. An eight-pixel border met the synthetic image's accuracy target, but added 56.25\% convolution work for 64-pixel interiors and 125\% for 32-pixel interiors. Full-image NPU processing remained the latency choice when memory allowed it. The timings alone could not establish better cache reuse or full use of memory bandwidth.
+The photograph tests used scikit-image 0.25.2~\cite{images}. Astronaut is in the public domain. Coffee and Chelsea are CC0. The inputs were square crops resized to $128\times128$ with bicubic interpolation. Seven settings per photograph gave 21 checks. All passed against their matching references.
 
-\begin{figure}[t]
-\centering\labfig{part2-placement.pdf}{All processor assignments for 64-pixel tiles and eight-pixel overlap}
-\caption{Service span and cold throughput for 64/8 tiles (mean $\pm$ sample SD, $n=3$). CPU labels count worker processes.}
-\Description{Eight tile-worker mappings compare service span and cold throughput.}
-\label{fig:placement}
-\end{figure}
+Against the whole-image output, 64/0 tiles missed 40~dB on Astronaut. Coffee and Chelsea passed. An eight-pixel border worked for all three, supporting the first hypothesis. This shows how image content can change the effect of tiling. The comparison measures agreement with the model's whole-image output. The quality of the restoration itself would need a separate test.
 
-Combining processors improved one metric while making another worse. At 64/8, GPU+NPU had a 60.39~ms service span compared with 34.50~ms on NPU alone, but cold throughput rose from 3.43 to 4.28 images/s. This was consistent with H5: equal tile counts did not give equal work times.
-
-With all three processors, span reached 353.45~ms while throughput reached 4.38 images/s. A fast worker could begin a later image while a slow worker delayed an earlier one, explaining why throughput and per-image latency moved differently. More CPU workers also hurt: eight at 32/8 took 902.64~ms versus one worker's 378.52~ms. Extra runtime setups and helper threads could compete for shared resources. Because workers were not confined to individual cores, this was not a test of scaling across eight assigned CPU cores.
-
-\subsection{Startup cost and repeated images}
 \begin{table}[t]
 \centering
-\caption{SR confirmation (mean $\pm$ sample SD, $n=7$). Cold throughput includes startup for four images.}
+\caption{NPU results compared with the whole-image reference. The target is 40~dB for each photograph.}
+\label{tab:natural}
+\begin{tabular}{lrrr}\toprule
+Image & 64/0 & 64/8 & 32/8\\\midrule
+Astronaut & 36.37 & 64.17 & 47.80\\
+Coffee & 41.82 & 64.84 & 51.58\\
+Chelsea & 44.78 & 69.20 & 52.93\\\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{When startup changed the winner}
+In the seven new runs, one whole image averaged 18.21~ms on NPU and 165.42~ms on CPU after setup. The NPU was $9.08\times$ faster (95\% interval [8.748,9.409]). With startup included, CPU processed four images at $1.85\times$ the NPU's rate (95\% interval [1.834,1.871]). The intervals came from resampling runs paired by round. In the first four-image tests, model calls took 89.3\% of the total time on CPU, 24.6\% on GPU and 5.1\% on NPU. Setup, file I/O and shutdown made up much more of the accelerator runs.
+
+\begin{table}[t]
+\centering
+\caption{Seven new runs per setting. Values are mean $\pm$ sample SD. Throughput includes startup for four images.}
 \label{tab:sr-confirm}
 \begin{tabular}{lrr}\toprule
 Setting & Service span (ms) & Cold images/s\\\midrule
@@ -196,20 +196,11 @@ Whole NPU & $18.21\pm0.94$ & $2.716\pm.036$\\
 \end{tabular}
 \end{table}
 
-The seven-run follow-up reproduced the difference between execution speed and startup cost. Full-image NPU service was $9.08\times$ faster than CPU, with a 95\% bootstrap ratio interval of [8.748,9.409]. For cold throughput, CPU led by $1.85\times$, with interval [1.834,1.871]. Results were paired by collection round for both intervals.
-
-For 64/8, GPU+NPU raised throughput by 22\% but lengthened service span by 67\%. The original CPU runs spent 89.3\% of wall time in model calls, so useful work dominated that case. GPU and NPU spent only 24.6\% and 5.1\%, leaving a much larger share for preparation, I/O and shutdown.
-
-\begin{figure}[t]
-\centering\labfig{part2-reuse.pdf}{Measured graph-reuse throughput}
-\caption{Throughput as more images share setup (mean $\pm$ sample SD, $n=3$). CPU/GPU 64-image tests stopped and have no completed mean.}
-\Description{Cold throughput versus four, sixteen and sixty-four sequential images for CPU, GPU and NPU.}
-\label{fig:reuse}
-\end{figure}
+The longer runs tested the second hypothesis directly. CPU led at four images, GPU led at sixteen, and only NPU finished at 64 images. Spacing the image counts by a factor of four made it possible to see the ranking change as setup was spread over more images. CPU and GPU both hit the temperature limit in their 64-image attempts. The NPU's three completed runs at 23.916 images/s show what it achieved at that count under these cooling conditions. They leave the exact crossover point and longer-run performance open.
 
 \begin{table}[t]
 \centering
-\caption{Throughput including startup, in images/s (mean $\pm$ sample SD, $n=3$). After a temperature stop, later repetitions were skipped.}
+\caption{Images per second including startup (mean $\pm$ sample SD for three completed runs). Stop marks a run ended by the temperature limit.}
 \label{tab:reuse}
 \begin{tabular}{rrrr}\toprule
 Images/process & CPU worker & GPU & NPU\\\midrule
@@ -219,60 +210,41 @@ Images/process & CPU worker & GPU & NPU\\\midrule
 \end{tabular}
 \end{table}
 
-Increasing the number of images changed the preferred processor as expected in H6. CPU led at four images, GPU at sixteen, and only NPU completed all three 64-image runs. Counts of 4, 16 and 64 increased reuse in fourfold steps, making setup costs progressively less important. Three fresh processes per completed point checked the variation. The experiment found a reversal at these counts, not an exact crossover for other workloads. No 64-image CPU/GPU speedup could be calculated because those runs stopped. NPU completion also did not establish indefinite operation, and three repetitions gave limited evidence about rare failures or small gaps.
+\subsection{What happened when processors shared work}
+At 64/8, adding the GPU to the NPU raised throughput from 3.43 to 4.28 images/s in the first sweep, but an individual image took 60.39~ms instead of 34.50~ms. The follow-up confirmed the tradeoff, with 22\% higher throughput and a 67\% longer service span. A fast worker can start tiles for the next image while the current one is still waiting on a slower worker.
 
-\subsection{Splitting stages and transferring data}
-The split version wrote the trunk output to an on-board file before pixel shuffle. This was an FP32 array of shape $1\times48\times128\times128$, or 3~MiB per image. Every processor was tested on both stages; Table~\ref{tab:stages} reports their model-call times without startup.
+With all three processors, the rate was 4.38 images/s and the span was 353.45~ms. Adding CPU workers at 32/8 also hurt latency. Eight workers took 902.64~ms compared with 378.52~ms for one. The extra workers could compete for the same cores and other shared resources.
+
+\begin{figure}[t]
+\centering\labfig{part2-placement.pdf}{All processor assignments for 64-pixel tiles and eight-pixel overlap}
+\caption{Service span and throughput including startup for 64/8 tiles (mean $\pm$ sample SD, $n=3$). C1 and C4 count CPU workers.}
+\Description{Eight tile-worker mappings compare service span and cold throughput.}
+\label{fig:placement}
+\end{figure}
+
+The output stage used about 4\% of model time on CPU or GPU and one third on NPU. Moving that stage from NPU to GPU could save 4.85~ms of model time. The split also needed another process and a 3~MiB file per image. The output stage had to wait until the main stage finished all four images. These costs outweighed the savings. Even splitting both stages on the same processor added a wait and a file transfer. Keeping both stages ready and sharing data in memory is a separate design that remains untested.
+
 \begin{table}[t]
 \centering
-\caption{Stage execution in ms/image (mean $\pm$ sample SD, $n=3$). Trunk share uses summed stage time, not wall time.}
+\caption{Execution time in ms per image (mean $\pm$ sample SD, $n=3$). Main-stage share is based on the sum of both stage times.}
 \label{tab:stages}
 \begin{tabular}{lrrr}\toprule
-Engine & Trunk & Tail & Trunk share\\\midrule
+Processor & Main stage & Output stage & Main share\\\midrule
 CPU & $164.41\pm.67$ & $6.34\pm1.25$ & 96.3\%\\
 GPU & $54.90\pm5.00$ & $1.87\pm.03$ & 96.7\%\\
 NPU & $13.62\pm1.01$ & $6.72\pm.57$ & 67.0\%\\\bottomrule
 \end{tabular}
 \end{table}
 
-\begin{figure}[t]
-\centering\labfig{part2-split.pdf}{Nine measured trunk-tail engine pairs}
-\caption{Split service span in ms (mean $\pm$ sample SD, $n=3$), including waiting, file handoff and tail setup.}
-\Description{Three-by-three heatmap of CPU, GPU and NPU trunk/tail placements.}
-\label{fig:split}
-\end{figure}
-
-The tail took about 4\% of summed stage time on CPU/GPU but one third on NPU. An NPU trunk with a GPU tail could therefore save about 4.85~ms in tail execution relative to an NPU tail. That saving was outweighed by launching another process, writing and reading the intermediate file, and waiting for the full trunk batch. Same-processor split tests paid these costs too. This supported H7 for the file-based implementation. Keeping both stages prepared and passing data through shared memory could avoid some of the overhead, but was not tested.
-
 \begin{table}[t]
 \centering
-\caption{All 33 SR settings (mean $\pm$ sample SD, $n=3$). C1/C4/C8 count CPU workers; G/N are GPU/NPU. Arrows show stage order and plus signs combine tile workers. Asterisks miss the accuracy target.}
+\caption{All 33 settings from the first sweep (mean $\pm$ sample SD, $n=3$). C1/C4/C8 count CPU workers. G is GPU and N is NPU. Arrows show the main and output processors. Plus signs show workers that shared tiles. Asterisks mark settings below the accuracy target.}
 \label{tab:sr-all}
 \input{sr_all}
 \end{table}
 
-\subsection{Photograph checks and final choice}
-Three photographs from scikit-image 0.25.2~\cite{images} checked the synthetic result. Astronaut is NASA public domain; Coffee and Chelsea are CC0. Each was center-cropped, resized to $128\times128$ with bicubic interpolation and normalized as RGB/255. Seven settings per image gave 21 checks: full-image CPU/GPU/NPU, NPU 64/0, 64/8 and 32/8, and mixed 64/8. Every result passed comparison with its matching laptop ONNX reference. The photographs added different image content, but were not intended as a representative image-quality dataset.
-
-\begin{table}[t]
-\centering
-\caption{NPU PSNR against full-image ONNX output. Each photograph must reach 40~dB. These are output checks, not timing repetitions.}
-\label{tab:natural}
-\begin{tabular}{lrrr}\toprule
-Image & 64/0 & 64/8 & 32/8\\\midrule
-Astronaut & 36.37 & 64.17 & 47.80\\
-Coffee & 41.82 & 64.84 & 51.58\\
-Chelsea & 44.78 & 69.20 & 52.93\\\bottomrule
-\end{tabular}
-\end{table}
-
-The photographs showed why one input was insufficient. With 64-pixel interiors and no overlap, Astronaut missed 40~dB while Coffee and Chelsea passed. An average PSNR would hide that failure. Eight-pixel overlap passed all three, at the cost of repeated border computation. Three photographs at one size were enough to expose this content dependence, but not to guarantee the accuracy of tiling on other images or establish perceptual restoration quality.
-
-For this model, full-image NPU gave the lowest confirmed service latency. The throughput choice depended on how much setup was reused: CPU for four images, GPU for sixteen, and NPU for the completed 64-image tests. When tiling is necessary, 64/8 met the tested accuracy target with less extra work than 32/8. Mixed execution would need tile assignments that reflect processor speed rather than equal tile counts. The poor results from equal division and file-based splitting describe those implementations, not every possible multi-processor design.
-
-Across both workloads, the follow-ups contained 150 attempts: 139 successful measurements or checks, ten temperature stops and one setup error. The successful cases were 82 confirmation processes, 21 SR reuse processes, 21 photograph checks and 15 real-text checks. Two thread probes and the initial observer probe were counted separately. Five successful requests belonged to settings that later stopped. Those requests were kept in the records but excluded from winner selection.
-
-Energy and hardware limits remain open questions. Total board energy, complete memory traffic and peak utilization were not measured, so there is no joules/image result, energy ranking or measured roofline. Faster execution should not be assumed to use less energy. Further tests should add external power measurement, controlled cooling and accelerator power, more photographs, and shared-memory handoff between prepared stages. The current results explain the timing and accuracy tradeoffs for the tested cases; they do not establish a processor that is best under every condition.
+\subsection{Which setting to use}
+For the lowest time per image after setup, the whole-image NPU run was the best choice. When setup is part of the budget, CPU led for four images and GPU for sixteen. NPU was the only processor to finish the 64-image test. If the image must be split, 64/8 met the accuracy target on the tested inputs with less extra work than 32/8. Sharing tiles across processors can help throughput, but the longer wait per image matters when a result is needed quickly. These choices are based on speed, output agreement and completion at the tested temperatures. Total board energy, complete memory traffic and peak utilization remain unmeasured, leaving energy per image and a measured roofline outside the comparison.
 
 \clearpage
 \bibliographystyle{ACM-Reference-Format}
