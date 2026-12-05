@@ -1,0 +1,18 @@
+% Standard ACM SIGCONF layout. No font, margin, or spacing reductions.
+\documentclass[sigconf]{acmart}
+\setcopyright{none}
+\settopmatter{printacmref=false}
+\acmConference[18-740]{Lab 4}{Fall 2026}{Pittsburgh, PA}
+\acmDOI{}
+\acmISBN{}
+\acmYear{2026}
+\usepackage{tikz}
+\usepackage[english]{babel}
+\usetikzlibrary{arrows.meta,positioning}
+\newcommand{\course}{18-740: Modern Computer Architecture and Design}
+\newcommand{\labname}{Lab 4}
+% The ECE logo asset was not supplied; retain the template interface.
+\newcommand{\ecelogo}{}
+\newcounter{labpartnumber}
+\newcommand{\labpart}[1]{\stepcounter{labpartnumber}\section{Part \arabic{labpartnumber}: #1}}
+\NewDocumentCommand{\labfig}{O{\linewidth} O{0.8} m m}{\includegraphics[width=#1,height=#2\textheight,keepaspectratio]{figures/#3}}

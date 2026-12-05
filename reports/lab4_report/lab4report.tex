@@ -1,0 +1,276 @@
+%% lab4report.tex -- 18-740 Lab 4 report.
+%% Formatting: template.tex; figures: figures/; citations: references.bib.
+\input{template}
+\begin{document}
+\title[Lab 4 Report]{\ecelogo Workload Analysis on Heterogeneous Systems}
+\subtitle{\course\ --- \labname}
+%% Replace this author field with the team's names and add actual emails.
+\author{Team member names}
+\affiliation{\institution{Carnegie Mellon University}\city{Pittsburgh}\state{PA}\country{USA}}
+\begin{abstract}
+Two mobile workloads are evaluated on CPU, GPU and NPU: quantized language inference and image super resolution. Independent repetitions, phase timing and output checks qualify performance claims. For longer prompts, confirmed NPU offload takes 1.262~s versus 2.387~s for GPU. All four LLM reuse tests stop at the temperature guard. Image upscaling favors different engines as graph reuse increases. Overlapping tiles improve reference agreement but repeat work. Energy and hardware utilization remain unmeasured. These results apply to the tested timing, thermal and fidelity boundaries.
+\end{abstract}
+\maketitle
+
+\labpart{Quantized Language-Model Inference}
+\subsection{Workload, questions and hypotheses}
+The supplied Llama 3.2 1B Instruct Q4\_0 GGUF model runs through llama.cpp build b11960--8642541b2. This study examines inference placement rather than training or model architecture~\cite{llama}. Two fixed synthetic requests separate prompt-heavy work, 512 prompt and 64 generated tokens, from decode-heavy work, 64 prompt and 512 generated tokens. They expose different reuse opportunities without the long runtime of the initial 8K-token trials. They do not establish performance at an 8K context.
+
+\textbf{H1: phase dependence.} Prefill can process many prompt tokens together, whereas autoregressive decode depends on the previous token. Greater offload should therefore help the phases differently; the fastest prompt-heavy placement need not minimize decode-heavy latency. \textbf{H2: tuning is not monotonic.} Smaller microbatches and Q8 KV cache reduce individual working sets or storage, but additional calls, conversions or backend placement changes may offset those savings. \textbf{H3: reuse exposes feasibility.} A configuration that completes isolated requests may reach the temperature guard during consecutive requests. These hypotheses are tested separately rather than inferring sustained behavior from a short timing sweep.
+
+Success means lower native request latency and higher throughput in both phases, with output diagnostics and thermal completion reported alongside timing. A configuration dominates another if it is no worse in latency and decode throughput and strictly better in at least one. Frontiers are computed separately for the two token pairs. Energy would be a third objective if comparable measurements existed; it is not assigned an invented value.
+
+\subsection{Platform, controls and measurement definitions}
+The platform is an SM8850P Canoe HDK with eight CPU cores, GPU and Hexagon v81 NPU, running Android 16. CPU frequency ceilings are 2.112~GHz during collection; accelerator clocks remain automatic. The original CPU limits are restored afterward. All accepted LLM cases explicitly enable flash attention~\cite{flash}; recorded benchmark fields verify that it remains on. Batch capacity is 2048, NPU polling is enabled, and mixed GPU/NPU cases request an equal layer split.
+
+\textbf{Placement terminology.} CPU uses zero offloaded layers. GPU and NPU labels name requested offload backends, with four or sixteen layers offloaded; four-layer runs still perform substantial CPU work. Mixed GPU+NPU also retains host coordination and potentially CPU computation. These labels do not prove exclusive processor execution or identical per-operator routing. One-thread LLM runs request core 7; other thread counts are allowed on cores 0--7 with strict affinity. This differs from the QNN worker-process behavior in Part~2.
+
+\textbf{Latency.} After the standard warmup, a native monotonic timer measures the full prompt and generation request. It includes benchmark token preparation, engine coordination and synchronization, but excludes model loading, text tokenization and sampling. Thus it is an inference benchmark latency, not cold application response time. Let $T_p$ and $T_g$ denote completed prefill and decode phase durations. Reported rates are
+\[ Q_p=p/T_p,\qquad Q_g=g/T_g. \]
+An observer records completed synchronization events, verifies the requested decode count and requires trace/native latency agreement within 2\%. The first decode completion is measured from prefill start; it is not time to a sampled real-text token. Inter-token latency is the interval between successive completed decode synchronizations. Process repetitions, rather than individual tokens, are the independent statistical units.
+
+\textbf{Thermal policy.} Each case waits until all monitored sensors are at most $38^\circ$C. A board watchdog samples approximately every 0.2~s, with host backup, and terminates the complete experiment process group at a sampled $65^\circ$C. Later repetitions of that setting are skipped after a stop. This is a termination threshold rather than a hard temperature ceiling: the highest follow-up stop sample was $67.4^\circ$C. Stops demonstrate infeasibility under this cooling/guard protocol, not detected hardware throttling or a silicon operating limit. Experiments run sequentially; intentional mixed workers constitute one experiment.
+
+\subsection{Exploration and focused tuning}
+The coarse sweep varies CPU threads $t\in\{1,4,8\}$ and offloaded layers $L\in\{4,16\}$ for GPU, NPU and mixed placement, plus CPU-only at each thread count. Across both token pairs this gives 42 settings. Microbatch capacity is 512 and KV storage is FP16. Each feasible setting targets three independent processes, shuffled within rounds using seed 740. The audited timing cohort contains 74 accepted requests: 24 settings complete three repetitions, 18 settings are thermally limited, and two accepted requests belong to incomplete settings. Incomplete settings are excluded from feasible rankings; validation and power probes are not additional timing repetitions.
+
+\begin{figure}[t]
+\centering\labfig{part1-sweep.pdf}{Coarse latency and decode rates}
+\caption{All 24 fully repeated coarse settings, separated by token pair. Points show process means and sample SD ($n=3$); lower latency and higher decode rate are preferred. Thermally incomplete settings are excluded. Backend labels denote offload requests.}
+\Description{Scatter plots of request latency and decode throughput for fully repeated CPU, GPU, NPU and mixed offload settings.}
+\label{fig:coarse}
+\end{figure}
+
+The subsequent fine sweep contains 16 settings and 48 successful timing requests, with no stops and a peak of $64.9^\circ$C. Four shortlisted placement/thread/layer combinations each test two microbatches and two KV types. Prompt-heavy cases use $u\in\{512,128\}$; decode-heavy cases use $u\in\{64,16\}$. Both K and V use FP16 or Q8\_0. Table~\ref{tab:fine} includes every fine setting. These are exploratory results; later failures qualify the apparent winners.
+
+\begin{table}[t]
+\centering
+\caption{Complete fine sweep: mean request time $\pm$ sample SD ($n=3$). PP/TG are prefill/decode tokens/s. N denotes NPU offload, G+N mixed offload; $(t,L)$ identifies threads and offloaded layers, and $u$ is microbatch capacity.}
+\label{tab:fine}
+\input{fine_results}
+\end{table}
+
+At four threads and sixteen NPU-offloaded layers, reducing $u$ from 512 to 128 raises request latency from 1.236 to 1.259~s, only 1.9\%. With FP16 cache, decode throughput remains approximately 73.5 tokens/s. Smaller microbatches therefore retain most isolated-request performance here. For mixed decode-heavy work, reducing $u$ from 64 to 16 increases latency from 8.049 to 8.193~s and lowers prefill from 717 to 309 tokens/s, while decode changes little. The short prompt masks this substantial prefill-rate loss in total latency. This supports phase-dependent tuning rather than selecting by aggregate request time alone.
+
+Q8 KV does not provide the expected performance benefit. At NPU $(4,16)$ and $u=512$, it increases latency from 1.236 to 1.463~s, an 18.3\% regression. Mixed $(4,16)$ at $u=64$ rises from 8.049 to 8.662~s, a 7.6\% regression. Cache compression alone therefore does not predict speed. Conversion overhead and changed operator routing are plausible explanations, but the measurements do not isolate their causes. The stored KV type cannot be treated as a verified arithmetic-only intervention.
+
+\subsection{Independent confirmation and conditional choices}
+Seven new independent processes per shortlisted setting test the exploratory direction. The new cohort is analyzed separately; combining it with the original three gives ten descriptive repetitions, not ten blind validation trials. Across both workloads, eleven settings finish all seven new processes. Means and sample SD below use only the new cohort. Selected ratios use percentile-bootstrap 95\% intervals over process samples; these intervals do not quantify production failure probability.
+
+\begin{table}[t]
+\centering
+\caption{LLM confirmation ($n=7$ new processes): request latency in seconds and phase throughput in tokens/s. Parameters are $(t,L,u)$ with FP16 KV. The dagger marks an adaptive later-phase setting.}
+\label{tab:llm-confirm}
+\begin{tabular}{lrrrr}\toprule
+Placement & $(t,L,u)$ & Request & PP & TG\\\midrule
+\multicolumn{5}{l}{\textit{512 prompt / 64 generated}}\\
+CPU & (8,0,512) & $2.649\pm.033$ & 354 & 53.26\\
+GPU & (8,4,512) & $2.387\pm.041$ & 394 & 58.97\\
+NPU & (4,16,128) & $1.262\pm.003$ & 1320 & 73.21\\\midrule
+\multicolumn{5}{l}{\textit{64 prompt / 512 generated}}\\
+CPU & (4,0,512) & $13.146\pm.008$ & 194 & 39.95\\
+GPU & (4,4,512) & $10.487\pm.016$ & 211 & 50.28\\
+NPU$^\dagger$ & (4,4,512) & $10.019\pm.021$ & 225 & 52.60\\\bottomrule
+\end{tabular}
+\end{table}
+
+For prompt-heavy work, confirmed NPU offload is $1.89\times$ faster than GPU offload in request latency (ratio interval [1.867,1.912]). Its prefill rate is $3.35\times$ the GPU rate, while decode improves only $1.24\times$, supporting H1. For decode-heavy work, partial NPU offload has 4.5\% lower mean latency than GPU. This alternative was chosen after first-phase thermal failures and measured later; session drift could contribute to the small gap. It is a conditional candidate rather than a precisely isolated causal win.
+
+The original NPU $u=512$ prompt-heavy finalist stops on its first new attempt. Both four-thread mixed decode finalists stop after one successful new request; a one-thread mixed alternative stops after three. Thus three successful exploratory repetitions do not establish thermal feasibility. Among settings completing seven isolated requests without a stop, NPU $(4,16,128)$ is the prompt-heavy latency/decode frontier and partial NPU $(4,4,512)$ is the corresponding decode-heavy mean frontier. The latter comparison crosses collection phases. These frontiers cover only the confirmed settings.
+
+\begin{table}[t]
+\centering
+\caption{Complete coarse sweep. Request seconds (mean $\pm$ sample SD where $n>1$), with accepted process count $n$. A dash means no accepted timing. Every $n<3$ setting is thermally incomplete and ineligible as a winner. G+N requests mixed offload.}
+\label{tab:coarse-all}
+\input{coarse_all}
+\end{table}
+
+\subsection{Loaded-model reuse and output diagnostics}
+Four eligible settings attempt three consecutive requests with the model loaded once and context cleared between requests. GPU $(4,4,512)$ on 64/512 completes two requests before stopping; NPU $(4,16,128)$ and GPU $(8,4,512)$ on 512/64 each complete one; partial NPU $(4,4,512)$ on 64/512 completes one. None completes its three-request sequence. These are censored sequences, not four sustained-throughput samples. H3 is supported under the current policy, and no sustained LLM winner is established. CPU-only continued use was not tested. Different cooling or power settings could change feasibility.
+
+Fifteen real-text diagnostics cover factual summary, arithmetic and code completion across CPU, GPU, NPU, mixed placement and NPU with Q8 KV. They use fixed prompt text, seed 740, greedy sampling and 32 generated tokens. All twelve non-CPU cases match CPU's highest-logit first token. Full-vocabulary cosine similarity is 0.999589--0.999940, while relative logit $L_2$ differences are 1.23--3.52\%. Nine of twelve full token sequences match CPU; three summary outputs diverge after twelve matching tokens. High cosine similarity therefore does not establish identical generation.
+
+Within requested NPU placement, Q8 and FP16 KV produce identical 32-token sequences on all three prompts despite 1.07--1.38\% relative first-step logit differences. These checks establish finite, correctly shaped captures and limited output agreement, not a numerical tolerance pass, equal perplexity or general language quality. Per-operator routing is unverified. One invalid CLI invocation before inference and an initial observer-hook probe are retained as diagnostics and excluded from the fifteen comparisons.
+
+\subsection{Energy, counters and deployment implications}
+The coarse sweep contains supplied-model energy estimates for seven supported CPU/GPU settings: one power capture per setting is reused as $\widehat E_i=\widehat P T_i$ for its three requests. This yields 21 estimates, not 21 independent power measurements. NPU power is unsupported by that model. No verified total-board power stream was accessible, so these estimates cannot establish measured board energy or a comparable CPU/GPU/NPU energy frontier. The fine and confirmation sweeps contain no energy measurements. Consequently, no three-metric average winner or joules/token claim is justified. An external time-aligned supply measurement would be needed for total energy, with an explicit idle-subtraction convention.
+
+CPU PMU cycles, instructions, L2 events and events for memory stalls are recordable. Diagnostic NPU profiles also contain cycles, timings and raw PMU words. However, raw LLCC events lack validated byte units and accelerator/DMA coverage; CPU cache refills do not count all heterogeneous DRAM traffic. Some exposed HMX/HVX percentage fields stay zero during active probes. Neither busy time nor an instruction count establishes peak utilization. Without validated total read/write bytes, executed operations and matching bandwidth/compute ceilings, a measured heterogeneous roofline is unsupported. These diagnostic probes include warmup and remain separate from performance timings.
+
+For isolated requests with longer prompts, NPU $(4,16,128)$ is the strongest confirmed candidate. Partial NPU offload is promising for longer generation, subject to its later collection session. The coarse timing score uses an equal-weight geometric mean across metrics and token pairs. It favors NPU offload with four threads and four layers. Those weights express a preference; latency and throughput are also correlated. An average score hides phase, energy and thermal limitations. Deployment requires a defined request mix, cooling policy and model lifetime. The data establish no sustained or energy-optimal winner.
+
+\clearpage
+\labpart{Real-ESRGAN Image Super Resolution}
+\subsection{Workload selection and execution structure}
+Real-ESRGAN-General-x4v3 is a distinct image-restoration workload rather than one of the supplied classification, diffusion, language or camera pipelines. Practical super resolution~\cite{realesrgan} is also studied in the recent AIM 2025 efficiency benchmark~\cite{aim2025}. The public Qualcomm export~\cite{model} has 1.21 million parameters and a 4.94~MB FP32-storage DLC. Public source and weights carry a BSD-3-Clause license~\cite{license}; only this candidate was prototyped.
+
+The graph maps a $128\times128$ RGB input to $512\times512$ RGB output. It contains 34 convolutions and 33 PReLUs, followed by pixel shuffle and residual addition of a nearest-neighbor upsampled input. The convolutional trunk performs approximately 19.81 billion logical MACs at the whole-image shape. Pixel shuffle and residual addition form a structurally cheaper output tail. Logical MACs describe graph work, not measured executed operations.
+
+QAIRT version 2.40.0.251030 converts the graphs to DLCs with FP32 storage. The same DLC runs on CPU, GPU and Hexagon v81; internal precision may differ. An exporter generates fixed inputs and laptop ONNX Runtime references, and the workload runner supports deployment, parameterized execution and output checks. ONNX 1.16.1, ONNX Runtime 1.23.2 and NumPy 1.26.4 define the reference environment. QNN uses balanced mode, synchronous calls and basic profiling.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[node distance=3mm,every node/.style={font=\scriptsize,align=center},b/.style={draw,rounded corners,minimum height=7mm},>={Stealth}]
+\node[b] (in) {RGB input\\$128\times128$};
+\node[b,right=of in] (tiles) {Extract tiles\\host};
+\node[b,right=of tiles] (work) {CPU/GPU/NPU\\tile workers};
+\node[b,below=of work] (merge) {Crop + assemble\\host; $512\times512$};
+\draw[->](in)--(tiles);\draw[->](tiles)--(work);\draw[->](work)--(merge);
+\node[b,below=13mm of in] (trunk) {Conv trunk\\CPU/GPU/NPU};
+\node[b,right=of trunk] (file) {3 MiB/image\\on-board files};
+\node[b,right=of file] (tail) {Shuffle + residual\\CPU/GPU/NPU};
+\draw[->](in)--(trunk);\draw[->](trunk)--(file);\draw[->](file)--(tail);
+\end{tikzpicture}
+\caption{Two strategies: concurrent spatial tiles or serial trunk/tail batches. The output tail also receives the original input. Host tile extraction and assembly are outside measured board timing.}
+\Description{Input branches to tiled engine workers or a convolution trunk whose intermediate is passed to an output-tail engine.}
+\label{fig:diagram}
+\end{figure}
+
+\subsection{Hypotheses and experimental design}
+\textbf{H4: tile locality versus context.} Smaller tiles might improve locality but lose convolution context and add calls; halos should recover full-image fidelity through redundant work. \textbf{H5: heterogeneous balance.} Equal tile counts may leave the slower engine on the critical path, limiting total speedup. \textbf{H6: graph lifetime.} The NPU's faster service may lose to CPU startup for a short cold batch, then win when preparation is amortized. \textbf{H7: stage handoff.} Moving the inexpensive tail may cost more than its native compute saving because it adds setup and intermediate transfer.
+
+The original 33-setting study has 99 successful independent process runs ($n=3$), shuffled by round with seed 740. Twenty-four settings vary core/halo pairs $(128,0)$, $(64,0)$, $(64,8)$, $(32,0)$ and $(32,8)$ on one CPU worker, GPU and NPU; four CPU workers on the four tiled pairs; eight CPU workers on $(32,8)$; and CPU+\allowbreak GPU, CPU+\allowbreak NPU, GPU+\allowbreak NPU and CPU+\allowbreak GPU+\allowbreak NPU on $(64,8)$. Mixed workers receive round-robin tiles. All nine trunk/tail engine pairs complete the design. Each case processes four identical images. Five selected settings receive seven new confirmation processes each, test graph reuse with three processes per completed engine/count, and check three natural inputs.
+
+\textbf{CPU labels require care.} CPU1, CPU4 and CPU8 count QNN worker processes. Although main threads request masks 7, 4--7 and 0--7, an audit under both default and exact baseline flags finds five active compute helpers expanding to cores 0--7 while the single worker's main thread stays on core 7. CPU1 is therefore not one CPU core, and replication is not strict core scaling. GPU/NPU main threads request cores 0--1/2--3; complete helper-thread confinement was not verified for those backends. Diagnostic affinity timings are excluded from comparisons.
+
+\textbf{Fairness.} The hardware and temperature controls match Part~1: CPU ceilings of 2.112~GHz, automatic accelerator clocks, start at most $38^\circ$C and sampled stop at $65^\circ$C. Caches are not flushed, so a cool launch is not a cold-cache experiment. Multiple workers are intentional within a single experiment. Original exploration peaks at $51.2^\circ$C with no stops. Follow-up stopped cases are retained and not replaced by successful retries.
+
+\subsection{Timing boundaries and correctness}
+Cold-batch wall time uses an on-board monotonic clock from process launch through setup, QNN preparation, input/output and shutdown. Cold throughput is $R/T_{\mathrm{batch}}$ for $R$ sequential batch-one images; $R$ changes reuse, not tensor batch dimension. Host preprocessing, deployment, reference generation and assembly are excluded. Only one output per worker/tile assignment is retained for checking, so this is not file-to-file throughput exporting every result.
+
+After each worker/stage's first call, image-service span is the earliest required graph-call start to latest dependent completion for that image. Three such spans are averaged per four-image process before process-level statistics. Mixed spans include dependent-worker queueing. Native graph work instead sums execute durations; it is not parallel latency. In split tests all four trunk images precede tail launch, so spans include queueing, file handoff and late tail preparation. INIT includes COMPOSE and FINALIZE; adding them again would count startup twice. Service span and its reciprocal differ from cold wall time and measured throughput.
+
+Inputs are FP32 NCHW RGB values in $[0,1]$. The initial fixed image combines gradients and an eight-pixel checkerboard. Checks require expected shape, finite output, relative $L_2\leq0.01$ and PSNR at least 40~dB against the matching ONNX algorithm reference. With peak value one,
+\[ \mathrm{PSNR}=-20\log_{10}(\mathrm{RMSE}). \]
+Comparison with the full ONNX output separately tests algorithm preservation. Passing a tiled backend reference does not guarantee passing the full-image fidelity budget. All 99 original runs pass backend checks, with a maximum relative $L_2$ error of 0.000445. These checks measure agreement with a reference. They do not measure restoration quality against high-resolution ground truth.
+
+\subsection{Tiling, concurrent placement and negative results}
+For core width $t$ and halo $h$, each call consumes width $t+2h$. Approximate leading convolution work scales by $(t+2h)^2/t^2$ at fixed output size. Patches at image boundaries shift inward. Cropped cores reconstruct the output. Zero-halo tiling loses neighboring context even when backend execution is numerically correct.
+
+\begin{table}[t]
+\centering
+\caption{Synthetic-input tiling fidelity: ONNX tiled output versus full-image ONNX. Work is normalized to whole-image convolution work.}
+\label{tab:tiling-fidelity}
+\begin{tabular}{rrrr}\toprule
+Core/halo & Calls/image & Work & PSNR (dB)\\\midrule
+128/0 & 1 & $1.00\times$ & exact\\
+64/0 & 4 & $1.00\times$ & 38.40\\
+64/8 & 4 & $1.5625\times$ & 70.33\\
+32/0 & 16 & $1.00\times$ & 33.59\\
+32/8 & 16 & $2.25\times$ & 54.55\\\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering\labfig{part2-tiling.pdf}{All single-engine tiling settings}
+\caption{Original single-engine tiling means $\pm$ sample SD ($n=3$); asterisks mark algorithms below the full-image fidelity budget. Smaller calls must repay dispatch and duplicated context across all tiles.}
+\Description{CPU, GPU and NPU service spans for five tiling algorithms.}
+\label{fig:tiling}
+\end{figure}
+
+H4 is supported as a fidelity/work tradeoff: an eight-pixel halo restores the tested synthetic budget, at 56.25\% extra leading work for 64-pixel cores and 125\% for 32-pixel cores. Whole-image NPU remains the service choice when memory permits. Timings alone do not show cache benefits or bandwidth saturation.
+
+\begin{figure}[t]
+\centering\labfig{part2-placement.pdf}{All 64-core eight-halo placements}
+\caption{Original 64/8 placement study, mean $\pm$ sample SD ($n=3$): image-service span and four-image cold throughput. CPU labels count worker processes. More engines need not improve both metrics.}
+\Description{Eight tile-worker mappings compare service span and cold throughput.}
+\label{fig:placement}
+\end{figure}
+
+Equal tile counts fail to balance unequal engines, supporting H5. In the original cohort, GPU+NPU at 64/8 takes 60.39~ms versus 34.50~ms for NPU, but increases cold throughput from 3.43 to 4.28 images/s. CPU+GPU+NPU has a 353.45~ms span despite 4.38 images/s cold throughput. Faster workers can progress on later images while another dependent path lags. CPU replication also regresses: eight workers at 32/8 take 902.64~ms versus one worker's 378.52~ms. Duplicated contexts and backend-managed thread pools compete for shared resources; these results do not establish poor scaling of eight strictly assigned CPU cores.
+
+\subsection{Confirmation and measured graph reuse}
+\begin{table}[t]
+\centering
+\caption{Independent SR confirmation, seven new processes per setting. Means $\pm$ sample SD; cold throughput processes four images.}
+\label{tab:sr-confirm}
+\begin{tabular}{lrr}\toprule
+Setting & Service span (ms) & Cold images/s\\\midrule
+Whole CPU, one worker & $165.42\pm0.65$ & $5.032\pm.088$\\
+Whole GPU & $55.04\pm0.68$ & $4.409\pm.067$\\
+Whole NPU & $18.21\pm0.94$ & $2.716\pm.036$\\
+64/8 NPU & $34.94\pm1.58$ & $3.448\pm.056$\\
+64/8 GPU+NPU & $58.37\pm5.43$ & $4.194\pm.138$\\\bottomrule
+\end{tabular}
+\end{table}
+
+New measurements reproduce the service/cold distinction: whole-image NPU service is $9.08\times$ faster than CPU (paired-round bootstrap ratio interval [8.748,9.409]), while CPU cold throughput is $1.85\times$ NPU ([1.834,1.871]). At 64/8, GPU and NPU together increase cold throughput by 22\% and service span by 67\%. Both lie on a local two-metric tradeoff; neither is universally superior. In the original four-image whole-image CPU case, graph calls occupy 89.3\% of batch wall time, confirming that useful computation dominates at least one measured deployment. GPU and NPU graph fractions are only 24.6\% and 5.1\%, respectively; preparation and lifecycle costs are therefore central for those short batches.
+
+\begin{figure}[t]
+\centering\labfig{part2-reuse.pdf}{Measured graph-reuse throughput}
+\caption{Sequential images per prepared process, three fresh processes per completed point. Mean $\pm$ sample SD. CPU and GPU 64-image cases stop thermally and have no valid throughput mean.}
+\Description{Cold throughput versus four, sixteen and sixty-four sequential images for CPU, GPU and NPU.}
+\label{fig:reuse}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{Reuse experiment: cold throughput in images/s, mean $\pm$ sample SD ($n=3$ for completed settings). Stop means censored, with subsequent repetitions skipped.}
+\label{tab:reuse}
+\begin{tabular}{rrrr}\toprule
+Images/process & CPU worker & GPU & NPU\\\midrule
+4 & $5.054\pm.036$ & $4.455\pm.031$ & $2.709\pm.006$\\
+16 & $5.795\pm.001$ & $10.416\pm.101$ & $9.321\pm.176$\\
+64 & Stop & Stop & $23.916\pm.341$\\\bottomrule
+\end{tabular}
+\end{table}
+
+H6 is directly supported: CPU leads the tested four-image cold batches, GPU leads at sixteen, and NPU alone completes all three sixty-four-image processes. Preparation is spread over more useful inferences, allowing accelerator service speed to matter more. This is an observed reversal, not a fitted universal crossover. No 64-image speedup over CPU/GPU is calculated because their runs are censored. The NPU result supports this finite reuse count, not indefinitely sustained operation. Three repetitions provide a spread estimate but weak evidence for rare failures or small differences.
+
+\subsection{Stage placement and explicit transfer cost}
+Splitting before pixel shuffle materializes a $1\times48\times128\times128$ FP32 intermediate: 3~MiB per image. Every engine executes both stages. Original native stage measurements are:
+\begin{table}[t]
+\centering
+\caption{Native QNN stage work, ms/image, mean $\pm$ sample SD ($n=3$). Trunk share uses summed stage work, not wall time.}
+\label{tab:stages}
+\begin{tabular}{lrrr}\toprule
+Engine & Trunk & Tail & Trunk share\\\midrule
+CPU & $164.41\pm.67$ & $6.34\pm1.25$ & 96.3\%\\
+GPU & $54.90\pm5.00$ & $1.87\pm.03$ & 96.7\%\\
+NPU & $13.62\pm1.01$ & $6.72\pm.57$ & 67.0\%\\\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering\labfig{part2-split.pdf}{Nine measured trunk-tail engine pairs}
+\caption{All nine trunk/tail placements: image-service span in ms, mean $\pm$ sample SD ($n=3$). Includes serial batch scheduling, file handoff and late tail setup.}
+\Description{Three-by-three heatmap of CPU, GPU and NPU trunk/tail placements.}
+\label{fig:split}
+\end{figure}
+
+The tail is only about 4\% of CPU/GPU summed graph work but one third on NPU. An NPU trunk with GPU tail suggests roughly 4.85~ms of native tail savings compared with an NPU tail. However, the measured split includes an extra process, file handoff and waiting for the complete trunk batch. Same-engine split controls also pay this schedule cost. H7 is supported for this implementation: accelerating a short stage does not repay the explicit boundary. These results do not test a persistent shared-memory streaming pipeline; such a pipeline could change the balance and requires separate measurement.
+
+\begin{table}[t]
+\centering
+\caption{All 33 original SR settings, mean $\pm$ sample SD ($n=3$). C1/C4/C8 count CPU workers; G/N denote GPU/NPU. Arrows identify trunk/tail placement; plus signs identify concurrent tile workers. Asterisks fail the full-image fidelity budget.}
+\label{tab:sr-all}
+\input{sr_all}
+\end{table}
+
+\subsection{Natural-image fidelity and final choice}
+Three natural images from scikit-image 0.25.2~\cite{images} test content dependence: Astronaut (NASA public domain), Coffee and Chelsea (CC0). Each is center-cropped to a square, bicubic-resized to $128\times128$, normalized to RGB/255 and evaluated against its own ONNX reference. Twenty-one checks cover whole CPU/GPU/NPU, NPU 64/0, 64/8 and 32/8, and mixed 64/8. All pass backend agreement with the matching algorithm reference.
+
+\begin{table}[t]
+\centering
+\caption{Measured NPU PSNR (dB) versus full-image ONNX output. The fidelity budget is 40~dB for each input, rather than on average. These are three input checks, not timing repetitions.}
+\label{tab:natural}
+\begin{tabular}{lrrr}\toprule
+Image & 64/0 & 64/8 & 32/8\\\midrule
+Astronaut & 36.37 & 64.17 & 47.80\\
+Coffee & 41.82 & 64.84 & 51.58\\
+Chelsea & 44.78 & 69.20 & 52.93\\\bottomrule
+\end{tabular}
+\end{table}
+
+Zero-halo 64-pixel tiling fails on Astronaut but passes on the other two photographs. A single image or average PSNR would conceal that failure. Eight-pixel overlap passes all three inputs, supporting context preservation at a measurable recomputation cost. It is not a universal guarantee or proof of perceptual quality against ground truth. The limited image sample and fixed spatial dimensions constrain generalization.
+
+Whole-image NPU gives the lowest confirmed service latency. CPU, GPU and NPU lead throughput at the tested graph lifetimes of four, sixteen and sixty-four images, respectively. If tiling is required, 64/8 preserves the tested fidelity budget at lower redundancy than 32/8, and engine assignment must account for unequal worker speed. Equal tile division and splitting through files are useful negative results, not reasons to reject all heterogeneous designs.
+
+Across the follow-ups, 150 case attempts yield 139 successful measurement/diagnostic cases, ten thermal stops and one excluded setup error. Successful cases comprise 82 confirmation processes, 21 SR reuse processes, 21 natural-image checks and 15 real-text diagnostics. Two affinity probes and the initial observer probe are separate diagnostics. Five successful confirmation requests belong to subsequently stopped settings and are excluded from feasible rankings. This accounting preserves failed evidence rather than reporting successful timings alone.
+
+Total board energy, complete heterogeneous memory traffic and peak hardware utilization are unmeasured. Part~2 therefore has no joules/image, energy frontier or measured roofline. Throughput gains cannot imply energy savings. Follow-up priorities are external supply integration, controlled accelerator power/cooling, more natural inputs, and persistent shared-memory stage handoff. The defensible conclusion is that workload phase, graph lifetime, output fidelity and thermal policy jointly determine the preferred configuration.
+
+\clearpage
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{references}
+\end{document}
