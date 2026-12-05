@@ -1,19 +1,19 @@
 {
   "built_in_compiler": "success",
-  "exported_pdf_pages": 9,
+  "exported_pdf_pages": 8,
   "part1_pages": [
     1,
-    4
+    3
   ],
   "part2_pages": [
-    5,
-    8
+    4,
+    7
   ],
-  "references_page": 9,
+  "references_page": 8,
   "page_limits_passed": true,
   "text_overflow": false,
   "unresolved_citations_or_references": false,
-  "visual_review": "All nine revised pages rendered and inspected; no clipped text, figures or tables.",
+  "visual_review": "All eight pages rendered and inspected; readable tables and figures; no clipped content.",
   "remaining_class_warning": "1.541pt overfull vertical box on balanced references page; no visible overflow.",
   "author_placeholder_requires_replacement": true,
   "data_tables": {
@@ -21,9 +21,9 @@
     "fine_llm_settings": 16,
     "original_sr_settings": 33
   },
-  "pdf_sha256": "456b7f3f072670036f55e16304f8bb034072e45c7b3ee928a19e409cf9be94ff",
-  "revision": "Plain-language revision of both parts; explicit run-count rationale and limits.",
-  "source_sha256": "c900c9f6ee93a12dfea2126805711cb081133b2b6fa870be4467a0aa8ae10d36",
+  "pdf_sha256": "3967d0d51db553ee1b6a45631e83010fbdd07b6fc9c6a7b3f0169b9d31c4a025",
+  "revision": "Rewritten prose and captions for a natural undergraduate report style; results and reasoning preserved.",
+  "source_sha256": "eb8ebb48b46d23cf00c3019574d71892c17bf7f91e980c2a85523297bc4cb8b5",
   "numerical_tables_unchanged": true,
   "prior_prose_numeric_values_preserved": true
 }
