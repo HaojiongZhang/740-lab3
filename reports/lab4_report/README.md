@@ -9,14 +9,15 @@ complete coarse/fine LLM and original SR summary tables, independent
 confirmation, graph reuse, thermal censoring, output diagnostics, natural-image
 fidelity, measurement limits and deployment conclusions.
 
-The current revision uses shorter sentences and defines technical terms on
-first use. It explains the role and limits of three exploratory runs, seven
+The current revision presents the experiment in past tense, with results and
+their explanations kept together and shorter methods and captions. It explains
+the role and limits of three exploratory runs, seven
 additional confirmation runs, the 4/16/64-image reuse tests, and the three
 photograph checks. These counts are practical checks of the stated hypotheses,
 not a formal guarantee of statistical power or long-term reliability.
 
 The layout uses standard ACM SIGCONF without reduced fonts, margins or spacing.
-Part 1 occupies pages 1–4, Part 2 pages 5–8, and references page 9. The title and
+Part 1 occupies pages 1–3, Part 2 pages 4–7, and references page 8. The title and
 abstract are included in Part 1's page count. Standard class metadata and helper
 macros are in template.tex; the exact institutional logo asset was not supplied,
 so the ecelogo macro is empty. Replace the author placeholder with actual team
