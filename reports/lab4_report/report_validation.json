@@ -1,19 +1,19 @@
 {
   "built_in_compiler": "success",
-  "exported_pdf_pages": 8,
+  "exported_pdf_pages": 7,
   "part1_pages": [
     1,
     3
   ],
   "part2_pages": [
     4,
-    7
+    6
   ],
-  "references_page": 8,
+  "references_page": 7,
   "page_limits_passed": true,
   "text_overflow": false,
   "unresolved_citations_or_references": false,
-  "visual_review": "All eight pages rendered and inspected; readable tables and figures; no clipped content.",
+  "visual_review": "Revised Part 2 and references rendered and inspected. Tables and figures fit their columns.",
   "remaining_class_warning": "1.541pt overfull vertical box on balanced references page; no visible overflow.",
   "author_placeholder_requires_replacement": true,
   "data_tables": {
@@ -21,9 +21,10 @@
     "fine_llm_settings": 16,
     "original_sr_settings": 33
   },
-  "pdf_sha256": "3967d0d51db553ee1b6a45631e83010fbdd07b6fc9c6a7b3f0169b9d31c4a025",
-  "revision": "Rewritten prose and captions for a natural undergraduate report style; results and reasoning preserved.",
-  "source_sha256": "eb8ebb48b46d23cf00c3019574d71892c17bf7f91e980c2a85523297bc4cb8b5",
+  "pdf_sha256": "27b74371f76a4cbc9f489012ddab6a715e86f564345c4fe264e54e44491220ee",
+  "revision": "Part 2 simplified and organized around two testable hypotheses.",
+  "source_sha256": "715491723b3dd712dd97f3f51545171990e76eac8a3a7ce4472e3179c0ddd354",
   "numerical_tables_unchanged": true,
-  "prior_prose_numeric_values_preserved": true
+  "part1_source_unchanged": true,
+  "part2_hypotheses": 2
 }
