@@ -1,0 +1,25 @@
+{
+  "built_in_compiler": "success",
+  "exported_pdf_pages": 9,
+  "part1_pages": [
+    1,
+    4
+  ],
+  "part2_pages": [
+    5,
+    8
+  ],
+  "references_page": 9,
+  "page_limits_passed": true,
+  "text_overflow": false,
+  "unresolved_citations_or_references": false,
+  "visual_review": "All nine pages rendered and inspected; readable figures/tables; no clipped content.",
+  "remaining_class_warning": "1.541pt overfull vertical box on balanced references page; no visible overflow.",
+  "author_placeholder_requires_replacement": true,
+  "data_tables": {
+    "coarse_llm_settings": 42,
+    "fine_llm_settings": 16,
+    "original_sr_settings": 33
+  },
+  "pdf_sha256": "79b34b409510f3b1fe86923c5486409839d0a366dab970d2353159ef8ee2470e"
+}
